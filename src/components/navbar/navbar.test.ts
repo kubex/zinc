@@ -370,17 +370,17 @@ describe('<zn-navbar>', () => {
       expect(navbar.shadowRoot!.querySelectorAll('[part="count"]').length).to.equal(1);
     });
 
-    it('shows a numeric count as given, and follows a new navigation', async () => {
+    it('shows a numeric count, condensed from 100, and follows a new navigation', async () => {
       const navbar = await fixture<HTMLElement & { navigation: object[] }>(html`
         <zn-navbar isolated navigation='[{"tab":"","title":"All","count":240},{"tab":"new","title":"New","count":12}]'></zn-navbar>
       `);
       const badges = () => [...navbar.shadowRoot!.querySelectorAll('[part="count"]')].map(el => el.textContent);
       await waitUntil(() => badges().length === 2, 'numeric badges shown');
-      expect(badges()).to.deep.equal(['240', '12']);
+      expect(badges()).to.deep.equal(['99+', '12']);
 
-      navbar.navigation = [{tab: '', title: 'All', count: 241}, {tab: 'new', title: 'New', count: 13}];
-      await waitUntil(() => badges()[0] === '241', 'badges follow the navigation');
-      expect(badges()).to.deep.equal(['241', '13']);
+      navbar.navigation = [{tab: '', title: 'All', count: 12400}, {tab: 'new', title: 'New', count: 99}];
+      await waitUntil(() => badges()[0] === '10k+', 'badges follow the navigation');
+      expect(badges()).to.deep.equal(['10k+', '99']);
     });
 
     it('mutes a count of 0 and colours a count above 0 with its countColor', async () => {

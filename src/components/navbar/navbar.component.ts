@@ -14,13 +14,20 @@ import type {ZnMenuSelectEvent} from "../../events/zn-menu-select";
 
 import styles from './navbar.scss';
 
+function condenseCount(n: number): string {
+  if (n < 100) return String(n);
+  if (n < 1000) return '99+';
+  const [unit, size] = n < 1e6 ? ['k', 1e3] : ['m', 1e6];
+  return `${10 ** Math.floor(Math.log10(n / size))}${unit}+`;
+}
+
 interface NavItem {
   title?: string;
   icon?: string;
   iconSize?: number;
   iconColor?: string;
   label?: string;
-  /** A selector whose matches are counted, or the count itself, such as a total from the server. */
+  /** A selector whose matches are counted, or the count itself, such as a total from the server. Counts of 100 or more show condensed (99+, 1k+, 10k+…), and exactly in the tab's tooltip. */
   count?: string | number;
   /** Colours the count while it is above 0, such as `error` for a count of things overdue. A count of 0 is muted. */
   countColor?: 'error' | 'warning' | 'success' | 'info' | 'grey';
@@ -859,7 +866,7 @@ export default class ZnNavbar extends ZincElement {
               'navbar__count--zero': count === 0,
               [`navbar__count--${item.countColor}`]: Boolean(item.countColor) && count > 0,
             });
-            content = html`<span>${content}<span class="${countClasses}" part="count">${count}</span></span>`;
+            content = html`<span>${content}<span class="${countClasses}" part="count">${condenseCount(count)}</span></span>`;
           }
           if (item.icon) {
             content = html`

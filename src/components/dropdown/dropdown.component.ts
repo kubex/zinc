@@ -16,22 +16,16 @@ import type ZnPopup from "../popup";
 import styles from './dropdown.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Dropdowns show a popup containing a menu or other content when their trigger is activated.
  * @documentation https://zinc.style/components/dropdown
  * @status experimental
  * @since 1.0
  *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
  * @slot - The default slot.
- * @slot example - An example slot.
  *
  * @csspart base - The component's base wrapper.
  * @csspart surface - The wrapper around the slotted content; drawn as a panel with `panel`.
  *
- * @cssproperty --example - An example CSS custom property.
  * @cssproperty --zn-dropdown-panel-width - The width of a `panel` dropdown's surface. Defaults to 17rem.
  * @cssproperty --zn-dropdown-panel-inset - The inline inset of a `panel` dropdown's section labels and segmented controls, to line up with its rows. Defaults to 10px.
  * @cssproperty --zn-dropdown-panel-radius - The corner radius of a `panel` dropdown's surface. Defaults to 12px.

@@ -362,24 +362,24 @@ Create themed progress bars for different use cases like success, warning, or er
 
 <style>
   .success-progress::part(fill) {
-    fill: rgb(var(--zn-success));
+    fill: rgb(var(--zn-color-success));
   }
   .success-progress::part(track) {
-    fill: rgba(var(--zn-success), 0.2);
+    fill: rgba(var(--zn-color-success), 0.2);
   }
 
   .warning-progress::part(fill) {
-    fill: rgb(var(--zn-warning));
+    fill: rgb(var(--zn-color-warning));
   }
   .warning-progress::part(track) {
-    fill: rgba(var(--zn-warning), 0.2);
+    fill: rgba(var(--zn-color-warning), 0.2);
   }
 
   .error-progress::part(fill) {
-    fill: rgb(var(--zn-error));
+    fill: rgb(var(--zn-color-error));
   }
   .error-progress::part(track) {
-    fill: rgba(var(--zn-error), 0.2);
+    fill: rgba(var(--zn-color-error), 0.2);
   }
 </style>
 ```

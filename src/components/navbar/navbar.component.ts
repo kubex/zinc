@@ -44,20 +44,17 @@ function setStyle(el: HTMLElement, name: string, value: string) {
 }
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Navbars show a row of tabs for switching between views, with optional counts, icons and expanding actions.
  * @documentation https://zinc.style/components/navbar
  * @status experimental
  * @since 1.0
  *
  * @dependency zn-dropdown
  *
- * @event zn-event-name - Emitted as an example.
  *
- * @slot - The default slot.
  * @slot expand - Expanding action panels rendered alongside the navbar items.
  * @slot bottom - Content rendered below the navbar row (e.g. chips, filters).
  *
- * @csspart base - The component's base wrapper.
  * @csspart count - The count badge of a navigation item with a `count`.
  * @csspart navbar-item-body - A navigation item's icon, title and count, filled on hover by
  *   `--zn-navbar-tab-body-hover-background`.

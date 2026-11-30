@@ -18,19 +18,12 @@ import formControlStyles from '../../form-control.scss';
 import styles from './radio-group.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Radio groups combine radios into a single form control.
  * @documentation https://zinc.style/components/radio-group
  * @status experimental
  * @since 1.0
  *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
  * @slot - The default slot.
- * @slot example - An example slot.
- *
- * @csspart base - The component's base wrapper.
  *
  * @cssproperty --zn-radio-group-column-width - Minimum column width used by the horizontal contained grid, or the card basis when `wrap` is set.
  */

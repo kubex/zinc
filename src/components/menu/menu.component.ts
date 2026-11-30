@@ -35,21 +35,17 @@ interface NavItem {
 }
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Menus give users a list of options to choose from.
  * @documentation https://zinc.style/components/menu
  * @status experimental
  * @since 1.0
  *
- * @dependency zn-example
  *
- * @event zn-event-name - Emitted as an example.
  *
  * @slot - The default slot.
- * @slot example - An example slot.
  *
  * @csspart base - The component's base wrapper.
  *
- * @cssproperty --example - An example CSS custom property.
  * @cssproperty --zn-menu-max-height - Caps the menu's height and makes it scroll internally.
  *  Unset (`none`) by default, so the menu grows to fit its items unless a consumer sets this.
  * @cssproperty --zn-menu-min-width - Overrides the menu's resting width. Defaults to

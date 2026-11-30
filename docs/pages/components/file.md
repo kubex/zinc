@@ -238,7 +238,7 @@ Use the `required` attribute to make the file control mandatory. The form will n
 <form class="file-required-form">
   <zn-file name="document" label="Upload Required Document" required></zn-file>
   <br />
-  <zn-button type="submit" variant="primary">Submit</zn-button>
+  <zn-button type="submit">Submit</zn-button>
 </form>
 
 <script type="module">
@@ -371,7 +371,7 @@ File controls work seamlessly with forms. The selected files are submitted as pa
   <br />
   <zn-file name="documents" label="Upload Documents" multiple clearable></zn-file>
   <br />
-  <zn-button type="submit" variant="primary">Submit Form</zn-button>
+  <zn-button type="submit">Submit Form</zn-button>
   <zn-button type="reset">Reset</zn-button>
 </form>
 <div class="form-output"></div>
@@ -459,7 +459,7 @@ The file control supports standard HTML5 form validation. Use the `required` att
 <form class="file-validation-form">
   <zn-file name="avatar" label="Profile Picture" accept="image/*" required></zn-file>
   <br />
-  <zn-button type="submit" variant="primary">Upload</zn-button>
+  <zn-button type="submit">Upload</zn-button>
 </form>
 
 <script type="module">
@@ -485,7 +485,7 @@ You can set custom validation messages using the `setCustomValidity()` method.
 <form class="custom-validation-form">
   <zn-file class="custom-validation" name="document" label="Upload PDF (max 2MB)" accept=".pdf"></zn-file>
   <br />
-  <zn-button type="submit" variant="primary">Submit</zn-button>
+  <zn-button type="submit">Submit</zn-button>
 </form>
 <div class="custom-validation-output"></div>
 

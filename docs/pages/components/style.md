@@ -1,13 +1,17 @@
 ---
 meta:
   title: Style
-  description:
+  description: Style applies colour, spacing, border and text presets to its content without writing CSS.
 layout: component
 ---
+
+`zn-style` wraps content and styles it from attributes, so a one-off tweak needs no stylesheet.
 
 ## Examples
 
 ### Colours
+
+Set `color` to any palette colour, such as `blue` or `indigo`, or add one of the boolean status attributes: `info`, `error`, `success`, `warning`, `primary` or `accent`.
 
 ```html:preview
 <zn-style>
@@ -41,6 +45,8 @@ layout: component
 
 ### Padding
 
+`pad` takes the sides to pad, as letters you can combine: `t`, `r`, `b` and `l` for one side each, `x` for left and right, `y` for top and bottom, and `a` for all four.
+
 ```html:preview
 <zn-style border pad=l>Left Padding</zn-style>
 <zn-style border pad=r>Right Padding</zn-style>
@@ -56,6 +62,8 @@ layout: component
 ```
 
 ### Margin
+
+`margin` takes the same side letters as `pad`.
 
 ```html:preview
 <style>
@@ -79,6 +87,8 @@ layout: component
 ```
 
 ### Auto Margin
+
+`a-margin` sets the chosen sides' margins to `auto`, which pushes the element away from those edges inside a flex container. It takes the same side letters as `pad`.
 
 ```html:preview
 <style>

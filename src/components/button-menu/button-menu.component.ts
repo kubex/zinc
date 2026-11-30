@@ -25,7 +25,6 @@ interface CustomButtonWidths {
  * @slot - The default slot.
  * @slot prefix - Controls shown just before the inline buttons, such as a segmented toggle. Their width is kept
  *   free when working out which buttons fit.
- *
  */
 export default class ZnButtonMenu extends ZincElement {
   static styles: CSSResultGroup = unsafeCSS(styles);

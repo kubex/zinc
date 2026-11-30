@@ -17,20 +17,13 @@ import formElementStyles from '../../../scss/shared/_form-elements.scss';
 import styles from './inline-edit.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Inline edits let users change a value in place, switching between view and edit modes.
  * @documentation https://zinc.style/components/inline-edit
  * @status experimental
  * @since 1.0
  *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
  * @slot - Default slot. When `input-type` is `select`, accepts `zn-option` elements to define select options. If provided, takes precedence over the `options` property.
- * @slot example - An example slot.
  * @slot help-text - Text that describes how to use the input. Alternatively, you can use the `help-text` attribute.
- *
- * @csspart base - The component's base wrapper.
  *
  * @cssproperty --zn-inline-edit-hover-background - The fill behind a field while hovered or focused.
  * @cssproperty --zn-inline-edit-bleed - How far the hover fill extends past the left edge of the value.

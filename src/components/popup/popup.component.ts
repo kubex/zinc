@@ -24,21 +24,14 @@ function isVirtualElement(e: unknown): e is VirtualElement {
 }
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Popups anchor a floating element to another element; dropdown and tooltip are built on them.
  * @documentation https://zinc.style/components/popup
  * @status experimental
  * @since 1.0
  *
- * @dependency zn-example
- *
  * @event zn-reposition - Emitted each time the popup is positioned.
  *
  * @slot - The default slot.
- * @slot example - An example slot.
- *
- * @csspart base - The component's base wrapper.
- *
- * @cssproperty --example - An example CSS custom property.
  */
 export default class ZnPopup extends ZincElement {
   static styles: CSSResultGroup = unsafeCSS(styles);

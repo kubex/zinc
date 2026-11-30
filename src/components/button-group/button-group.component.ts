@@ -6,14 +6,10 @@ import ZincElement from '../../internal/zinc-element';
 import styles from './button-group.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Button groups arrange related buttons as one unit.
  * @documentation https://zinc.style/components/button-group
  * @status experimental
  * @since 1.0
- *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
  *
  * @slot - The default slot.
  *

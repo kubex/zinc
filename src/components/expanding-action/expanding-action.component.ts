@@ -11,21 +11,12 @@ import ZincElement from '../../internal/zinc-element';
 import styles from './expanding-action.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Expanding actions are icon buttons that reveal content in a dropdown panel or inline, optionally loaded from a URL.
  * @documentation https://zinc.style/components/expanding-action
  * @status experimental
  * @since 1.0
  *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
  * @slot - The default slot.
- * @slot example - An example slot.
- *
- * @csspart base - The component's base wrapper.
- *
- * @cssproperty --example - An example CSS custom property.
  */
 export default class ZnExpandingAction extends ZincElement {
   static styles: CSSResultGroup = unsafeCSS(styles);

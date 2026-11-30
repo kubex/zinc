@@ -880,7 +880,7 @@ Remember that custom tags are rendered in a shadow root. To style them, you can 
     const icon = option.querySelector('zn-icon[slot="prefix"]').src;
 
     // You can return a string, a Lit Template, or an HTMLElement here
-    return `<zn-chip size="x-small" type="primary" icon="${icon}" icon-size="14">${option.getTextLabel()}</zn-chip>`;
+    return `<zn-chip type="primary" icon="${icon}" icon-size="14">${option.getTextLabel()}</zn-chip>`;
   };
 </script>
 ```
@@ -909,7 +909,7 @@ Select components work seamlessly with standard HTML forms. The select's `name` 
     <zn-option value="sports">Sports</zn-option>
   </zn-select>
   <br />
-  <zn-button type="submit" variant="primary">Submit</zn-button>
+  <zn-button type="submit">Submit</zn-button>
   <zn-button type="reset">Reset</zn-button>
 </form>
 
@@ -946,7 +946,7 @@ Select components support native HTML validation attributes like `required`. The
     <zn-option value="music">Music</zn-option>
   </zn-select>
 
-  <zn-button type="submit" variant="primary">Submit</zn-button>
+  <zn-button type="submit">Submit</zn-button>
 </form>
 
 <script type="module">
@@ -972,7 +972,7 @@ You can also use custom validation with the `setCustomValidity()` method:
     <zn-option value="over-35">Over 35</zn-option>
   </zn-select>
   <br />
-  <zn-button type="submit" variant="primary">Submit</zn-button>
+  <zn-button type="submit">Submit</zn-button>
 </form>
 
 <script type="module">

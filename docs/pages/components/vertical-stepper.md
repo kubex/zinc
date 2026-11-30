@@ -194,19 +194,19 @@ Use the default slot for metadata or chips below the caption, the `suffix` slot 
 ```html:preview
 <zn-vertical-stepper caption="Version 4" type="warning" dashed first>
   <span slot="icon">v4</span>
-  <zn-chip slot="suffix" size="small" type="warning">Draft</zn-chip>
+  <zn-chip slot="suffix" type="warning">Draft</zn-chip>
   <span>Last saved today 09:12</span>
   <zn-button slot="actions" color="secondary">Continue editing</zn-button>
 </zn-vertical-stepper>
 <zn-vertical-stepper caption="Version 3" type="success">
   <span slot="icon">v3</span>
-  <zn-chip slot="suffix" size="small" type="success">Live</zn-chip>
+  <zn-chip slot="suffix" type="success">Live</zn-chip>
   <span>Published 12 Oct 2026 · effective 14 Oct 2026</span>
   <zn-button slot="actions" color="secondary">View</zn-button>
 </zn-vertical-stepper>
 <zn-vertical-stepper caption="Version 2" last>
   <span slot="icon">v2</span>
-  <zn-chip slot="suffix" size="small">Superseded</zn-chip>
+  <zn-chip slot="suffix">Superseded</zn-chip>
   <span>Published 30 Sep 2026 · effective 30 Sep 2026</span>
   <zn-button slot="actions" color="secondary">View</zn-button>
 </zn-vertical-stepper>

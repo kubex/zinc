@@ -37,7 +37,7 @@ interface TextRow {
 }
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Content blocks show a message from a sender, switchable between its text and HTML versions, with attachments.
  * @documentation https://zinc.style/components/content-block
  * @status experimental
  * @since 1.0

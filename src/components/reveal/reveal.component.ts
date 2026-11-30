@@ -7,17 +7,10 @@ import ZincElement from '../../internal/zinc-element';
 import styles from './reveal.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Reveals mask sensitive text and show it on hover or click.
  * @documentation https://zinc.style/components/reveal
  * @status experimental
  * @since 1.0
- *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
- * @slot - The default slot.
- * @slot example - An example slot.
  *
  * @csspart base - The component's base wrapper.
  *
@@ -28,8 +21,6 @@ import styles from './reveal.scss';
  *            revealed="john.doe@hotmail.com" toggle>
  * </zn-reveal>
  * ```
- *
- * @cssproperty --example - An example CSS custom property.
  */
 export default class ZnReveal extends ZincElement {
   static styles: CSSResultGroup = unsafeCSS(styles);

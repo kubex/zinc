@@ -353,7 +353,7 @@ Use the `required` attribute to make the field required for form submission.
       edit-text="Edit">
     </zn-inline-edit>
 
-    <zn-button type="submit" variant="primary">Submit Form</zn-button>
+    <zn-button type="submit">Submit Form</zn-button>
   </div>
 </form>
 
@@ -394,7 +394,7 @@ Use the `pattern` attribute to validate input against a regular expression.
       edit-text="Edit">
     </zn-inline-edit>
 
-    <zn-button type="submit" variant="primary">Validate</zn-button>
+    <zn-button type="submit">Validate</zn-button>
   </div>
 </form>
 
@@ -573,7 +573,7 @@ Inline edit components work seamlessly with standard HTML forms. Multiple inline
       placeholder="Short bio">
     </zn-inline-edit>
 
-    <zn-button type="submit" variant="primary">Save Profile</zn-button>
+    <zn-button type="submit">Save Profile</zn-button>
     <zn-button type="reset">Reset</zn-button>
   </div>
 </form>
@@ -826,7 +826,7 @@ The inline edit component emits several events you can listen to:
         </zn-inline-edit>
       </div>
 
-      <zn-button type="submit" variant="primary" style="margin-top: 1rem;">Save Settings</zn-button>
+      <zn-button type="submit" style="margin-top: 1rem;">Save Settings</zn-button>
     </div>
   </form>
 </div>

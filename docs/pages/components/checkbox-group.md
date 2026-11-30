@@ -1,7 +1,7 @@
 ---
 meta:
   title: Checkbox Group
-  description:
+  description: Checkbox groups combine checkboxes into a single form control with one label and value.
 layout: component
 ---
 
@@ -145,7 +145,7 @@ selected, it will prevent the form from submitting and display an error message.
     <zn-checkbox value="option-3">Option 3</zn-checkbox>
   </zn-checkbox-group>
   <br />
-  <zn-button type="submit" variant="primary">Submit</zn-button>
+  <zn-button type="submit">Submit</zn-button>
 </form>
 
 <script type="module">
@@ -176,7 +176,7 @@ make the browser display the error message you provide. To clear the error, call
     <zn-checkbox value="option-3">You must choose me</zn-checkbox>
   </zn-checkbox-group>
   <br />
-  <zn-button type="submit" variant="primary">Submit</zn-button>
+  <zn-button type="submit">Submit</zn-button>
 </form>
 
 <script type="module">

@@ -265,7 +265,7 @@ Radio group components work seamlessly with standard HTML forms. The radio group
     <zn-radio value="senior">Senior</zn-radio>
   </zn-radio-group>
   <br />
-  <zn-button type="submit" variant="primary">Submit</zn-button>
+  <zn-button type="submit">Submit</zn-button>
   <zn-button type="reset">Reset</zn-button>
 </form>
 
@@ -293,7 +293,7 @@ Set the `required` attribute to make selecting an option mandatory. If a value h
     <zn-radio value="option-3">Option 3</zn-radio>
   </zn-radio-group>
   <br />
-  <zn-button type="submit" variant="primary">Submit</zn-button>
+  <zn-button type="submit">Submit</zn-button>
 </form>
 
 <script type="module">
@@ -324,7 +324,7 @@ make the browser display the error message you provide. To clear the error, call
     <zn-radio value="option-3">I won't work either</zn-radio>
   </zn-radio-group>
   <br />
-  <zn-button type="submit" variant="primary">Submit</zn-button>
+  <zn-button type="submit">Submit</zn-button>
 </form>
 
 <script type="module">

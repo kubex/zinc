@@ -100,22 +100,6 @@ Chips can be used with just an icon by omitting the text content.
 <zn-chip icon="check_circle" type="success"></zn-chip>
 ```
 
-### Sizes
-
-Use the `size` attribute to control the chip's size. Available sizes are `small`, `medium`, and `large`.
-
-```html:preview
-<zn-chip size="small">Small</zn-chip>
-<zn-chip>Default</zn-chip>
-<zn-chip size="medium">Medium</zn-chip>
-<zn-chip size="large">Large</zn-chip>
-<br /><br />
-<zn-chip size="small" icon="home">Small</zn-chip>
-<zn-chip icon="home">Default</zn-chip>
-<zn-chip size="medium" icon="home">Medium</zn-chip>
-<zn-chip size="large" icon="home">Large</zn-chip>
-```
-
 ### Removable Chips
 
 Chips can include an action button, typically used for removing or closing the chip. Use the `action` slot to add interactive elements.

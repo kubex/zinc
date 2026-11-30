@@ -218,15 +218,15 @@ Add explanations to status indicators.
 ```html:preview
 <div style="display: flex; gap: 15px; align-items: center;">
   <zn-hover-container content="System operational">
-    <zn-badge slot="anchor" color="success">Online</zn-badge>
+    <zn-badge slot="anchor" type="success">Online</zn-badge>
   </zn-hover-container>
 
   <zn-hover-container content="Experiencing issues">
-    <zn-badge slot="anchor" color="warning">Degraded</zn-badge>
+    <zn-badge slot="anchor" type="warning">Degraded</zn-badge>
   </zn-hover-container>
 
   <zn-hover-container content="Service unavailable">
-    <zn-badge slot="anchor" color="error">Offline</zn-badge>
+    <zn-badge slot="anchor" type="danger">Offline</zn-badge>
   </zn-hover-container>
 </div>
 ```
@@ -248,4 +248,23 @@ Display detailed information with formatted content.
     </div>
   </div>
 </zn-hover-container>
+```
+
+### Events
+
+Listen for `zn-show` and `zn-hide` to react when the content opens and closes. `zn-after-show` and `zn-after-hide`
+follow them once the content is in place.
+
+```html:preview
+<zn-hover-container class="hover-container-events" content="Opened">
+  <zn-button slot="anchor">Hover me</zn-button>
+</zn-hover-container>
+<p>State: <code class="hover-container-events-out">hidden</code></p>
+
+<script type="module">
+  const container = document.querySelector('.hover-container-events');
+  const out = document.querySelector('.hover-container-events-out');
+  container.addEventListener('zn-show', e => { if (e.target === container) out.textContent = 'shown'; });
+  container.addEventListener('zn-hide', e => { if (e.target === container) out.textContent = 'hidden'; });
+</script>
 ```

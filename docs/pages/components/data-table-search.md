@@ -225,8 +225,8 @@ You can programmatically control the search component by setting its `value` pro
 <zn-data-table-search class="programmatic-search" placeholder="Search..."></zn-data-table-search>
 
 <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
-  <zn-button class="set-value-btn" variant="primary" outline>Set Value</zn-button>
-  <zn-button class="clear-value-btn" variant="default" outline>Clear Value</zn-button>
+  <zn-button class="set-value-btn" outline>Set Value</zn-button>
+  <zn-button class="clear-value-btn" color="secondary" outline>Clear Value</zn-button>
 </div>
 
 <script type="module">
@@ -306,7 +306,7 @@ The component implements the `ZincFormControl` interface and can be used within 
     placeholder="Search users...">
   </zn-data-table-search>
 
-  <zn-button type="submit" variant="primary" style="margin-top: 1rem;">
+  <zn-button type="submit" style="margin-top: 1rem;">
     Submit Form
   </zn-button>
 </form>
@@ -352,7 +352,7 @@ Use the `getFormData()` method to retrieve all form data from the search compone
   <input type="hidden" name="page" value="1" />
 </zn-data-table-search>
 
-<zn-button class="get-data-btn" variant="primary" outline style="margin-top: 1rem;">
+<zn-button class="get-data-btn" outline style="margin-top: 1rem;">
   Get Form Data
 </zn-button>
 
@@ -439,12 +439,6 @@ The component is built with accessibility in mind:
 | Name      | Description |
 |-----------|-------------|
 | (default) | Additional form inputs to be included in the search form data. Slotted elements are hidden but their values are collected. |
-
-## CSS Parts
-
-| Part   | Description |
-|--------|-------------|
-| `base` | The component's base wrapper |
 
 ## Dependencies
 

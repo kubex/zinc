@@ -87,7 +87,7 @@ For labels that contain HTML or more complex content, use the `label` slot inste
 ```html:preview
 <zn-form-group help-text="Complete all required fields">
   <span slot="label">
-    Account Settings <zn-chip variant="info" size="small">New</zn-chip>
+    Account Settings <zn-chip type="info">New</zn-chip>
   </span>
   <zn-input label="Display Name" placeholder="How should we address you?"></zn-input>
   <zn-input label="Bio" placeholder="Tell us about yourself"></zn-input>
@@ -235,7 +235,7 @@ Create complex forms by using multiple form groups to separate different section
 
   <br />
 
-  <zn-button type="submit" variant="primary">Create Account</zn-button>
+  <zn-button type="submit">Create Account</zn-button>
 </form>
 ```
 
@@ -312,7 +312,7 @@ Form groups work seamlessly with form validation. Individual controls within the
     </zn-select>
   </zn-form-group>
   <br />
-  <zn-button type="submit" variant="primary">Submit</zn-button>
+  <zn-button type="submit">Submit</zn-button>
   <zn-button type="reset">Reset</zn-button>
 </form>
 

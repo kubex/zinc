@@ -11,18 +11,12 @@ interface AudioFile {
 }
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Audio selects let users pick an audio file from a menu and preview it.
  * @documentation https://zinc.style/components/audio-select
  * @status experimental
  * @since 1.0
  *
- * @slot - The default slot.
- * @slot actions - The actions slot.
- * @slot footer - The footer slot.
- *
  * @csspart preview - The play/pause preview button.
- *
- * @cssproperty --example - An example CSS custom property.
  */
 export default class ZnAudioSelect extends ZincElement {
   static styles: CSSResultGroup = unsafeCSS(styles);

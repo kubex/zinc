@@ -149,6 +149,8 @@ Empty states support slots for more flexible content customization. You can use 
 
 ### No Search Results
 
+When a search or filter matches nothing, use `type="info"` and offer a way to widen it again.
+
 ```html:preview
 <zn-empty-state
   caption="No results match your search"
@@ -164,6 +166,8 @@ Empty states support slots for more flexible content customization. You can use 
 
 ### Empty List
 
+For a list the user hasn't started yet, use `type="primary"` and one action that creates the first item.
+
 ```html:preview
 <zn-empty-state
   caption="No items yet"
@@ -175,6 +179,8 @@ Empty states support slots for more flexible content customization. You can use 
 ```
 
 ### Connection Error
+
+When loading fails, use `type="error"` and offer a retry.
 
 ```html:preview
 <zn-empty-state
@@ -191,6 +197,8 @@ Empty states support slots for more flexible content customization. You can use 
 
 ### Permission Denied
 
+When the user can't see the content, say why and give them a way back rather than an action they can't take.
+
 ```html:preview
 <zn-empty-state
   caption="Access denied"
@@ -202,6 +210,8 @@ Empty states support slots for more flexible content customization. You can use 
 ```
 
 ### Empty Inbox
+
+An empty state can be good news. Here `padded` gives the message more room.
 
 ```html:preview
 <zn-empty-state
@@ -216,6 +226,8 @@ Empty states support slots for more flexible content customization. You can use 
 
 ### No Data Available
 
+When data is still being collected, say when to come back and offer a refresh.
+
 ```html:preview
 <zn-empty-state
   caption="No data to display"
@@ -227,6 +239,8 @@ Empty states support slots for more flexible content customization. You can use 
 ```
 
 ### First Time User
+
+On a first visit, welcome the user and point them at the first step.
 
 ```html:preview
 <zn-empty-state
@@ -244,6 +258,8 @@ Empty states support slots for more flexible content customization. You can use 
 
 ### Empty Cart
 
+Point the user back to where they can fill the cart.
+
 ```html:preview
 <zn-empty-state
   caption="Your cart is empty"
@@ -256,6 +272,8 @@ Empty states support slots for more flexible content customization. You can use 
 
 ### No Favorites
 
+Explain how the list gets filled, with a light `text` button to explore.
+
 ```html:preview
 <zn-empty-state
   caption="No favorites yet"
@@ -267,6 +285,8 @@ Empty states support slots for more flexible content customization. You can use 
 ```
 
 ### Maintenance Mode
+
+For planned downtime, say when the feature is back.
 
 ```html:preview
 <zn-empty-state
@@ -281,6 +301,8 @@ Empty states support slots for more flexible content customization. You can use 
 
 ### Deleted Items
 
+An empty trash needs no action; the description explains what would appear here.
+
 ```html:preview
 <zn-empty-state
   caption="No items in trash"
@@ -291,6 +313,8 @@ Empty states support slots for more flexible content customization. You can use 
 ```
 
 ### Completed Tasks
+
+When everything is done, celebrate it and offer the next step.
 
 ```html:preview
 <zn-empty-state

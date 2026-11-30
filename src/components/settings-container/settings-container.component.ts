@@ -28,12 +28,10 @@ interface SettingsContainerFilter {
 }
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Settings containers let users choose which of their items are visible, using filters on item attributes.
  * @documentation https://zinc.style/components/settings-container
  * @status experimental
  * @since 1.0
- *
- * @dependency zn-example
  *
  * @event zn-show - Emitted when the pull tab panel opens.
  * @event zn-hide - Emitted when the pull tab panel closes.
@@ -48,10 +46,6 @@ interface SettingsContainerFilter {
  *
  * An item fading out after a filter hides it carries `data-leaving` until it is `hidden`, so styles that react to
  * the visible items (e.g. an empty state) can count it as gone while it leaves.
- *
- * @csspart base - The component's base wrapper.
- *
- * @cssproperty --example - An example CSS custom property.
  */
 export default class ZnSettingsContainer extends ZincElement {
   static styles: CSSResultGroup = unsafeCSS(styles);

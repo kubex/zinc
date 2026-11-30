@@ -9,22 +9,15 @@ import type ZnNavbar from "../navbar";
 import styles from './header.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Headers show a page title with breadcrumbs, a back link, an icon and navigation.
  * @documentation https://zinc.style/components/header
  * @status experimental
  * @since 1.0
  *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
  * @slot - The default slot.
- * @slot example - An example slot.
  *
  * @csspart base - The component's base wrapper.
  * @csspart header-right - The container that wraps the actions slot.
- *
- * @cssproperty --example - An example CSS custom property.
  */
 export default class ZnHeader extends ZincElement {
   static styles: CSSResultGroup = unsafeCSS(styles);

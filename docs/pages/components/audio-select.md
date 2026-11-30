@@ -267,47 +267,6 @@ Update the available audio files dynamically by setting the `files` property. Th
 </script>
 ```
 
-### Form Integration
-
-The audio select component works with standard HTML forms. The selected audio URL is submitted as the form value.
-
-```html:preview
-<form id="audio-form">
-  <zn-audio-select
-    id="form-audio-select"
-    name="notificationSound"
-    label="Notification sound"
-    placeholder="Choose your notification"
-  >
-  </zn-audio-select>
-  <br />
-  <zn-button type="submit" variant="primary">Submit</zn-button>
-  <zn-button type="reset">Reset</zn-button>
-</form>
-
-<script type="module">
-  const form = document.getElementById('audio-form');
-  const audioSelect = document.getElementById('form-audio-select');
-
-  audioSelect.files = [
-    { name: 'Chime', url: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/3/34/Sound_Effect_-_Door_Bell.ogg/Sound_Effect_-_Door_Bell.ogg.mp3' },
-    { name: 'Bell', url: 'https://cdn.pixabay.com/download/audio/2021/08/04/audio_12b0c7443c.mp3' },
-    { name: 'Ding', url: 'https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3' }
-  ];
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const formData = new FormData(form);
-    const data = Object.fromEntries(formData);
-    alert('Form submitted!\n\n' + JSON.stringify(data, null, 2));
-  });
-
-  form.addEventListener('reset', () => {
-    audioSelect.value = '';
-  });
-</script>
-```
-
 ### Real-world Example: Audio Settings Panel
 
 A complete example showing how to use the audio select in a settings interface for configuring notification sounds.
@@ -323,7 +282,6 @@ A complete example showing how to use the audio select in a settings interface f
 
     <zn-audio-select
       id="new-message-sound"
-      name="newMessageSound"
       label="New message"
       placeholder="Select a sound"
     >
@@ -331,7 +289,6 @@ A complete example showing how to use the audio select in a settings interface f
 
     <zn-audio-select
       id="mention-sound"
-      name="mentionSound"
       label="@mention"
       placeholder="Select a sound"
     >
@@ -339,14 +296,13 @@ A complete example showing how to use the audio select in a settings interface f
 
     <zn-audio-select
       id="call-sound"
-      name="callSound"
       label="Incoming call"
       placeholder="Select a sound"
     >
     </zn-audio-select>
 
     <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
-      <zn-button type="submit" variant="primary">Save Settings</zn-button>
+      <zn-button type="submit">Save Settings</zn-button>
       <zn-button type="reset">Reset</zn-button>
     </div>
   </form>
@@ -389,8 +345,11 @@ A complete example showing how to use the audio select in a settings interface f
       alert('Audio notifications are disabled');
       return;
     }
-    const formData = new FormData(form);
-    const data = Object.fromEntries(formData);
+    const data = {
+      newMessageSound: newMessageSound.value,
+      mentionSound: mentionSound.value,
+      callSound: callSound.value
+    };
     alert('Settings saved!\n\n' + JSON.stringify(data, null, 2));
   });
 </script>
@@ -401,7 +360,7 @@ A complete example showing how to use the audio select in a settings interface f
 | Property | Attribute | Description | Type | Default |
 |----------|-----------|-------------|------|---------|
 | `value` | `value` | The currently selected audio file URL. When set, the audio player loads this URL for preview. | `string` | `''` |
-| `label` | `label` | The label text displayed above the select control. For labels containing HTML, use the `label` slot instead. | `string` | `''` |
+| `label` | `label` | The label text displayed above the select control. | `string` | `''` |
 | `placeholder` | `placeholder` | Placeholder text shown in the dropdown when no audio file is selected. | `string` | `''` |
 | `files` | `files` | Array of audio files available for selection. Each file object must have `name` (display text) and `url` (audio file URL) properties. | `AudioFile[]` | `[]` |
 
@@ -427,37 +386,11 @@ interface AudioFile {
 The audio select inherits all events from the `zn-select` component. Refer to the [select documentation](/components/select#events) for complete event details.
 :::
 
-## Slots
-
-| Name | Description |
-|------|-------------|
-| (default) | The default slot is not used in the audio select component. Options are generated automatically from the `files` property. |
-| `actions` | Optional slot for action buttons or controls. Inherited from `zn-select`. |
-| `footer` | Optional slot for footer content. Inherited from `zn-select`. |
-
-:::warning
-**Note:** Unlike the standard `zn-select`, the audio select component auto-generates its options from the `files` property. Manual `zn-option` elements in the default slot will be overwritten.
-:::
-
 ## CSS Parts
 
 | Part | Description |
 |------|-------------|
-| `base` | The component's base wrapper element. |
-
-:::tip
-The audio select wraps a `zn-select` component internally, so all CSS parts from `zn-select` are also available. See the [select component CSS parts](/components/select#css-parts) for additional customization options.
-:::
-
-## CSS Custom Properties
-
-| Name | Description |
-|------|-------------|
-| `--example` | An example CSS custom property (inherited from base component). |
-
-:::tip
-The audio select inherits custom properties from the underlying `zn-select` component. See the [select documentation](/components/select) for available custom properties.
-:::
+| `preview` | The play/pause preview button. |
 
 ## Methods
 

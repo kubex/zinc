@@ -61,39 +61,22 @@ column it went `to` and its new `index` in that column. Cancel the event to put 
 
 ### Saving moves
 
-Set `move-uri` to save each move: the board submits a form there with `item`, `from`, `to` and `index`, from each
-element's `value`, so the console sends it like any other form and shows the alerts the response carries. If the
-response has an error status or an error alert, the card goes back and the board emits `zn-error`.
-
-```html
-<zn-kanban move-uri="/tickets/move">
-  <zn-kanban-column value="open" caption="Open">
-    <zn-kanban-item value="TKT-1">Refund request</zn-kanban-item>
-  </zn-kanban-column>
-  <zn-kanban-column value="resolved" caption="Resolved"></zn-kanban-column>
-</zn-kanban>
-```
-
-### Saving moves
-
-Set `submit-on-move` to submit a form each time a card is dropped somewhere new, so the server can save the move
-without any script. The board submits the form it sits in, or the one whose id is in `form`. Naming a form lets cards
-hold forms of their own, which a form around the whole board would not.
+Set `move-uri` to save each move: when a card is dropped somewhere new, the board POSTs a hidden form to that URL.
+If the server refuses the move (an error status or an error alert), the card goes back and the board emits `zn-error`.
 
 The form is submitted with these fields:
 
-| Field    | Value                                                                    |
-|----------|--------------------------------------------------------------------------|
-| `item`   | The `value` of the card that moved.                                      |
-| `from`   | The `value` of the column it left.                                       |
-| `to`     | The `value` of the column it is now in.                                  |
-| `index`  | Its place in that column, counting from 0.                               |
-| `before` | The `value` of the card it now sits above, empty at the end of a column. |
+| Field   | Value                                       |
+|---------|---------------------------------------------|
+| `item`  | The `value` of the card that moved.         |
+| `from`  | The `value` of the column it left.          |
+| `to`    | The `value` of the column it is now in.     |
+| `index` | Its place in that column, counting from 0.  |
+
+This example stops the submit so you can see the fields.
 
 ```html:preview
-<form id="kanban-moves" action="/board/moves" method="post"></form>
-
-<zn-kanban submit-on-move form="kanban-moves">
+<zn-kanban class="kanban-moves" move-uri="/board/moves">
   <zn-kanban-column value="todo" caption="To do">
     <zn-kanban-item value="a">Write proposal</zn-kanban-item>
     <zn-kanban-item value="b">Book kickoff</zn-kanban-item>
@@ -101,14 +84,14 @@ The form is submitted with these fields:
   <zn-kanban-column value="doing" caption="Doing"></zn-kanban-column>
 </zn-kanban>
 
-<pre id="kanban-moves-output">Move a card to see what is submitted</pre>
+<pre class="kanban-moves-output">Move a card to see what is submitted</pre>
 
-<script>
-  const moves = document.querySelector('#kanban-moves');
-  moves.addEventListener('submit', e => {
+<script type="module">
+  document.querySelector('.kanban-moves').addEventListener('submit', e => {
     e.preventDefault();
-    document.querySelector('#kanban-moves-output').textContent =
-      [...new FormData(moves).entries()].map(([key, value]) => `${key} = ${value}`).join('\n');
+    document.querySelector('.kanban-moves-output').textContent =
+      [...new FormData(e.target).entries()].map(([key, value]) => `${key} = ${value}`).join('\n');
+    e.target.remove();
   });
 </script>
 ```

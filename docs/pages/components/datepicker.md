@@ -206,7 +206,7 @@ Datepicker components work seamlessly with standard HTML forms. The datepicker's
   <br />
   <zn-datepicker name="dateRange" label="Date range" range></zn-datepicker>
   <br />
-  <zn-button type="submit" variant="primary">Submit</zn-button>
+  <zn-button type="submit">Submit</zn-button>
   <zn-button type="reset">Reset</zn-button>
 </form>
 
@@ -249,7 +249,7 @@ Datepicker components support native HTML validation attributes like `required`.
     help-text="Please select a future date">
   </zn-datepicker>
 
-  <zn-button type="submit" variant="primary">Submit</zn-button>
+  <zn-button type="submit">Submit</zn-button>
 </form>
 
 <script type="module">
@@ -276,7 +276,7 @@ You can also use custom validation with the `setCustomValidity()` method:
 <form id="custom-validation-form">
   <zn-datepicker id="booking-date" name="bookingDate" label="Booking date"></zn-datepicker>
   <br />
-  <zn-button type="submit" variant="primary">Submit</zn-button>
+  <zn-button type="submit">Submit</zn-button>
 </form>
 
 <script type="module">

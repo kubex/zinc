@@ -36,3 +36,19 @@ milliseconds.
 ```html:preview
 <zn-typewriter speed="40" max-duration="4000">A slower, more deliberate reveal.</zn-typewriter>
 ```
+
+### Events
+
+Listen for `zn-finish` to act once the text has been typed out. It fires again each time new text is appended and
+typed.
+
+```html:preview
+<zn-typewriter class="typewriter-events">Checking your order history now.</zn-typewriter>
+<p>Status: <code class="typewriter-events-out">typing</code></p>
+
+<script type="module">
+  const writer = document.querySelector('.typewriter-events');
+  const out = document.querySelector('.typewriter-events-out');
+  writer.addEventListener('zn-finish', () => out.textContent = 'finished');
+</script>
+```

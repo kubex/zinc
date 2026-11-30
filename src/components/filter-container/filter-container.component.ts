@@ -5,21 +5,12 @@ import ZincElement from '../../internal/zinc-element';
 import styles from './filter-container.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Filter containers show a search input that hides children whose `data-filter` does not match.
  * @documentation https://zinc.style/components/filter-container
  * @status experimental
  * @since 1.0
  *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
  * @slot - The default slot.
- * @slot example - An example slot.
- *
- * @csspart base - The component's base wrapper.
- *
- * @cssproperty --example - An example CSS custom property.
  */
 export default class ZnFilterContainer extends ZincElement {
   static styles: CSSResultGroup = unsafeCSS(styles);

@@ -12,7 +12,7 @@ import ZnButton from "../button";
 import styles from './slideout.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Slideouts slide in from the side of the screen to show extra content without leaving the page.
  * @documentation https://zinc.style/components/slideout
  * @status experimental
  * @since 1.0

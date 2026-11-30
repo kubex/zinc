@@ -113,3 +113,32 @@ Use the `item-selector` attribute to change the CSS selector used to find filter
   </div>
 </zn-key-container>
 ```
+
+### Events
+
+Listen for `zn-change` to react when a key is toggled, and read the active keys with `zn-key[active]`. Each `zn-key`
+also emits its own `zn-change`, which bubbles through the container, so check that the event's target is the
+container.
+
+```html:preview
+<zn-key-container class="key-container-events" filter-attribute="data-type">
+  <zn-key icon="circle" color="primary" attribute="sale" active>Sales</zn-key>
+  <zn-key icon="circle" color="success" attribute="refund" active>Refunds</zn-key>
+
+  <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 4px;">
+    <zn-chip data-type="sale" type="primary">Sale #1001</zn-chip>
+    <zn-chip data-type="refund" type="success">Refund #2001</zn-chip>
+  </div>
+</zn-key-container>
+<p>Active: <code class="key-container-events-out">sale, refund</code></p>
+
+<script type="module">
+  const container = document.querySelector('.key-container-events');
+  const out = document.querySelector('.key-container-events-out');
+  container.addEventListener('zn-change', e => {
+    if (e.target !== container) return;
+    const active = [...container.querySelectorAll('zn-key[active]')].map(key => key.attribute);
+    out.textContent = active.join(', ') || 'none';
+  });
+</script>
+```

@@ -8,7 +8,7 @@ import formControlStyles from '../../form-control.scss';
 import styles from './form-group.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Form groups label and lay out related form controls in a grid.
  * @documentation https://zinc.style/components/form-group
  * @status experimental
  * @since 1.0
@@ -22,7 +22,6 @@ import styles from './form-group.scss';
  * @cssproperty --zn-form-group-aside-width - Width of the label column of an `aside` group.
  * @cssproperty --zn-form-group-column-min - Narrowest a `columns` field gets before the row drops a column.
  * @cssproperty --zn-form-group-column-max - Widest a `columns` field grows.
- *
  */
 export default class ZnFormGroup extends ZincElement {
   static styles: CSSResultGroup = [unsafeCSS(formControlStyles), unsafeCSS(styles)];

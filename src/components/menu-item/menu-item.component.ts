@@ -17,23 +17,16 @@ import type ZnDropdown from "../dropdown";
 import styles from './menu-item.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Menu items are the rows of a menu, as plain actions, checkboxes, radios or links.
  * @documentation https://zinc.style/components/menu-item
  * @status experimental
  * @since 1.0
  *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
  * @slot - The default slot.
- * @slot example - An example slot.
  *
  * @csspart base - The component's base wrapper.
  * @csspart shortcut - The key cap showing the item's `shortcut`.
  * @csspart count - The pill showing the item's `count`.
- *
- * @cssproperty --example - An example CSS custom property.
  */
 export default class ZnMenuItem extends ZincElement {
   static styles: CSSResultGroup = unsafeCSS(styles);

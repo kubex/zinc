@@ -32,8 +32,6 @@ type AllowedInputElement =
  *
  * @slot - The default slot for additional form inputs.
  *
- * @csspart base - The component's base wrapper.
- *
  * @property {string} name - The name of the search input field (default: "search").
  * @property {string} value - The current search value.
  * @property {string} placeholder - The placeholder text for the search input (default: "Search...").

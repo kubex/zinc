@@ -131,8 +131,8 @@ Display user availability status with status indicators.
 ```html:preview
 <div style="display: flex; flex-direction: column; gap: 12px;">
   <div style="display: flex; gap: 12px; align-items: center;">
-    <div style="position: relative; width: 40px; height: 40px; border-radius: 50%; background: var(--zn-color-secondary); display: flex; align-items: center; justify-content: center;">
-      <zn-icon name="person" size="24"></zn-icon>
+    <div style="position: relative; width: 40px; height: 40px; border-radius: 50%; background: var(--zn-color-neutral-200); display: flex; align-items: center; justify-content: center;">
+      <zn-icon src="person" size="24"></zn-icon>
       <div style="position: absolute; bottom: 0; right: 0;">
         <zn-status-indicator type="success"></zn-status-indicator>
       </div>
@@ -140,8 +140,8 @@ Display user availability status with status indicators.
     <span>John Doe - Available</span>
   </div>
   <div style="display: flex; gap: 12px; align-items: center;">
-    <div style="position: relative; width: 40px; height: 40px; border-radius: 50%; background: var(--zn-color-secondary); display: flex; align-items: center; justify-content: center;">
-      <zn-icon name="person" size="24"></zn-icon>
+    <div style="position: relative; width: 40px; height: 40px; border-radius: 50%; background: var(--zn-color-neutral-200); display: flex; align-items: center; justify-content: center;">
+      <zn-icon src="person" size="24"></zn-icon>
       <div style="position: absolute; bottom: 0; right: 0;">
         <zn-status-indicator type="warning"></zn-status-indicator>
       </div>
@@ -149,8 +149,8 @@ Display user availability status with status indicators.
     <span>Jane Smith - Away</span>
   </div>
   <div style="display: flex; gap: 12px; align-items: center;">
-    <div style="position: relative; width: 40px; height: 40px; border-radius: 50%; background: var(--zn-color-secondary); display: flex; align-items: center; justify-content: center;">
-      <zn-icon name="person" size="24"></zn-icon>
+    <div style="position: relative; width: 40px; height: 40px; border-radius: 50%; background: var(--zn-color-neutral-200); display: flex; align-items: center; justify-content: center;">
+      <zn-icon src="person" size="24"></zn-icon>
       <div style="position: absolute; bottom: 0; right: 0;">
         <zn-status-indicator type="error"></zn-status-indicator>
       </div>

@@ -8,7 +8,7 @@ meta:
 
 ### Example Default table
 
-This example demonstrates a simple table using Zinc table components. The table includes a header, body, and footer.
+A plain HTML table picks up Zinc's default styling, including its header, body and footer.
 
 ```html:preview
 
@@ -32,12 +32,12 @@ This example demonstrates a simple table using Zinc table components. The table 
       <td>Row 2, Cell 3</td>
     </tr>
   </tbody>
-  <zn-table-footer>
+  <tfoot>
     <tr>
       <td>Footer 1</td>
       <td>Footer 2</td>
       <td>Footer 3</td>
     </tr>
-  </zn-table-footer>
+  </tfoot>
 </table>
 ```

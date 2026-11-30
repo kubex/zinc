@@ -182,7 +182,7 @@ function isZeroCount(count: TableTab['count']): boolean {
 }
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Data tables display large sets of tabular data with sorting, filtering, pagination and row selection.
  * @documentation https://zinc.style/components/data-table
  * @status experimental
  * @since 1.0
@@ -201,7 +201,6 @@ function isZeroCount(count: TableTab['count']): boolean {
  * @dependency zn-skeleton
  * @dependency zn-data-table-search
  *
- * @slot - The default slot.
  * @slot search - Slot for search component, in the header's right-hand group.
  * @slot sort - Slot for sort component, in the header's right-hand group.
  * @slot filter - Slot for filter component, in the header's right-hand group.
@@ -213,10 +212,6 @@ function isZeroCount(count: TableTab['count']): boolean {
  * @slot inputs - Slot for additional input controls.
  * @slot empty-state - Slot for custom empty state.
  * @slot no-results - Slot for a custom no-results state, shown when a search on a no-initial-load table returns no rows.
- *
- * @csspart base - The component's base wrapper.
- *
- * @cssproperty --example - An example CSS custom property.
  */
 export default class ZnDataTable extends ZincElement {
   static styles: CSSResultGroup = [unsafeCSS(bootStyles), unsafeCSS(styles), unsafeCSS(tableControlsStyles)];

@@ -13,13 +13,13 @@ layout: component
   </zn-navbar>
 
   <zn-sp id="" no-gap divide>
-    <zn-inline-edit padded inline caption="Label 1" value="This is Awesome"></zn-inline-edit>
-    <zn-inline-edit padded inline caption="Label 2" value="This is Awesome"></zn-inline-edit>
+    <zn-inline-edit padded inline value="This is Awesome"></zn-inline-edit>
+    <zn-inline-edit padded inline value="This is Awesome"></zn-inline-edit>
   </zn-sp>
 
   <zn-sp id="something-else" no-gap divide>
-    <zn-inline-edit padded inline caption="Label 3" value="This is not Awesome"></zn-inline-edit>
-    <zn-inline-edit padded inline caption="Label 4" value="This is not Awesome"></zn-inline-edit>
+    <zn-inline-edit padded inline value="This is not Awesome"></zn-inline-edit>
+    <zn-inline-edit padded inline value="This is not Awesome"></zn-inline-edit>
   </zn-sp>
 </zn-tabs>
 ```
@@ -105,14 +105,14 @@ Use the `caption` and `description` attributes to add a header to your tabs comp
     <li tab="preferences">Preferences</li>
   </zn-navbar>
 
-  <zn-sp id="" padded>
-    <zn-inline-edit padded inline caption="Full Name" value="John Doe"></zn-inline-edit>
-    <zn-inline-edit padded inline caption="Email" value="john@example.com"></zn-inline-edit>
+  <zn-sp id="" pad-x pad-y>
+    <zn-inline-edit padded inline value="John Doe"></zn-inline-edit>
+    <zn-inline-edit padded inline value="john@example.com"></zn-inline-edit>
   </zn-sp>
 
-  <zn-sp id="preferences" padded>
-    <zn-inline-edit padded inline caption="Theme" value="Light"></zn-inline-edit>
-    <zn-inline-edit padded inline caption="Language" value="English"></zn-inline-edit>
+  <zn-sp id="preferences" pad-x pad-y>
+    <zn-inline-edit padded inline value="Light"></zn-inline-edit>
+    <zn-inline-edit padded inline value="English"></zn-inline-edit>
   </zn-sp>
 </zn-tabs>
 ```

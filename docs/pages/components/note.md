@@ -129,7 +129,7 @@ Use the `footer` slot to add additional information or actions at the bottom of 
 <zn-note caption="Project Milestone" date="01/20/26" color="green">
   Version 2.0 has been successfully released to all users. Great work team!
   <div slot="footer" style="display: flex; gap: 8px; align-items: center;">
-    <small style="color: var(--zn-color-text-muted);">Posted by John Smith</small>
+    <small style="color: var(--zn-text-color-muted);">Posted by John Smith</small>
     <zn-button color="transparent">View Details</zn-button>
   </div>
 </zn-note>
@@ -230,7 +230,7 @@ Combine header actions and footer content for more complex interactions.
   </ul>
 
   <div slot="footer">
-    <small style="color: var(--zn-color-text-muted);">Next meeting: 01/29/26 at 10:00 AM</small>
+    <small style="color: var(--zn-text-color-muted);">Next meeting: 01/29/26 at 10:00 AM</small>
   </div>
 </zn-note>
 ```
@@ -262,7 +262,7 @@ Combine header actions and footer content for more complex interactions.
   </div>
   Scheduled maintenance window on Sunday, January 26 from 2:00 AM to 6:00 AM EST. Services will be temporarily unavailable during this time.
   <div slot="footer">
-    <small style="color: var(--zn-color-text-muted);">Impact: All services | Duration: ~4 hours</small>
+    <small style="color: var(--zn-text-color-muted);">Impact: All services | Duration: ~4 hours</small>
   </div>
 </zn-note>
 ```

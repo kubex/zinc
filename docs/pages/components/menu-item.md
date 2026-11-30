@@ -1,7 +1,7 @@
 ---
 meta:
   title: Menu Item
-  description:
+  description: Menu items are the rows of a menu, as plain actions, checkboxes, radios or links.
 layout: component
 ---
 

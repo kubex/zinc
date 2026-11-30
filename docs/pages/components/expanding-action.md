@@ -6,12 +6,11 @@ layout: component
 ---
 
 ```html:preview
-<zn-expanding-action icon="new_label"
-                     method="fill"
-                     prefetch>
-  This is the content here, this will probably be loaded from one of the URIs.
-  if count uri is set, use that to retrieve the number to display as a notification
-  if prefetch is set, we need to load the uri which should have the count with it.
+<zn-expanding-action icon="new_label" count="2">
+  <div style="padding: 15px; min-width: 250px;">
+    <h4>Labels</h4>
+    <p>2 labels were added since your last visit</p>
+  </div>
 </zn-expanding-action>
 ```
 
@@ -73,6 +72,33 @@ Set the icon color using the `color` attribute.
     <h4>Warnings</h4>
     <p>2 items require your attention</p>
   </div>
+</zn-expanding-action>
+```
+
+### Count and Color from the Server
+
+Set `context-uri` to have the action send a `HEAD` request to that URL when it first renders. An `x-kubex-count` response header sets the notification count, and an `x-kubex-color` header sets the icon color. Both headers are optional.
+
+```html
+<zn-expanding-action icon="mail"
+                     method="drop"
+                     context-uri="/inbox/summary">
+  …
+</zn-expanding-action>
+```
+
+### Panels Loaded from a URL
+
+Give an element inside the action an `action-uri` to load a panel from that URL. On hover intent or click, the action adds a panel showing "Loading ..." and emits `zn-new-element` on `document` with the panel as `detail.element`; the host app listens for it and loads the URL into the panel. Add `no-prefetch` to create the panel only on click.
+
+When the loaded content renders inside an `app-content` element, a `<meta name="count">` or `<meta name="color">` in it updates the count or icon color.
+
+These docs have no host listener, so this example is not live.
+
+```html
+<zn-expanding-action icon="edit_note" method="drop" no-prefetch>
+  <zn-button action-uri="/notes/recent">Recent notes</zn-button>
+  <zn-button action-uri="/notes/pinned">Pinned notes</zn-button>
 </zn-expanding-action>
 ```
 

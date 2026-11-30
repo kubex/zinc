@@ -19,21 +19,10 @@ interface linkedSelectOptions {
 }
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Linked selects offer options that depend on the value chosen in another select.
  * @documentation https://zinc.style/components/linked-select
  * @status experimental
  * @since 1.0
- *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
- * @slot - The default slot.
- * @slot example - An example slot.
- *
- * @csspart base - The component's base wrapper.
- *
- * @cssproperty --example - An example CSS custom property.
  */
 export default class ZnLinkedSelect extends ZincElement implements ZincFormControl {
   static styles: CSSResultGroup = unsafeCSS(styles);

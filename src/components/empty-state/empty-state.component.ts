@@ -7,21 +7,12 @@ import ZincElement from '../../internal/zinc-element';
 import styles from './empty-state.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Empty states explain that there is nothing to show and what users can do next.
  * @documentation https://zinc.style/components/empty-state
  * @status experimental
  * @since 1.0
  *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
  * @slot - The default slot.
- * @slot example - An example slot.
- *
- * @csspart base - The component's base wrapper.
- *
- * @cssproperty --example - An example CSS custom property.
  */
 export default class ZnEmptyState extends ZincElement {
   static styles: CSSResultGroup = unsafeCSS(styles);

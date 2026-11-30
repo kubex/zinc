@@ -147,7 +147,7 @@ Use the `caption` slot to add custom content to the caption area, such as icons,
   <div slot="caption" style="display: flex; align-items: center; gap: 0.5rem;">
     <zn-icon src="settings"></zn-icon>
     <span>Settings Section</span>
-    <zn-chip size="small" type="info">New</zn-chip>
+    <zn-chip type="info">New</zn-chip>
   </div>
   <p>The caption slot allows you to add custom elements to the title area.</p>
 </zn-collapsible>

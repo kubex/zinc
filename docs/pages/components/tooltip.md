@@ -19,7 +19,7 @@ guidelines: |
     - Or a disabled "Submit" button with the words "Complete required fields" in a tooltip, to remind people why the button is disabled
 
   ### When to Use Something Else
-  - If the supplemental information requires the use of imagery, links, or other interactions, consider a [Popup](/components/popup) or [Drawer](/components/drawer)
+  - If the supplemental information requires the use of imagery, links, or other interactions, consider a [Popup](/components/popup) or [Slideout](/components/slideout)
 ---
 
 ## Examples
@@ -157,7 +157,7 @@ Tooltips can be controlled programmatically by setting the `trigger` attribute t
 <zn-button style="margin-right: 4rem;">Toggle Manually</zn-button>
 
 <zn-tooltip content="This is an avatar" trigger="manual" class="manual-tooltip">
-  <zn-avatar label="User"></zn-avatar>
+  <zn-icon src="person" size="40" color="primary" round></zn-icon>
 </zn-tooltip>
 
 <script>

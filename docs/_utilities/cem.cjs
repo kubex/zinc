@@ -18,9 +18,6 @@ module.exports.getAllComponents = function ()
     {
       if(declaration.customElement)
       {
-        // Generate the dist path based on the src path and attach it to the component
-        declaration.path = module.path.replace(/^src\//, 'dist/').replace(/\.ts$/, '.js');
-
         // Remove members that are private or don't have a description
         const members = declaration.members?.filter(member => member.description && member.privacy !== 'private');
         const methods = members?.filter(prop => prop.kind === 'method' && prop.privacy !== 'private');

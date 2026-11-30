@@ -32,7 +32,7 @@ export interface BulkActionItem {
 }
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Bulk actions let users build a list of field-value pairs to apply to many records at once.
  * @documentation https://zinc.style/components/bulk-actions
  * @status experimental
  * @since 1.0
@@ -41,15 +41,6 @@ export interface BulkActionItem {
  * @dependency zn-input
  * @dependency zn-option
  * @dependency zn-select
- *
- * @event zn-event-name - Emitted as an example.
- *
- * @slot - The default slot.
- * @slot example - An example slot.
- *
- * @csspart base - The component's base wrapper.
- *
- * @cssproperty --example - An example CSS custom property.
  */
 export default class ZnBulkActions extends ZincElement {
   static styles: CSSResultGroup = [unsafeCSS(formElementStyles), unsafeCSS(styles)];

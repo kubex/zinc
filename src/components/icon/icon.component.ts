@@ -73,21 +73,12 @@ export type IconColor =
   | (string & Record<never, never>);
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Icons are symbols that represent actions, objects or concepts, and can show avatars and initials.
  * @documentation https://zinc.style/components/icon
  * @status experimental
  * @since 1.0
  *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
  * @slot - The default slot.
- * @slot example - An example slot.
- *
- * @csspart base - The component's base wrapper.
- *
- * @cssproperty --example - An example CSS custom property.
  */
 // Lineicons' ~600 glyph rules are adopted only by icons that use them: every adopted rule is restyled per shadow
 // root, and icons are the most numerous component on a page (over 1,000 on some views, seconds of style work in Safari).

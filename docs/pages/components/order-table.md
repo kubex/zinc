@@ -1,101 +1,98 @@
 ---
 meta:
-title: OrderTable
-description:
+  title: Order Table
+  description: Order tables show grouped order lines followed by subtotal, shipping, tax, discount and total rows.
 layout: component
 fullWidth: true
 ---
 
 ```html:preview
-<zn-order-table data="{
-  &quot;headers&quot;: [&quot;Product&quot;, &quot;SKU&quot;, &quot;Quantity&quot;, &quot;Unit Price&quot;, &quot;Subtotal&quot;, &quot;Total&quot;],
-  &quot;items&quot;: [
+<zn-order-table>
+{
+  "headers": ["Product", "SKU", "Quantity", "Unit Price", "Subtotal", "Total"],
+  "items": [
     {
-      &quot;caption&quot;: &quot;Electronics&quot;,
-      &quot;summary&quot;: &quot;Devices and accessories&quot;,
-      &quot;data&quot;: [],
-      &quot;sub&quot;: [
+      "caption": "Electronics",
+      "summary": "Devices and accessories",
+      "data": [],
+      "sub": [
         {
-          &quot;caption&quot;: &quot;Wireless Headphones&quot;,
-          &quot;summary&quot;: &quot;Noise-cancelling over-ear model&quot;,
-          &quot;data&quot;: [&quot;ELC-1021&quot;, &quot;Wireless Headphones&quot;, &quot;1&quot;, &quot;£120.00&quot;, &quot;£120.00&quot;]
+          "caption": "Wireless Headphones",
+          "summary": "Noise-cancelling over-ear model",
+          "data": ["ELC-1021", "1", "£120.00", "£120.00", "£120.00"]
         },
         {
-          &quot;caption&quot;: &quot;USB-C Charger&quot;,
-          &quot;summary&quot;: &quot;Fast-charging 65W adapter&quot;,
-          &quot;data&quot;: [&quot;ELC-3054&quot;, &quot;USB-C Charger&quot;, &quot;2&quot;, &quot;£25.00&quot;, &quot;£50.00&quot;]
+          "caption": "USB-C Charger",
+          "summary": "Fast-charging 65W adapter",
+          "data": ["ELC-3054", "2", "£25.00", "£50.00", "£50.00"]
         },
         {
-          &quot;caption&quot;: &quot;Bluetooth Speaker&quot;,
-          &quot;summary&quot;: &quot;Portable waterproof mini speaker&quot;,
-          &quot;data&quot;: [&quot;ELC-4092&quot;, &quot;Bluetooth Speaker&quot;, &quot;1&quot;, &quot;£55.00&quot;, &quot;£55.00&quot;]
+          "caption": "Bluetooth Speaker",
+          "summary": "Portable waterproof mini speaker",
+          "data": ["ELC-4092", "1", "£55.00", "£55.00", "£55.00"]
         }
       ]
     },
     {
-      &quot;caption&quot;: &quot;Home &amp; Kitchen&quot;,
-      &quot;summary&quot;: &quot;Appliances and essentials&quot;,
-      &quot;data&quot;: [],
-      &quot;sub&quot;: [
+      "caption": "Home & Kitchen",
+      "summary": "Appliances and essentials",
+      "data": [],
+      "sub": [
         {
-          &quot;caption&quot;: &quot;Electric Kettle&quot;,
-          &quot;summary&quot;: &quot;1.7L stainless steel kettle&quot;,
-          &quot;data&quot;: [&quot;HMK-2210&quot;, &quot;Electric Kettle&quot;, &quot;1&quot;, &quot;£35.00&quot;, &quot;£35.00&quot;]
+          "caption": "Electric Kettle",
+          "summary": "1.7L stainless steel kettle",
+          "data": ["HMK-2210", "1", "£35.00", "£35.00", "£35.00"]
         },
         {
-          &quot;caption&quot;: &quot;Coffee Grinder&quot;,
-          &quot;summary&quot;: &quot;Adjustable ceramic burr grinder&quot;,
-          &quot;data&quot;: [&quot;HMK-2278&quot;, &quot;Coffee Grinder&quot;, &quot;1&quot;, &quot;£40.00&quot;, &quot;£40.00&quot;]
+          "caption": "Coffee Grinder",
+          "summary": "Adjustable ceramic burr grinder",
+          "data": ["HMK-2278", "1", "£40.00", "£40.00", "£40.00"]
         },
         {
-          &quot;caption&quot;: &quot;Kitchen Scale&quot;,
-          &quot;summary&quot;: &quot;Digital scale, 5kg capacity&quot;,
-          &quot;data&quot;: [&quot;HMK-2321&quot;, &quot;Kitchen Scale&quot;, &quot;1&quot;, &quot;£22.00&quot;, &quot;£22.00&quot;]
+          "caption": "Kitchen Scale",
+          "summary": "Digital scale, 5kg capacity",
+          "data": ["HMK-2321", "1", "£22.00", "£22.00", "£22.00"]
         }
       ]
     },
     {
-      &quot;caption&quot;: &quot;Office Supplies&quot;,
-      &quot;summary&quot;: &quot;Daily work essentials&quot;,
-      &quot;data&quot;: [],
-      &quot;sub&quot;: [
+      "caption": "Office Supplies",
+      "summary": "Daily work essentials",
+      "data": [],
+      "sub": [
         {
-          &quot;caption&quot;: &quot;A4 Notebook&quot;,
-          &quot;summary&quot;: &quot;200 pages, ruled&quot;,
-          &quot;data&quot;: [&quot;OFC-1003&quot;, &quot;A4 Notebook&quot;, &quot;3&quot;, &quot;£4.00&quot;, &quot;£12.00&quot;]
+          "caption": "A4 Notebook",
+          "summary": "200 pages, ruled",
+          "data": ["OFC-1003", "3", "£4.00", "£12.00", "£12.00"]
         },
         {
-          &quot;caption&quot;: &quot;Ballpoint Pen Set&quot;,
-          &quot;summary&quot;: &quot;Pack of 10 blue pens&quot;,
-          &quot;data&quot;: [&quot;OFC-1045&quot;, &quot;Ballpoint Pen Set&quot;, &quot;1&quot;, &quot;£6.00&quot;, &quot;£6.00&quot;]
+          "caption": "Ballpoint Pen Set",
+          "summary": "Pack of 10 blue pens",
+          "data": ["OFC-1045", "1", "£6.00", "£6.00", "£6.00"]
         },
         {
-          &quot;caption&quot;: &quot;Desk Organizer&quot;,
-          &quot;summary&quot;: &quot;Metal mesh, 5 compartments&quot;,
-          &quot;data&quot;: [&quot;OFC-1089&quot;, &quot;Desk Organizer&quot;, &quot;1&quot;, &quot;£18.00&quot;, &quot;£18.00&quot;]
+          "caption": "Desk Organizer",
+          "summary": "Metal mesh, 5 compartments",
+          "data": ["OFC-1089", "1", "£18.00", "£18.00", "£18.00"]
         }
       ]
     }
   ],
-  &quot;subtotal&quot;: &quot;£358.00&quot;,
-  &quot;shipping&quot;: &quot;£4.99&quot;,
-  &quot;tax&quot;: &quot;£34.80&quot;,
-  &quot;discount&quot;: &quot;-£15.00&quot;,
-  &quot;total&quot;: &quot;£382.79&quot;,
-  &quot;paid&quot;: &quot;£250.00&quot;,
-  &quot;remaining&quot;: &quot;£132.79&quot;
+  "subtotal": "£358.00",
+  "shipping": "£4.99",
+  "tax": "£34.80",
+  "discount": "-£15.00",
+  "total": "£382.79",
+  "paid": "£250.00",
+  "remaining": "£132.79"
 }
-"></zn-order-table>
+</zn-order-table>
 ```
 
-## Examples
+Pass the order as JSON, either in the `data` attribute or as the element's text content as above.
 
-### FirstExample
+- `headers` names the columns. The first column shows each line's `caption` and `summary`; `data` fills the rest, in order.
+- An item with `sub` lines is a group: its own row is a heading, and the `sub` lines are listed under it.
+- `subtotal`, `shipping`, `tax`, `discount`, `total`, `paid` and `remaining` are shown as summary rows under the table when set. They are display strings, so format the currency yourself.
 
-TODO
-
-### SecondExample
-
-TODO
-
-
+Below 768px wide, each line is shown as a stacked card instead of a table row.

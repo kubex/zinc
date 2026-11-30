@@ -1,7 +1,7 @@
 ---
 meta:
   title: Absolute Container
-  description:
+  description: The absolute container will take the total inner height of the content (positioned absolute), and set that as it's min height, Creating enough space to show the content.
 layout: component
 ---
 

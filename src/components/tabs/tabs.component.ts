@@ -31,21 +31,12 @@ import styles from './tabs.scss';
 export const tabContainerSelector = 'zn-tabs, zn-page, zn-page-nav, zn-navbar[tabs]';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Tabs organize content into separate views that users switch between.
  * @documentation https://zinc.style/components/tabs
  * @status experimental
  * @since 1.0
  *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
  * @slot - The default slot.
- * @slot example - An example slot.
- *
- * @csspart base - The component's base wrapper.
- *
- * @cssproperty --example - An example CSS custom property.
  */
 export default class ZnTabs extends ZincElement {
   static styles: CSSResultGroup = [unsafeCSS(bootStyles), unsafeCSS(styles)];

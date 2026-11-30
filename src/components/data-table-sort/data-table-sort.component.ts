@@ -4,21 +4,10 @@ import ZincElement from '../../internal/zinc-element';
 import styles from './data-table-sort.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Data table sorts let users pick the field and direction a data table is sorted by.
  * @documentation https://zinc.style/components/data-table-sort
  * @status experimental
  * @since 1.0
- *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
- * @slot - The default slot.
- * @slot example - An example slot.
- *
- * @csspart base - The component's base wrapper.
- *
- * @cssproperty --example - An example CSS custom property.
  */
 export default class ZnDataTableSort extends ZincElement {
   static styles: CSSResultGroup = unsafeCSS(styles);

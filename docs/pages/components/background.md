@@ -17,7 +17,7 @@ layout: component
   overlay-tone="dark"
   floating-icons="school,lightbulb,auto_awesome,psychology,rocket_launch,public"
   style="min-height: 24rem; border-radius: var(--zn-border-radius-large); color: white;">
-  <zn-sp style="max-width: 38rem;" xl>
+  <zn-sp style="max-width: 38rem;" gap="xl">
     <h2>Build a calm, legible canvas</h2>
     <p>The image, movement and contrast treatment stay behind any slotted Zinc or HTML content.</p>
   </zn-sp>
@@ -129,7 +129,7 @@ Icon size follows the background width: 5% of the available space, capped at 150
   overlay-tone="dark"
   floating-icons="rocket_launch,public,star,science,satellite_alt,explore,orbit,auto_awesome"
   style="min-height: 28rem; color: white; --zn-background-floating-icon-color: #d9e2ff;">
-  <zn-sp style="max-width: 34rem;" xl>
+  <zn-sp style="max-width: 34rem;" gap="xl">
     <h2>Explore the next horizon</h2>
     <p>Floating icons remain a background treatment, so the foreground content keeps normal focus and pointer behaviour.</p>
   </zn-sp>

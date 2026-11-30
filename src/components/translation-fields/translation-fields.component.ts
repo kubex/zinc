@@ -22,6 +22,8 @@ const LAYOUTS: { layout: TranslationFieldsLayout, label: string }[] = [
  * @dependency zn-button
  * @dependency zn-navbar
  *
+ * @event zn-change - Emitted when the viewer changes the layout or hides or shows the source.
+ *
  * @slot - The `zn-translation-field`s.
  * @slot actions - Actions level with the layout switch, after the source toggle.
  *

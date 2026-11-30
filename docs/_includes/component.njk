@@ -45,37 +45,6 @@
   {# Markdown content #}
   {{ content | safe }}
 
-  <h2>Importing</h2>
-  <p>
-    If you're using the autoloader or the traditional loader, you can ignore this section. Otherwise, feel free to use
-    any of the following snippets to <a href="/getting-started/installation#cherry-picking">cherry pick</a> this
-    component.
-  </p>
-
-  <zn-collapsible caption="Script">
-    <p>
-      To import this component from <a href="https://www.jsdelivr.com/package/npm/@kubex/zinc">the CDN</a>
-      using a script tag:
-    </p>
-    <pre><code class="language-html">&lt;script type=&quot;module&quot; src=&quot;https://cdn.jsdelivr.net/npm/@kubex/zinc@{{ meta.version }}/dist/{{ component.path }}&quot;&gt;&lt;/script&gt;</code></pre>
-  </zn-collapsible>
-
-  <zn-collapsible caption="JavaScript">
-    <p>
-      To import this component from <a href="https://www.jsdelivr.com/package/npm/@kubex/zinc">the CDN</a>
-      using a JavaScript import:
-    </p>
-    <pre><code
-        class="language-js">import 'https://cdn.jsdelivr.net/npm/@kubex/zinc@{{ meta.version }}/dist/{{ component.path }}';</code></pre>
-  </zn-collapsible>
-
-  <zn-collapsible caption="Bundler">
-    <p>
-      To import this component using <a href="/getting-started/installation#bundling">a bundler</a>:
-    </p>
-    <pre><code class="language-js">import '@kubex/zinc/dist/{{ component.path }}';</code></pre>
-  </zn-collapsible>
-
   {# Slots #}
   {% if component.slots.length %}
     <h2>Slots</h2>
@@ -102,8 +71,6 @@
       {% endfor %}
       </tbody>
     </table>
-
-    <p><em>Learn more about <a href="{{ rootUrl('/getting-started/usage#slots') }}">using slots</a>.</em></p>
   {% endif %}
 
   {# Properties #}
@@ -166,7 +133,7 @@
         <td class="nowrap"><code>updateComplete</code></td>
         <td>
           A read-only promise that resolves when the component has
-          <a href="/getting-started/usage?#component-rendering-and-updating">finished updating</a>.
+          finished updating.
         </td>
         <td></td>
         <td></td>
@@ -174,9 +141,6 @@
       </tr>
       </tbody>
     </table>
-
-    <p><em>Learn more about <a href="{{ rootUrl('/getting-started/usage#attributes-and-properties') }}">attributes and
-          properties</a>.</em></p>
   {% endif %}
 
   {# Events #}
@@ -209,8 +173,6 @@
       {% endfor %}
       </tbody>
     </table>
-
-    <p><em>Learn more about <a href="{{ rootUrl('/getting-started/usage#events') }}">events</a>.</em></p>
   {% endif %}
 
   {# Methods #}
@@ -245,8 +207,6 @@
       {% endfor %}
       </tbody>
     </table>
-
-    <p><em>Learn more about <a href="{{ rootUrl('/getting-started/usage#methods') }}">methods</a>.</em></p>
   {% endif %}
 
   {# Custom Properties #}
@@ -271,9 +231,6 @@
       {% endfor %}
       </tbody>
     </table>
-
-    <p><em>Learn more about <a href="{{ rootUrl('/getting-started/customizing#custom-properties') }}">customizing CSS
-          custom properties</a>.</em></p>
   {% endif %}
 
   {# CSS Parts #}
@@ -296,9 +253,6 @@
       {% endfor %}
       </tbody>
     </table>
-
-    <p><em>Learn more about <a href="{{ rootUrl('/getting-started/customizing/#css-parts') }}">customizing CSS parts</a>.</em>
-    </p>
   {% endif %}
 
   {# Animations #}
@@ -321,9 +275,6 @@
       {% endfor %}
       </tbody>
     </table>
-
-    <p><em>Learn more about <a href="{{ rootUrl('/getting-started/customizing#animations') }}">customizing
-          animations</a>.</em></p>
   {% endif %}
 
   {# Dependencies #}

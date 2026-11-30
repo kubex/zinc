@@ -1,7 +1,7 @@
 ---
 meta:
   title: List Tile Property
-  description:
+  description: Tile properties show a captioned value, with an optional icon, inside a tile.
 layout: component
 ---
 

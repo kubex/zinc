@@ -8,22 +8,14 @@ import ZincElement from '../../internal/zinc-element';
 import styles from './note.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Notes display important information with an optional caption, date and expandable content.
  * @documentation https://zinc.style/components/note
  * @status experimental
  * @since 1.0
  *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
  * @slot caption - The note's caption.
  * @slot date - The note's date.
  * @slot body - The note's body.
- *
- * @csspart base - The component's base wrapper.
- *
- * @cssproperty --example - An example CSS custom property.
  */
 export default class ZnNote extends ZincElement {
   static styles: CSSResultGroup = unsafeCSS(styles);

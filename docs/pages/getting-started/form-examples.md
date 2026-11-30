@@ -73,7 +73,7 @@ components.
         <zn-checkbox value="I'm option 3">Option 3</zn-checkbox>
       </zn-checkbox-group>
 
-      <zn-button type="submit" variant="primary">Submit</zn-button>
+      <zn-button type="submit">Submit</zn-button>
     </zn-form-group>
   </zn-sp>
 </form>

@@ -14,17 +14,11 @@ import formControlStyles from '../../form-control.scss';
 import styles from './rating.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Ratings let users view and give feedback with stars.
  * @documentation https://zinc.style/components/rating
  * @status experimental
  * @since 1.0
  *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
- * @slot - The default slot.
- * @slot example - An example slot.
  * @slot help-text - Text that describes how to use the rating. Alternatively, you can use the `help-text` attribute.
  *
  * @csspart form-control - The form control that wraps the symbols and help text.
@@ -32,7 +26,6 @@ import styles from './rating.scss';
  * @csspart base - The component's base wrapper.
  * @csspart preview - The value shown next to the symbols when `preview` is enabled.
  *
- * @cssproperty --example - An example CSS custom property.
  * @cssproperty --preview-color - The color of the preview value.
  * @cssproperty --preview-size - The font size of the preview value.
  */

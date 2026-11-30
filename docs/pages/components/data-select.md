@@ -241,3 +241,20 @@ A complete form using data-select components.
   </div>
 </form>
 ```
+
+### Events
+
+Listen for `zn-input` to react when an option is picked, and read the new value from `value` (an array with
+`multiple`). `zn-clear` fires when the clear button empties it.
+
+```html:preview
+<zn-data-select class="data-select-events" label="Currency" provider="currency" clearable></zn-data-select>
+<p>Selected: <code class="data-select-events-out">none</code></p>
+
+<script type="module">
+  const select = document.querySelector('.data-select-events');
+  const out = document.querySelector('.data-select-events-out');
+  select.addEventListener('zn-input', () => out.textContent = select.value || 'none');
+  select.addEventListener('zn-clear', () => out.textContent = 'none');
+</script>
+```

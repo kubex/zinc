@@ -43,7 +43,7 @@ When a `zn-header` is included as a child element, the pane automatically integr
   <zn-pane>
     <zn-header caption="Customer Details"
                icon="person">
-      <zn-button slot="actions" primary>Save</zn-button>
+      <zn-button slot="actions">Save</zn-button>
       <zn-button slot="actions">Cancel</zn-button>
     </zn-header>
 
@@ -159,7 +159,7 @@ Panes can be nested within layouts or other container components to create compl
   <div style="flex: 2; border: 1px solid var(--zn-color-neutral-300);">
     <zn-pane>
       <zn-header caption="Main Content" icon="article">
-        <zn-button slot="actions" primary>Action</zn-button>
+        <zn-button slot="actions">Action</zn-button>
       </zn-header>
       <h3>Content Area</h3>
       <p>This is the main content area with independent scrolling.</p>
@@ -178,7 +178,7 @@ A common pattern is using a flush pane with data tables or other components that
 <div style="height: 400px; border: 1px solid var(--zn-color-neutral-300);">
   <zn-pane flush>
     <zn-header caption="Customer List">
-      <zn-button slot="actions" primary icon="add">Add Customer</zn-button>
+      <zn-button slot="actions" icon="add">Add Customer</zn-button>
     </zn-header>
     <zn-sp divide no-gap flush>
       <div style="padding: var(--zn-spacing-medium);">
@@ -214,9 +214,9 @@ Panes are designed to work within full-height layouts, automatically expanding t
     </zn-header>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--zn-spacing-medium);">
-      <zn-stat caption="Total Users" value="1,234"></zn-stat>
-      <zn-stat caption="Active Sessions" value="567"></zn-stat>
-      <zn-stat caption="Revenue" value="$12,345"></zn-stat>
+      <zn-stat caption="Total Users" amount="1234"></zn-stat>
+      <zn-stat caption="Active Sessions" amount="567"></zn-stat>
+      <zn-stat caption="Revenue" amount="12345" currency="$"></zn-stat>
     </div>
 
     <h3>Recent Activity</h3>

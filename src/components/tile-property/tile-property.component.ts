@@ -6,21 +6,12 @@ import ZincElement from '../../internal/zinc-element';
 import styles from './tile-property.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Tile properties show a captioned value, with an optional icon, inside a tile.
  * @documentation https://zinc.style/components/tile-property
  * @status experimental
  * @since 1.0
  *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
  * @slot - The default slot.
- * @slot example - An example slot.
- *
- * @csspart base - The component's base wrapper.
- *
- * @cssproperty --example - An example CSS custom property.
  */
 export default class ZnTileProperty extends ZincElement {
   static styles: CSSResultGroup = unsafeCSS(styles);

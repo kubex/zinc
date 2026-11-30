@@ -33,3 +33,18 @@ Buttons in the `actions` slot sit beside the add button, wrapping below it when 
   <zn-button slot="actions" icon="plus@lu" color="secondary" size="small">Add my IP (203.0.113.7)</zn-button>
 </zn-key-value>
 ```
+
+### Events
+
+Listen for `zn-change` to react when a pair is added, removed or edited, and read the JSON from `value`.
+
+```html:preview
+<zn-key-value class="key-value-events" key-label="Name" value-label="Value"></zn-key-value>
+<p>Value: <code class="key-value-events-out">{}</code></p>
+
+<script type="module">
+  const field = document.querySelector('.key-value-events');
+  const out = document.querySelector('.key-value-events-out');
+  field.addEventListener('zn-change', () => out.textContent = field.value);
+</script>
+```

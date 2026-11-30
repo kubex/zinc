@@ -142,7 +142,7 @@ Combine both header and footer slots for maximum control. The scrollable area si
     </div>
   </div>
 
-  <div slot="footer" style="padding: 1rem; background: var(--zn-color-white); border-top: 1px solid var(--zn-color-neutral-200);">
+  <div slot="footer" style="padding: 1rem; background: var(--zn-panel-background-color); border-top: 1px solid var(--zn-color-neutral-200);">
     <div style="display: flex; gap: 0.5rem;">
       <zn-input placeholder="Type a message..." style="flex: 1;"></zn-input>
       <zn-button icon="send" color="primary">Send</zn-button>
@@ -247,7 +247,7 @@ A practical example showing how to build a chat interface with auto-scrolling an
     </div>
 
     <div style="display: flex; gap: 0.75rem;">
-      <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--zn-color-danger); color: white; display: flex; align-items: center; justify-content: center; font-size: 0.875rem; font-weight: bold; flex-shrink: 0;">
+      <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--zn-color-danger-solid); color: white; display: flex; align-items: center; justify-content: center; font-size: 0.875rem; font-weight: bold; flex-shrink: 0;">
         DB
       </div>
       <div style="flex: 1;">
@@ -259,7 +259,7 @@ A practical example showing how to build a chat interface with auto-scrolling an
     </div>
   </div>
 
-  <div slot="footer" style="padding: 1rem; background: var(--zn-color-white); border-top: 1px solid var(--zn-color-neutral-200);">
+  <div slot="footer" style="padding: 1rem; background: var(--zn-panel-background-color); border-top: 1px solid var(--zn-color-neutral-200);">
     <div style="display: flex; gap: 0.5rem; align-items: center;">
       <zn-button color="secondary" icon="attach_file"></zn-button>
       <zn-input placeholder="Type your message..." style="flex: 1;"></zn-input>
@@ -280,22 +280,22 @@ Perfect for displaying server logs, build output, or any streaming text content.
   </div>
 
   <div style="padding: 1rem; font-family: monospace; font-size: 0.875rem; color: var(--zn-color-neutral-300); line-height: 1.6;">
-    <div style="color: var(--zn-color-info-400);">[INFO] Starting build process...</div>
+    <div style="color: var(--zn-color-info-fg);">[INFO] Starting build process...</div>
     <div style="color: var(--zn-color-neutral-400);">[DEBUG] Loading configuration from config.json</div>
-    <div style="color: var(--zn-color-info-400);">[INFO] Configuration loaded successfully</div>
+    <div style="color: var(--zn-color-info-fg);">[INFO] Configuration loaded successfully</div>
     <div style="color: var(--zn-color-neutral-400);">[DEBUG] Initializing TypeScript compiler</div>
-    <div style="color: var(--zn-color-info-400);">[INFO] Compiling TypeScript files...</div>
+    <div style="color: var(--zn-color-info-fg);">[INFO] Compiling TypeScript files...</div>
     <div style="color: var(--zn-color-neutral-400);">[DEBUG] src/index.ts</div>
     <div style="color: var(--zn-color-neutral-400);">[DEBUG] src/components/button.ts</div>
     <div style="color: var(--zn-color-neutral-400);">[DEBUG] src/components/input.ts</div>
     <div style="color: var(--zn-color-warning-400);">[WARN] Unused variable 'tempVar' in src/utils/helper.ts:45</div>
     <div style="color: var(--zn-color-neutral-400);">[DEBUG] src/utils/helper.ts</div>
     <div style="color: var(--zn-color-success-400);">[SUCCESS] TypeScript compilation complete</div>
-    <div style="color: var(--zn-color-info-400);">[INFO] Bundling assets...</div>
+    <div style="color: var(--zn-color-info-fg);">[INFO] Bundling assets...</div>
     <div style="color: var(--zn-color-neutral-400);">[DEBUG] Processing CSS files</div>
     <div style="color: var(--zn-color-neutral-400);">[DEBUG] Optimizing images</div>
     <div style="color: var(--zn-color-success-400);">[SUCCESS] Assets bundled successfully</div>
-    <div style="color: var(--zn-color-info-400);">[INFO] Running tests...</div>
+    <div style="color: var(--zn-color-info-fg);">[INFO] Running tests...</div>
     <div style="color: var(--zn-color-success-400);">[SUCCESS] All tests passed (42/42)</div>
     <div style="color: var(--zn-color-success-400); font-weight: bold;">[SUCCESS] Build completed in 12.4s</div>
   </div>
@@ -310,7 +310,7 @@ A practical example showing an activity feed that automatically scrolls to show 
 <zn-scroll-container id="activity-feed" height="400px" start-scrolled style="border: 1px solid var(--zn-color-neutral-200); border-radius: 4px; overflow: hidden;">
   <div slot="header" style="padding: 1rem; background: var(--zn-color-neutral-50); border-bottom: 1px solid var(--zn-color-neutral-200); display: flex; justify-content: space-between; align-items: center;">
     <h4 style="margin: 0;">Recent Activity</h4>
-    <zn-chip size="small" type="info">Live</zn-chip>
+    <zn-chip type="info">Live</zn-chip>
   </div>
 
   <div id="feed-content" style="padding: 1rem; display: flex; flex-direction: column; gap: 1rem;">
@@ -359,7 +359,7 @@ A comprehensive example showing how to build a notification center with categori
 
 ```html:preview
 <zn-scroll-container height="450px" start-scrolled style="border: 1px solid var(--zn-color-neutral-200); border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-  <div slot="header" style="padding: 1.25rem; background: var(--zn-color-white); border-bottom: 1px solid var(--zn-color-neutral-200);">
+  <div slot="header" style="padding: 1.25rem; background: var(--zn-panel-background-color); border-bottom: 1px solid var(--zn-color-neutral-200);">
     <div style="display: flex; justify-content: space-between; align-items: center;">
       <div>
         <h3 style="margin: 0;">Notifications</h3>
@@ -386,7 +386,7 @@ A comprehensive example showing how to build a notification center with categori
       </div>
     </div>
 
-    <div style="padding: 1rem; background: var(--zn-color-white); border-bottom: 1px solid var(--zn-color-neutral-200);">
+    <div style="padding: 1rem; background: var(--zn-panel-background-color); border-bottom: 1px solid var(--zn-color-neutral-200);">
       <div style="display: flex; gap: 1rem; align-items: start;">
         <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--zn-color-success); color: white; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
           <zn-icon src="task_alt"></zn-icon>
@@ -401,7 +401,7 @@ A comprehensive example showing how to build a notification center with categori
       </div>
     </div>
 
-    <div style="padding: 1rem; background: var(--zn-color-info-50); border-bottom: 1px solid var(--zn-color-neutral-200);">
+    <div style="padding: 1rem; background: var(--zn-color-info-bg); border-bottom: 1px solid var(--zn-color-neutral-200);">
       <div style="display: flex; gap: 1rem; align-items: start;">
         <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--zn-color-info); color: white; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
           <zn-icon src="comment"></zn-icon>
@@ -417,7 +417,7 @@ A comprehensive example showing how to build a notification center with categori
       </div>
     </div>
 
-    <div style="padding: 1rem; background: var(--zn-color-white); border-bottom: 1px solid var(--zn-color-neutral-200);">
+    <div style="padding: 1rem; background: var(--zn-panel-background-color); border-bottom: 1px solid var(--zn-color-neutral-200);">
       <div style="display: flex; gap: 1rem; align-items: start;">
         <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--zn-color-neutral-400); color: white; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
           <zn-icon src="security"></zn-icon>

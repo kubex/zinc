@@ -22,21 +22,12 @@ interface PageletResponse {
 }
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Confirms ask users to confirm before a critical action runs.
  * @documentation https://zinc.style/components/confirm-modal
  * @status experimental
  * @since 1.0
  *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
  * @slot - The default slot.
- * @slot example - An example slot.
- *
- * @csspart base - The component's base wrapper.
- *
- * @cssproperty --example - An example CSS custom property.
  */
 export default class ZnConfirm extends ZincElement {
   static styles: CSSResultGroup = unsafeCSS(styles);

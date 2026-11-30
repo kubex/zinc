@@ -1,127 +1,112 @@
 ---
 meta:
   title: Button Menu
-  description:
+  description: Automatically hides buttons in a menu when the screen is too small.
 layout: component
 ---
 
 ```html:preview
-
-<zn-button-menu limit="4">
-  <zn-button id="trigger-something" color="error" primary>Cancel</zn-button>
+<zn-button-menu>
+  <zn-button primary icon="edit">Edit</zn-button>
+  <zn-button secondary icon="mail">Email</zn-button>
+  <zn-button secondary icon="call">Call</zn-button>
+  <zn-button icon="download">Export</zn-button>
+  <zn-button id="button-menu-delete" color="error" icon="delete">Delete</zn-button>
   <zn-confirm type="error"
-              trigger="trigger-something"
-              caption="Cancel Action"
-              content="Are you sure you want to cancel this action">
-  </zn-confirm>
-
-  <zn-button primary color="error" icon="house">Something sdf</zn-button>
-  <zn-button id="trigger-anotherone" color="warning"  icon="house">Another One</zn-button>
-  <zn-confirm type="error"
-              trigger="trigger-anotherone"
-              caption="Another Action"
-              content="Are you sure you?">
+              trigger="button-menu-delete"
+              caption="Delete customer"
+              content="Are you sure you want to delete this customer?">
   </zn-confirm>
 </zn-button-menu>
 ```
+
+A button menu lays its buttons out in a row and moves the ones that don't fit into an overflow menu. Mark the buttons that matter most: `primary` buttons are placed first, then `secondary` ones, then the rest. Link a [Confirm](/components/confirm) to a button's `id` with `trigger` to ask before it runs.
 
 ## Examples
 
 ### Button Limit
 
-You can limit the number of buttons that are shown in the menu. The rest will be hidden in a dropdown.
+Set `limit` to show at most that many buttons, however much room there is.
 
 ```html:preview
-
 <zn-button-menu limit="2">
-  <zn-button primary>Something sdf</zn-button>
-  <zn-button >sd</zn-button>
-  <zn-button secondary>fdf</zn-button>
-  <zn-button secondary>fsdsfdf</zn-button>
-  <zn-button >fd</zn-button>
-  <zn-button category="edit">fdsfdf</zn-button>
-  <zn-button primary category="edit">d</zn-button>
-  <zn-button secondary category="view">dfsf</zn-button>
+  <zn-button primary>Edit</zn-button>
+  <zn-button secondary>Email</zn-button>
+  <zn-button secondary>Call</zn-button>
+  <zn-button>Export</zn-button>
 </zn-button-menu>
 ```
 
-### Button Max (1)
+### Levels Shown as Buttons
+
+`max-level` sets which buttons may show as buttons at all: `1` for `primary` only, `2` (the default) for `primary` and `secondary`, and `3` for every button. The rest always go in the overflow menu.
 
 ```html:preview
+<zn-sp>
+  <zn-button-menu max-level="1">
+    <zn-button primary>Primary</zn-button>
+    <zn-button secondary>Secondary</zn-button>
+    <zn-button>Other</zn-button>
+  </zn-button-menu>
 
-<zn-button-menu max-level="1">
-  <zn-button primary>Primary</zn-button>
-  <zn-button secondary>Secondary</zn-button>
-  <zn-button>Default</zn-button>
-  <zn-button>Default 2</zn-button>
+  <zn-button-menu max-level="2">
+    <zn-button primary>Primary</zn-button>
+    <zn-button secondary>Secondary</zn-button>
+    <zn-button>Other</zn-button>
+  </zn-button-menu>
+
+  <zn-button-menu max-level="3">
+    <zn-button primary>Primary</zn-button>
+    <zn-button secondary>Secondary</zn-button>
+    <zn-button>Other</zn-button>
+  </zn-button-menu>
+</zn-sp>
+```
+
+With the default `max-level`, a menu with no `primary` or `secondary` buttons shows only the overflow menu.
+
+```html:preview
+<zn-button-menu>
+  <zn-button>Export</zn-button>
+  <zn-button>Print</zn-button>
 </zn-button-menu>
 ```
 
-### Button Max (2)
+### Grouping the Overflow Menu
+
+Give buttons the same `category` to group them under a submenu named after it when they overflow. A category with a single button is listed on its own.
 
 ```html:preview
-
-<zn-button-menu max-level="2">
-  <zn-button primary>Primary</zn-button>
-  <zn-button secondary>Secondary</zn-button>
-  <zn-button>Default</zn-button>
-  <zn-button>Default 2</zn-button>
-</zn-button-menu>
-```
-
-### Button Max (3)
-
-```html:preview
-
-<zn-button-menu max-level="3">
-  <zn-button primary>Primary</zn-button>
-  <zn-button secondary>Secondary</zn-button>
-  <zn-button>Default</zn-button>
-  <zn-button>Default 2</zn-button>
-</zn-button-menu>
-```
-
-### Button Max (2) - No Primary / Secondary
-
-```html:preview
-
-<zn-button-menu max-level="2">
-  <zn-button>Default</zn-button>
-  <zn-button>Default 2</zn-button>
+<zn-button-menu limit="1">
+  <zn-button primary>Edit</zn-button>
+  <zn-button>Export</zn-button>
+  <zn-button category="manage">Merge</zn-button>
+  <zn-button category="manage">Archive</zn-button>
+  <zn-button category="share">Copy link</zn-button>
 </zn-button-menu>
 ```
 
 ### Max Width
 
-Below is an example of a button menu with a maximum width of 200px. The menu will not exceed this width, even if the
-buttons inside it are wider.
+Set `max-width` in pixels to fit the buttons into less room than the parent offers.
 
 ```html:preview
-
 <zn-button-menu max-width="300">
-  <zn-button primary>Something sdf</zn-button>
-  <zn-button >sd</zn-button>
-  <zn-button secondary>fdf</zn-button>
-  <zn-button secondary>fsdsfdf</zn-button>
-  <zn-button >fd</zn-button>
-  <zn-button category="edit">fdsfdf</zn-button>
-  <zn-button primary category="edit">d</zn-button>
-  <zn-button secondary category="view">dfsf</zn-button>
+  <zn-button primary>Edit</zn-button>
+  <zn-button secondary>Email</zn-button>
+  <zn-button secondary>Call</zn-button>
+  <zn-button secondary>Schedule</zn-button>
 </zn-button-menu>
 ```
 
 ### No Gap
 
-```html:preview
+Add `no-gap` to remove the space between the buttons.
 
-<zn-button-menu no-gap max-width="200">
-  <zn-button primary>Something sdf</zn-button>
-  <zn-button >sd</zn-button>
-  <zn-button secondary>fdf</zn-button>
-  <zn-button secondary>fsdsfdf</zn-button>
-  <zn-button >fd</zn-button>
-  <zn-button category="edit">fdsfdf</zn-button>
-  <zn-button primary category="edit">d</zn-button>
-  <zn-button secondary category="view">dfsf</zn-button>
+```html:preview
+<zn-button-menu no-gap>
+  <zn-button primary>Edit</zn-button>
+  <zn-button secondary>Email</zn-button>
+  <zn-button secondary>Call</zn-button>
 </zn-button-menu>
 ```

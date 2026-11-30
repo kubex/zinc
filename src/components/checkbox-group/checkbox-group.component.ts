@@ -17,7 +17,7 @@ import formControlStyles from '../../form-control.scss';
 import styles from './checkbox-group.scss';
 
 /**
- * @summary Shotrt summary of the component's intended use.
+ * @summary Checkbox groups combine checkboxes into a single form control with one label and value.
  * @documentation https://zinc.style/components/checkbox-group
  * @status experimental
  * @since 1.0

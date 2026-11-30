@@ -21,21 +21,12 @@ interface PageNavigationItem {
 }
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Page navs show grouped links for moving between the sections of a page.
  * @documentation https://zinc.style/components/page-nav
  * @status experimental
  * @since 1.0
  *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
  * @slot - The default slot.
- * @slot example - An example slot.
- *
- * @csspart base - The component's base wrapper.
- *
- * @cssproperty --example - An example CSS custom property.
  */
 export default class ZnPageNav extends ZnTabs {
   static styles: CSSResultGroup = [ZnTabs.styles, unsafeCSS(styles)];

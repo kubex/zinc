@@ -570,7 +570,7 @@ In this preview, filter and search parameters are sent with each request but the
       </zn-navbar>
 
       <zn-sp gap="sm">
-        <zn-filter-wrapper with-submit>
+        <zn-filter-wrapper>
           <zn-form-group label="Quick Search" help-text="Search by common fields">
             <zn-input type="text" name="search" label="Keyword" span="6"></zn-input>
             <zn-input type="currency" name="price" label="Max Price" span="3"></zn-input>
@@ -582,7 +582,7 @@ In this preview, filter and search parameters are sent with each request but the
       </zn-sp>
 
       <zn-sp id="advanced" flush-y>
-        <zn-filter-wrapper with-submit>
+        <zn-filter-wrapper>
           <zn-query-builder
             filters='[
               {"id":"name","name":"Name","operators":["eq","contains"]},

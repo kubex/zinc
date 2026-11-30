@@ -274,7 +274,7 @@ Use the `type="submit"` attribute to create a submit button as a Suffix to the i
 
 ```html:preview
 <zn-input label="Search" placeholder="Search">
-  <zn-button slot="suffix" type="submit" variant="primary" outline>Search</zn-button>
+  <zn-button slot="suffix" type="submit" outline>Search</zn-button>
 </zn-input>
 ```
 
@@ -282,7 +282,7 @@ Or as a Prefix
 
 ```html:preview
 <zn-input label="Search" placeholder="Search">
-  <zn-button slot="prefix" type="submit" variant="primary" outline>Search</zn-button>
+  <zn-button slot="prefix" type="submit" outline>Search</zn-button>
 </zn-input>
 ```
 
@@ -306,7 +306,7 @@ Add the `data-enter-navigation` attribute to a form to enable Enter key navigati
   <br />
   <zn-input name="phone" type="tel" label="Phone"></zn-input>
   <br />
-  <zn-button type="submit" variant="primary">Submit</zn-button>
+  <zn-button type="submit">Submit</zn-button>
 </form>
 
 <script type="module">
@@ -347,7 +347,7 @@ This example demonstrates Enter key navigation with various input types includin
   <br />
   <zn-input name="website" type="url" label="Portfolio Website"></zn-input>
   <br />
-  <zn-button type="submit" variant="primary">Continue</zn-button>
+  <zn-button type="submit">Continue</zn-button>
 </form>
 
 <script type="module">
@@ -404,7 +404,7 @@ Form navigation works with all Zinc form controls including selects, radios, che
   <br /><br />
   <zn-textarea name="description" label="Description (Press Tab to navigate, Enter for new lines)"></zn-textarea>
   <br />
-  <zn-button type="submit" variant="primary">Add Product</zn-button>
+  <zn-button type="submit">Add Product</zn-button>
 </form>
 
 <script type="module">
@@ -463,7 +463,7 @@ Add the `trigger-submit` attribute to make pressing Enter in the input always su
   <br />
   <zn-input name="search" label="Quick Search (Enter submits)" trigger-submit></zn-input>
   <br />
-  <zn-button type="submit" variant="primary">Submit</zn-button>
+  <zn-button type="submit">Submit</zn-button>
 </form>
 
 <script type="module">

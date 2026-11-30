@@ -35,8 +35,6 @@ import type { ECharts } from 'echarts/core';
  * @status experimental
  * @since 1.0
  *
- * @csspart base - The component's base wrapper.
- *
  * @event zn-chart-click - Emitted when a data point, bar or slice is clicked.
  * @event zn-chart-zoom - Emitted when a `zoomable` chart narrows to a dragged range, with `{ from, to }` as x-axis values (category labels on a category axis), or both null when it shows everything again.
  * @event zn-load - Emitted after `data` changes, whether set directly, fetched from `data-url` or streamed live.

@@ -25,7 +25,6 @@ A comprehensive library of 88+ web components built with Lit, designed for moder
 - **Form Integration** - Native form controls that work with standard HTML forms
 - **Customizable** - CSS custom properties and parts for easy styling
 - **Theme Support** - Light/dark mode built-in
-- **Tree-shakeable** - Import only what you need
 
 ## Quick Start
 
@@ -35,10 +34,11 @@ Install Zinc via npm:
 npm install @kubex/zinc
 ```
 
-Import the components you need:
+Import the components and their styles:
 
 ```javascript
 import '@kubex/zinc/dist/zn.min.js';
+import '@kubex/zinc/dist/zn.min.css';
 ```
 
 Use them in your HTML:

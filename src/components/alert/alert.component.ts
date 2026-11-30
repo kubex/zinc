@@ -7,21 +7,12 @@ import ZincElement from '../../internal/zinc-element';
 import styles from './alert.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Alerts display important messages inline or as toast notifications.
  * @documentation https://zinc.style/components/alert
  * @status experimental
  * @since 1.0
  *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
  * @slot - The default slot.
- * @slot example - An example slot.
- *
- * @csspart base - The component's base wrapper.
- *
- * @cssproperty --example - An example CSS custom property.
  */
 export default class ZnAlert extends ZincElement {
   static styles: CSSResultGroup = unsafeCSS(styles);

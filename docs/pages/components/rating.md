@@ -179,7 +179,7 @@ Ratings work seamlessly with forms and will be submitted with form data using th
 
 ```html:preview
 <form id="rating-form">
-  <zn-rating name="product-rating" value="0" label="Rate this product" required></zn-rating>
+  <zn-rating name="product-rating" value="0" label="Rate this product"></zn-rating>
   <br />
   <zn-rating name="service-rating" value="4" label="Rate our service"></zn-rating>
   <br /><br />
@@ -347,7 +347,6 @@ Here's a comprehensive example demonstrating multiple rating features in a produ
     label="Overall Rating"
     max="5"
     precision="0.5"
-    required
   ></zn-rating>
 
   <br />

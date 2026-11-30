@@ -11,7 +11,7 @@ import ZnSkeleton from '../skeleton';
 import styles from './tile.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Tiles are list items with an image, caption, description, properties and actions.
  * @documentation https://zinc.style/components/tile
  * @status experimental
  * @since 1.0
@@ -19,15 +19,10 @@ import styles from './tile.scss';
  * @dependency zn-icon
  * @dependency zn-skeleton
  *
- * @event zn-event-name - Emitted as an example.
- *
  * @slot - The default slot.
- * @slot example - An example slot.
  *
- * @csspart base - The component's base wrapper.
  * @csspart icon - The tinted square around the icon.
  *
- * @cssproperty --example - An example CSS custom property.
  * @cssproperty --zn-tile-hover-caption-color - The caption color while a linked tile is hovered.
  * @cssproperty --zn-tile-hover-caption-decoration - The caption text decoration while a linked tile is hovered.
  */

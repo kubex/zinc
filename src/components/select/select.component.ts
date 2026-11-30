@@ -24,7 +24,7 @@ import formControlStyles from '../../form-control.scss';
 import styles from './select.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Selects let users choose items from a menu of predefined options.
  * @documentation https://zinc.style/components/select
  * @status experimental
  * @since 1.0

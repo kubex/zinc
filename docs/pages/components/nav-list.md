@@ -130,3 +130,26 @@ scrolls inside the card once it reaches the cap.
 
 The list is a single tab stop. Arrow Up and Arrow Down move between items, Home and End jump to the first and last, and
 Enter or Space selects the focused item.
+
+### Reordering
+
+Add `sortable` to let the items be dragged, or moved with Alt+Arrow keys, into a new order. Listen for `zn-change`
+(or `zn-reorder`) after each move, and read the order from `value`: `[{key, priority}]` JSON keyed by each item's
+`value` (or `tab`), counting from 1.
+
+```html:preview
+<zn-nav-list class="nav-list-events" sortable>
+  <zn-nav-item value="monthly">Monthly plans</zn-nav-item>
+  <zn-nav-item value="annual">Annual plans</zn-nav-item>
+  <zn-nav-item value="billing">Billing preferences</zn-nav-item>
+</zn-nav-list>
+<p>Order: <code class="nav-list-events-out"></code></p>
+
+<script type="module">
+  const list = document.querySelector('.nav-list-events');
+  const out = document.querySelector('.nav-list-events-out');
+  const show = () => out.textContent = list.value;
+  customElements.whenDefined('zn-nav-list').then(show);
+  list.addEventListener('zn-change', show);
+</script>
+```

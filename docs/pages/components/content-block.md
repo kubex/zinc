@@ -1,7 +1,7 @@
 ---
 meta:
   title: Content Block
-  description:
+  description: Content blocks show a message from a sender, switchable between its text and HTML versions, with attachments.
 layout: component
 ---
 

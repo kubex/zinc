@@ -1258,7 +1258,7 @@ Controls the color of the arrow. The default is `rgb(0, 0, 0, 0.9)`.
     <span class="popup-css-arrow-color-label popup-css-arrow-color-label--success">Green arrow</span>
   </zn-popup>
 
-  <zn-popup placement="top" arrow active style="--arrow-color: var(--zn-color-error-600);">
+  <zn-popup placement="top" arrow active style="--arrow-color: var(--zn-color-danger-600);">
     <span slot="anchor"></span>
     <span class="popup-css-arrow-color-label popup-css-arrow-color-label--error">Red arrow</span>
   </zn-popup>
@@ -1298,7 +1298,7 @@ Controls the color of the arrow. The default is `rgb(0, 0, 0, 0.9)`.
   }
 
   .popup-css-arrow-color-label--error {
-    background: var(--zn-color-error-600);
+    background: var(--zn-color-danger-600);
   }
 
   .popup-css-arrow-color-label--warning {

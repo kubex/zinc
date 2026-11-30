@@ -1,7 +1,7 @@
 ---
 meta:
   title: Item
-  description:
+  description: Used for listing items in a description list. Caption on the right, content on the left.
 layout: component
 ---
 
@@ -136,8 +136,8 @@ Example of multiple actions in a description item.
   <div><strong>Postal Code</strong> Example here </div>
   <div><strong>Country</strong> Example here </div>
   
-  <zn-button id="address-modal" slot="actions" color="secondary" modal>Edit</zn-button>
-  <zn-button id="address-modal" slot="actions" color="secondary" modal>Edit</zn-button>
+  <zn-button id="address-modal" slot="actions" color="secondary">Edit</zn-button>
+  <zn-button id="address-modal" slot="actions" color="secondary">Edit</zn-button>
   
 </zn-item>
 ```

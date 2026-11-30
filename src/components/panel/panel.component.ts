@@ -19,7 +19,6 @@ import styles from './panel.scss';
  * @slot actions - Actions displayed in the panel header (buttons, chips, etc).
  * @slot footer - Content displayed in the panel footer.
  *
- * @csspart base - The component's base wrapper.
  * @csspart header - The header region, when a caption or actions are given.
  * @csspart header-content - The padded row inside the header, forwarded from zn-header.
  * @csspart header-left - The caption and description, forwarded from zn-header.

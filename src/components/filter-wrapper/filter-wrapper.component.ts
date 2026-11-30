@@ -23,21 +23,12 @@ type AllowedInputElement =
   | ZnQueryBuilder
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Filter wrappers submit the filter inputs inside them to a parent data table.
  * @documentation https://zinc.style/components/filter-wrapper
  * @status experimental
  * @since 1.0
  *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
  * @slot - The default slot.
- * @slot example - An example slot.
- *
- * @csspart base - The component's base wrapper.
- *
- * @cssproperty --example - An example CSS custom property.
  */
 export default class ZnFilterWrapper extends ZincElement {
   static styles: CSSResultGroup = unsafeCSS(styles);

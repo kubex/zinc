@@ -8,7 +8,7 @@ import ZincElement from '../../internal/zinc-element';
 import styles from './well.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Wells display informational content in a subtle, contained box.
  * @documentation https://zinc.style/components/well
  * @status experimental
  * @since 1.0

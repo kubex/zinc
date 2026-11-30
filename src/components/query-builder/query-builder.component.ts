@@ -133,7 +133,7 @@ export interface CreatedRule {
 }
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Query builders let users build a list of filter rules from a set of fields and operators.
  * @documentation https://zinc.style/components/query-builder
  * @status experimental
  * @since 1.0
@@ -143,12 +143,8 @@ export interface CreatedRule {
  * @dependency zn-option
  * @dependency zn-select
  *
- * @slot - The default slot.
- * @slot example - An example slot.
  *
- * @csspart base - The component's base wrapper.
  *
- * @cssproperty --example - An example CSS custom property.
  */
 export default class ZnQueryBuilder extends ZincElement implements ZincFormControl {
   static styles: CSSResultGroup = [unsafeCSS(formElementStyles), unsafeCSS(styles)];

@@ -10,21 +10,10 @@ import ZincElement from '../../internal/zinc-element';
 import styles from './table.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Tables render rows from JSON data, with optional row actions and a fixed first column.
  * @documentation https://zinc.style/components/table
  * @status experimental
  * @since 1.0
- *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
- * @slot - The default slot.
- * @slot example - An example slot.
- *
- * @csspart base - The component's base wrapper.
- *
- * @cssproperty --example - An example CSS custom property.
  */
 export default class ZnTable extends ZincElement {
   static styles: CSSResultGroup = unsafeCSS(styles);

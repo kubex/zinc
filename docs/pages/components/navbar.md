@@ -1,7 +1,7 @@
 ---
 meta:
   title: Navbar
-  description:
+  description: Navbars show a row of tabs for switching between views, with optional counts, icons and expanding actions.
 layout: component
 ---
 
@@ -16,44 +16,41 @@ layout: component
 
 ### Stacked
 
-```html:preview
+Add `stacked` to list the tabs vertically, such as in the `left` slot of a [Tabs](/components/tabs). Give each navigation item a `tab` matching the `id` of its panel.
 
+```html:preview
 <zn-tabs>
-  <zn-navbar
-    slot="left"
-    stacked
-    navigation="[{&quot;path&quot;:&quot;#&quot;,&quot;icon&quot;:&quot;phone&quot;},{&quot;path&quot;:&quot;#&quot;,&quot;icon&quot;:&quot;home&quot;}]">
-  </zn-navbar>
-  
-  <div id="">
-000000
+  <zn-navbar slot="left"
+             stacked
+             navigation='[{"tab":"calls","icon":"phone"},{"tab":"home","icon":"home"}]'></zn-navbar>
+
+  <div id="calls">
+    <zn-sp>Recent calls</zn-sp>
   </div>
-  <div id="1">
-111111
+  <div id="home">
+    <zn-sp>Home</zn-sp>
   </div>
 </zn-tabs>
 ```
 
-### Second Example
+### Expanding Actions
+
+Put [Expanding Actions](/components/expanding-action) inside the navbar to show them at the end of the tab row.
 
 ```html:preview
-
-  <zn-navbar
-  navigation="[{&quot;path&quot;:&quot;#&quot;,&quot;title&quot;:&quot;Dashboard&quot;},{&quot;path&quot;:&quot;#&quot;,&quot;title&quot;:&quot;Another&quot;}]">
-    
-  <zn-expanding-action icon="new_label"
-                       content-uri="/test"
-                       method="drop"></zn-expanding-action>
-  </zn-navbar>
+<zn-navbar navigation='[{"path":"#","title":"Dashboard"},{"path":"#","title":"Reports"}]'>
+  <zn-expanding-action icon="new_label" method="drop">
+    <p>Recent labels</p>
+  </zn-expanding-action>
+</zn-navbar>
 ```
 
+### Icon Bar
 
-### Third Example
+Add `icon-bar` to draw the tabs as equal-width buttons on a bordered panel.
 
 ```html:preview
-
-<zn-navbar small icon-bar rounded  navigation="[{&quot;path&quot;:&quot;#&quot;,&quot;title&quot;:&quot;HTML&quot;},{&quot;path&quot;:&quot;#&quot;,&quot;title&quot;:&quot;Text&quot;}]">>
-</zn-navbar>
+<zn-navbar icon-bar navigation='[{"path":"#","title":"HTML"},{"path":"#","title":"Text"}]'></zn-navbar>
 ```
 
 ### Pill

@@ -305,7 +305,7 @@ A practical example showing credential management in a settings interface.
     <div>
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
         <strong>Public Key</strong>
-        <zn-chip size="small" type="success">Active</zn-chip>
+        <zn-chip type="success">Active</zn-chip>
       </div>
       <zn-reveal duration="5000"
                  initial="pk_live_••••••••••••••••••••"
@@ -320,7 +320,7 @@ A practical example showing credential management in a settings interface.
     <div>
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
         <strong>Secret Key</strong>
-        <zn-chip size="small" type="warning">Sensitive</zn-chip>
+        <zn-chip type="warning">Sensitive</zn-chip>
       </div>
       <zn-reveal duration="5000"
                  initial="sk_live_••••••••••••••••••••"
@@ -335,7 +335,7 @@ A practical example showing credential management in a settings interface.
     <div>
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
         <strong>Webhook Secret</strong>
-        <zn-chip size="small" type="info">Optional</zn-chip>
+        <zn-chip type="info">Optional</zn-chip>
       </div>
       <zn-reveal duration="5000"
                  initial="whsec_••••••••••••••••••••"

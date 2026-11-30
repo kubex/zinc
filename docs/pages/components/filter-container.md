@@ -77,25 +77,16 @@ Filter a simple list of items by adding the `data-filter` attribute.
 </zn-filter-container>
 ```
 
-### Card List
+### Tile List
 
-Filter a list of card components.
+Filter a list of tiles.
 
 ```html:preview
 <zn-filter-container>
   <div style="display: grid; gap: 10px;">
-    <zn-card data-filter="Product Alpha">
-      <div slot="header">Product Alpha</div>
-      <div>Description of Product Alpha</div>
-    </zn-card>
-    <zn-card data-filter="Product Beta">
-      <div slot="header">Product Beta</div>
-      <div>Description of Product Beta</div>
-    </zn-card>
-    <zn-card data-filter="Product Gamma">
-      <div slot="header">Product Gamma</div>
-      <div>Description of Product Gamma</div>
-    </zn-card>
+    <zn-tile data-filter="Product Alpha" caption="Product Alpha" description="Description of Product Alpha"></zn-tile>
+    <zn-tile data-filter="Product Beta" caption="Product Beta" description="Description of Product Beta"></zn-tile>
+    <zn-tile data-filter="Product Gamma" caption="Product Gamma" description="Description of Product Gamma"></zn-tile>
   </div>
 </zn-filter-container>
 ```
@@ -177,21 +168,9 @@ Filter products with multiple data points in the filter attribute.
 ```html:preview
 <zn-filter-container>
   <div style="display: grid; gap: 10px;">
-    <zn-card data-filter="Laptop Computer Electronics">
-      <div slot="header">Laptop</div>
-      <div>Category: Electronics</div>
-      <div>Type: Computer</div>
-    </zn-card>
-    <zn-card data-filter="Smartphone Mobile Electronics">
-      <div slot="header">Smartphone</div>
-      <div>Category: Electronics</div>
-      <div>Type: Mobile</div>
-    </zn-card>
-    <zn-card data-filter="Headphones Audio Electronics">
-      <div slot="header">Headphones</div>
-      <div>Category: Electronics</div>
-      <div>Type: Audio</div>
-    </zn-card>
+    <zn-tile data-filter="Laptop Computer Electronics" caption="Laptop" description="Electronics · Computer"></zn-tile>
+    <zn-tile data-filter="Smartphone Mobile Electronics" caption="Smartphone" description="Electronics · Mobile"></zn-tile>
+    <zn-tile data-filter="Headphones Audio Electronics" caption="Headphones" description="Electronics · Audio"></zn-tile>
   </div>
 </zn-filter-container>
 ```

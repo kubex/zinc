@@ -8,19 +8,12 @@ import ZincElement from '../../internal/zinc-element';
 import styles from './scroll-container.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Scroll containers scroll their content between a fixed header and footer.
  * @documentation https://zinc.style/components/scroll-container
  * @status experimental
  * @since 1.0
  *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
  * @slot - The default slot.
- * @slot example - An example slot.
- *
- * @csspart base - The component's base wrapper.
  *
  * @cssproperty --zn-scroll-container-height - The height and maximum height of the scroll container.
  * @cssproperty --zn-scroll-container-gutter-gap - With `stable-gutter`, the gap between the content and the scrollbar.

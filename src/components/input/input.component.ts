@@ -36,7 +36,7 @@ export function rangeFillPercent(value: unknown, min: unknown, max: unknown): nu
 }
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Inputs collect data from the user.
  * @documentation https://zinc.style/components/input
  * @status experimental
  * @since 1.0

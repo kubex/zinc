@@ -44,7 +44,7 @@ Menus are commonly used inside dropdowns to create action menus or context menus
 
 ```html:preview
 <zn-dropdown placement="bottom-start">
-  <zn-button slot="trigger" caret>Actions</zn-button>
+  <zn-button slot="trigger">Actions</zn-button>
   <zn-menu>
     <zn-menu-item>Edit</zn-menu-item>
     <zn-menu-item>Duplicate</zn-menu-item>
@@ -117,7 +117,7 @@ A typical actions menu: a label, items with icons and shortcuts, and a destructi
 
 ```html:preview
 <zn-dropdown>
-  <zn-button slot="trigger" caret color="secondary">Actions</zn-button>
+  <zn-button slot="trigger" color="secondary">Actions</zn-button>
   <zn-menu>
     <zn-menu-label>Customer</zn-menu-label>
     <zn-menu-item shortcut="E"><zn-icon slot="prefix" src="mail@lu" size="18"></zn-icon>Send email</zn-menu-item>
@@ -173,7 +173,7 @@ Use the `value` attribute to associate a value with each menu item. This is usef
 
 ```html:preview
 <zn-dropdown placement="bottom-start">
-  <zn-button slot="trigger" caret>Select Action</zn-button>
+  <zn-button slot="trigger">Select Action</zn-button>
   <zn-menu id="value-menu">
     <zn-menu-item value="edit">Edit</zn-menu-item>
     <zn-menu-item value="copy">Copy</zn-menu-item>
@@ -351,7 +351,7 @@ Menus support full keyboard navigation:
 
 ```html:preview
 <zn-dropdown placement="bottom-start">
-  <zn-button slot="trigger" caret>Navigate with Keyboard</zn-button>
+  <zn-button slot="trigger">Navigate with Keyboard</zn-button>
   <zn-menu>
     <zn-menu-item>
       <zn-icon slot="prefix" src="edit" size="20"></zn-icon>
@@ -400,7 +400,7 @@ A comprehensive example showing various menu features together.
 
 ```html:preview
 <zn-dropdown placement="bottom-start">
-  <zn-button slot="trigger" caret>File Options</zn-button>
+  <zn-button slot="trigger">File Options</zn-button>
   <zn-menu id="complex-menu">
     <zn-menu-item value="new">
       <zn-icon slot="prefix" src="add" size="20"></zn-icon>
@@ -480,7 +480,7 @@ Menus emit the following events:
 
 ```html:preview
 <zn-dropdown placement="bottom-start">
-  <zn-button slot="trigger" caret>Actions</zn-button>
+  <zn-button slot="trigger">Actions</zn-button>
   <zn-menu id="event-menu">
     <zn-menu-item value="action1">Action 1</zn-menu-item>
     <zn-menu-item value="action2">Action 2</zn-menu-item>
@@ -526,7 +526,7 @@ Individual menu items emit their own events:
 
 ```html:preview
 <zn-dropdown placement="bottom-start">
-  <zn-button slot="trigger" caret>Select Item</zn-button>
+  <zn-button slot="trigger">Select Item</zn-button>
   <zn-menu>
     <zn-menu-item id="item1" value="first">First Item</zn-menu-item>
     <zn-menu-item id="item2" value="second">Second Item</zn-menu-item>

@@ -1,7 +1,7 @@
 ---
 meta:
   title: Settings Container
-  description:
+  description: Settings containers let users choose which of their items are visible, using filters on item attributes.
 layout: component
 ---
 
@@ -59,8 +59,8 @@ You can add filters to toggle visibility of specific elements based on their att
 
 ### Specific Elements Only
 
-You can pass to the settings container only specific elements you want to be affected by the filters.
-for example by adding item-selector="zn-inline-edit" only the inline edit elements will be affected by the filters.
+Give a filter an `item-selector` to limit it to the items matching that selector. Here one filter toggles only the
+inline edits and the other only the tiles. Start the selector with `>` to also search inside shadow roots.
 
 ```html:preview
 
@@ -94,9 +94,9 @@ for example by adding item-selector="zn-inline-edit" only the inline edit elemen
 </style>
 
 <div style="width: 100%; height: 300px; border: 1px solid #ccc;">
-  <zn-settings-container item-selector="zn-inline-edit">
+  <zn-settings-container>
 
-    <zn-inline-edit private caption="Something" value="1" action="#" method="GET"
+    <zn-inline-edit private value="1"
                     options="{&quot;1&quot;: &quot;Option 1&quot;,&quot;2&quot;: &quot;Option 2&quot;}">
     </zn-inline-edit>
 
@@ -114,7 +114,7 @@ for example by adding item-selector="zn-inline-edit" only the inline edit elemen
       </div>
     </zn-tile>
 
-    <zn-inline-edit original caption="Something" value="1" action="#" method="GET"
+    <zn-inline-edit original value="1"
                     options="{&quot;1&quot;: &quot;Option 1&quot;,&quot;2&quot;: &quot;Option 2&quot;}">
     </zn-inline-edit>
 
@@ -186,4 +186,27 @@ settings toggle when the navbar is the only control.
   <p read>Read message</p>
   <p>Another unread message</p>
 </zn-settings-container>
+```
+
+### Events
+
+With `pull-tab`, listen for `zn-show` and `zn-hide` to react when the panel opens and closes. Check that the event's
+target is the container, since popups inside it emit the same events.
+
+```html:preview
+<div style="width: 100%; height: 200px; border: 1px solid #ccc;">
+  <zn-settings-container class="settings-container-events" pull-tab>
+    <p>Unread message</p>
+    <p read>Read message</p>
+    <div slot="filter" attribute="read" default="true">Show read messages</div>
+  </zn-settings-container>
+</div>
+<p>Panel: <code class="settings-container-events-out">closed</code></p>
+
+<script type="module">
+  const container = document.querySelector('.settings-container-events');
+  const out = document.querySelector('.settings-container-events-out');
+  container.addEventListener('zn-show', e => { if (e.target === container) out.textContent = 'open'; });
+  container.addEventListener('zn-hide', e => { if (e.target === container) out.textContent = 'closed'; });
+</script>
 ```

@@ -47,22 +47,12 @@ export interface EditorFeatureConfig {
 const DOCUMENT_OUTLINES_ID = 'zn-editor-outlines';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Editors are Quill-based rich text fields for formatted content, images, attachments and more.
  * @documentation https://zinc.style/components/editor
  * @status experimental
  * @since 1.0
  *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
- * @slot - The default slot.
- * @slot example - An example slot.
  * @slot help-text - Text under the editor. Alternatively, use the `help-text` attribute.
- *
- * @csspart base - The component's base wrapper.
- *
- * @cssproperty --example - An example CSS custom property.
  */
 export default class ZnEditor extends ZincElement implements ZincFormControl {
   static styles: CSSResultGroup = [unsafeCSS(formControlStyles), unsafeCSS(styles)];

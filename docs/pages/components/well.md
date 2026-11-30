@@ -137,7 +137,7 @@ Wells can contain rich HTML content including formatted text, links, and nested 
 <zn-well icon="description">
   <div>
     <strong>Document Type:</strong> Configuration File<br />
-    <small style="color: var(--zn-color-text-muted);">Last modified: 01/23/26</small>
+    <small style="color: var(--zn-text-color-muted);">Last modified: 01/23/26</small>
   </div>
   <zn-button slot="action" color="transparent">View</zn-button>
 </zn-well>
@@ -323,22 +323,22 @@ Combine inline wells with other content for compact information display.
 <div style="display: flex; flex-direction: column; gap: 12px;">
   <zn-well icon="filter_1">
     <strong>Step 1:</strong> Data Collection
-    <span slot="action"><small style="color: var(--zn-color-text-muted);">Completed</small></span>
+    <span slot="action"><small style="color: var(--zn-text-color-muted);">Completed</small></span>
   </zn-well>
 
   <zn-well icon="filter_2">
     <strong>Step 2:</strong> Processing
-    <span slot="action"><small style="color: var(--zn-color-text-success);">In Progress (65%)</small></span>
+    <span slot="action"><small style="color: var(--zn-color-success-fg);">In Progress (65%)</small></span>
   </zn-well>
 
   <zn-well icon="filter_3">
     <strong>Step 3:</strong> Validation
-    <span slot="action"><small style="color: var(--zn-color-text-muted);">Pending</small></span>
+    <span slot="action"><small style="color: var(--zn-text-color-muted);">Pending</small></span>
   </zn-well>
 
   <zn-well icon="filter_4">
     <strong>Step 4:</strong> Export Results
-    <span slot="action"><small style="color: var(--zn-color-text-muted);">Pending</small></span>
+    <span slot="action"><small style="color: var(--zn-text-color-muted);">Pending</small></span>
   </zn-well>
 </div>
 ```

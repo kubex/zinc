@@ -21,7 +21,7 @@ import styles from './checkbox.scss';
 type ColorOption = 'default' | 'primary' | 'secondary' | 'error' | 'info' | 'success' | 'warning' | 'transparent';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Checkboxes let users toggle an option on or off.
  * @documentation https://zinc.style/components/checkbox
  * @status experimental
  * @since 1.0

@@ -19,7 +19,7 @@ import selectionCardStyles from '../../selection-card.scss';
 import styles from './radio.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Radios let users pick a single option from a group.
  * @documentation https://zinc.style/components/radio
  * @status experimental
  * @since 1.0

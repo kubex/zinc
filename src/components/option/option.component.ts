@@ -9,7 +9,7 @@ import ZnIcon from "../icon";
 import styles from './option.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Options are the choices inside a select, badge or similar menu.
  * @documentation https://zinc.style/components/option
  * @status experimental
  * @since 1.0

@@ -1,7 +1,7 @@
 ---
 meta:
   title: Query Builder
-  description:
+  description: Query builders let users build a list of filter rules from a set of fields and operators.
 layout: component
 ---
 

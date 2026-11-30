@@ -119,7 +119,7 @@ The form will not be submitted if a required field is incomplete.
   <zn-checkbox value="I'm option 3">Option 3</zn-checkbox>
 </zn-checkbox-group>
   <br /><br />
-  <zn-button type="submit" variant="primary">Submit</zn-button>
+  <zn-button type="submit">Submit</zn-button>
 </form>
 
 <script type="module">
@@ -154,8 +154,8 @@ entered. This only works with `<zn-input>` elements.
     <input type="text" id="text" name="text">
   </zn-input>
   <br />
-  <zn-button type="submit" variant="primary">Submit</zn-button>
-  <zn-button type="reset" variant="default">Reset</zn-button>
+  <zn-button type="submit">Submit</zn-button>
+  <zn-button type="reset" color="secondary">Reset</zn-button>
 </form>
 
 <script type="module">
@@ -188,8 +188,8 @@ Some input types will automatically trigger constraints, such as `email` and `ur
     <input type="text" id="text" name="text">
   </zn-input>
   <br />
-  <zn-button type="submit" variant="primary">Submit</zn-button>
-  <zn-button type="reset" variant="default">Reset</zn-button>
+  <zn-button type="submit">Submit</zn-button>
+  <zn-button type="reset" color="secondary">Reset</zn-button>
 </form>
 
 <script type="module">
@@ -221,8 +221,8 @@ again with an empty string.
     <input type="text" id="text" name="text">
   </zn-input>
   <br />
-  <zn-button type="submit" variant="primary">Submit</zn-button>
-  <zn-button type="reset" variant="default">Reset</zn-button>
+  <zn-button type="submit">Submit</zn-button>
+  <zn-button type="reset" color="secondary">Reset</zn-button>
 </form>
 
 <script type="module">
@@ -278,7 +278,7 @@ as registration forms, checkout flows, or data entry interfaces.
   <br />
   <zn-input name="phone" type="tel" label="Phone"></zn-input>
   <br />
-  <zn-button type="submit" variant="primary">Submit</zn-button>
+  <zn-button type="submit">Submit</zn-button>
 </form>
 
 <script type="module">
@@ -350,7 +350,7 @@ This example demonstrates Enter key navigation with all available Zinc form cont
   <br /><br />
   <zn-textarea name="bio" label="Bio (Press Tab to navigate, Enter for newlines)"></zn-textarea>
   <br />
-  <zn-button type="submit" variant="primary">Submit Application</zn-button>
+  <zn-button type="submit">Submit Application</zn-button>
 </form>
 
 <script type="module">
@@ -490,8 +490,8 @@ fields to see how validity changes with user input.
 
 <zn-checkbox value="accept" required>Accept terms and conditions</zn-checkbox>
 
-  <zn-button type="submit" variant="primary">Submit</zn-button>
-  <zn-button type="reset" variant="default">Reset</zn-button>
+  <zn-button type="submit">Submit</zn-button>
+  <zn-button type="reset" color="secondary">Reset</zn-button>
 </form>
 
 <script type="module">
@@ -593,8 +593,8 @@ validation errors. This example demonstrates a primitive way to do this.
   </zn-input>
   <div id="name-error" aria-live="polite" hidden></div>
 
-  <zn-button type="submit" variant="primary">Submit</zn-button>
-  <zn-button type="reset" variant="default">Reset</zn-button>
+  <zn-button type="submit">Submit</zn-button>
+  <zn-button type="reset" color="secondary">Reset</zn-button>
 </form>
 
 <script type="module">

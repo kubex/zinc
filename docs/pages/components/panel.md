@@ -21,13 +21,13 @@ Panels are a fundamental component in the Zinc framework, providing a structured
     </zn-navbar>
 
     <zn-sp id="" no-gap divide>
-      <zn-inline-edit padded inline caption="Label 1" value="This is Awesome"></zn-inline-edit>
-      <zn-inline-edit padded inline caption="Label 2" value="This is Awesome"></zn-inline-edit>
+      <zn-inline-edit padded inline value="This is Awesome"></zn-inline-edit>
+      <zn-inline-edit padded inline value="This is Awesome"></zn-inline-edit>
     </zn-sp>
 
     <zn-sp id="something-else" no-gap divide>
-      <zn-inline-edit padded inline caption="Label 3" value="This is not Awesome"></zn-inline-edit>
-      <zn-inline-edit padded inline caption="Label 4" value="This is not Awesome"></zn-inline-edit>
+      <zn-inline-edit padded inline value="This is not Awesome"></zn-inline-edit>
+      <zn-inline-edit padded inline value="This is not Awesome"></zn-inline-edit>
     </zn-sp>
   </zn-tabs>
 
@@ -113,8 +113,8 @@ The `flush` attribute removes all padding from the panel body, allowing content 
 ```html:preview
 <zn-panel caption="Flush Panel" flush>
   <zn-sp no-gap divide>
-    <zn-inline-edit padded inline caption="Label 1" value="This is Awesome"></zn-inline-edit>
-    <zn-inline-edit padded inline caption="Label 2" value="Also Awesome"></zn-inline-edit>
+    <zn-inline-edit padded inline value="This is Awesome"></zn-inline-edit>
+    <zn-inline-edit padded inline value="Also Awesome"></zn-inline-edit>
   </zn-sp>
 </zn-panel>
 ```
@@ -149,7 +149,7 @@ Use `flush-footer` to remove padding from the footer slot.
     Main content with normal padding
   </div>
 
-  <div slot="footer" style="background: rgba(var(--zn-color-secondary), 0.1); padding: 10px;">
+  <div slot="footer" style="background: var(--zn-color-neutral-50); padding: 10px;">
     Footer with custom padding
   </div>
 </zn-panel>
@@ -171,13 +171,13 @@ Use the `tabbed` attribute for panels containing tabs. This automatically remove
     </zn-navbar>
 
     <zn-sp id="" no-gap divide>
-      <zn-inline-edit padded inline caption="Label 1" value="This is Awesome"></zn-inline-edit>
-      <zn-inline-edit padded inline caption="Label 2" value="This is Awesome"></zn-inline-edit>
+      <zn-inline-edit padded inline value="This is Awesome"></zn-inline-edit>
+      <zn-inline-edit padded inline value="This is Awesome"></zn-inline-edit>
     </zn-sp>
 
     <zn-sp id="something-else" no-gap divide>
-      <zn-inline-edit padded inline caption="Label 3" value="This is not Awesome"></zn-inline-edit>
-      <zn-inline-edit padded inline caption="Label 4" value="This is not Awesome"></zn-inline-edit>
+      <zn-inline-edit padded inline value="This is not Awesome"></zn-inline-edit>
+      <zn-inline-edit padded inline value="This is not Awesome"></zn-inline-edit>
     </zn-sp>
   </zn-tabs>
 
@@ -224,13 +224,13 @@ When using tabs, you can move the caption to the tabs component instead of the p
     </zn-navbar>
 
     <zn-sp id="" no-gap divide>
-      <zn-inline-edit padded inline caption="Label 1" value="This is Awesome"></zn-inline-edit>
-      <zn-inline-edit padded inline caption="Label 2" value="This is Awesome"></zn-inline-edit>
+      <zn-inline-edit padded inline value="This is Awesome"></zn-inline-edit>
+      <zn-inline-edit padded inline value="This is Awesome"></zn-inline-edit>
     </zn-sp>
 
     <zn-sp id="something-else" no-gap divide>
-      <zn-inline-edit padded inline caption="Label 3" value="This is not Awesome"></zn-inline-edit>
-      <zn-inline-edit padded inline caption="Label 4" value="This is not Awesome"></zn-inline-edit>
+      <zn-inline-edit padded inline value="This is not Awesome"></zn-inline-edit>
+      <zn-inline-edit padded inline value="This is not Awesome"></zn-inline-edit>
     </zn-sp>
   </zn-tabs>
 
@@ -247,8 +247,8 @@ Use the `cosmic` attribute to add an animated cosmic border effect to the panel.
 ```html:preview
 <zn-panel flush cosmic>
   <zn-sp flush no-gap divide>
-    <zn-inline-edit padded inline caption="Label 1" value="This is Awesome"></zn-inline-edit>
-    <zn-inline-edit padded inline caption="Label 2" value="This is Awesome"></zn-inline-edit>
+    <zn-inline-edit padded inline value="This is Awesome"></zn-inline-edit>
+    <zn-inline-edit padded inline value="This is Awesome"></zn-inline-edit>
   </zn-sp>
 
   <span slot="footer">

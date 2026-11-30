@@ -178,13 +178,13 @@ Use the `padded` attribute to add padding and styling to the split pane, giving 
 ```html:preview
 <zn-split-pane padded style="height: 400px;">
   <div slot="primary">
-    <zn-sp padded>
+    <zn-sp pad-x pad-y>
       <h3>Padded Primary</h3>
       <p>The padded attribute adds visual styling.</p>
     </zn-sp>
   </div>
   <div slot="secondary">
-    <zn-sp padded>
+    <zn-sp pad-x pad-y>
       <h3>Padded Secondary</h3>
       <p>Both panes have styled borders.</p>
     </zn-sp>
@@ -199,12 +199,12 @@ Use the `padded-right` attribute for padding on the right pane specifically.
 ```html:preview
 <zn-split-pane padded-right style="height: 300px;">
   <div slot="primary">
-    <zn-sp padded>
+    <zn-sp pad-x pad-y>
       <p>Primary pane</p>
     </zn-sp>
   </div>
   <div slot="secondary">
-    <zn-sp padded>
+    <zn-sp pad-x pad-y>
       <p>Secondary pane with right padding</p>
     </zn-sp>
   </div>
@@ -457,4 +457,31 @@ The split pane exposes CSS variables for advanced customization.
     <p>Thicker divider with custom sizing</p>
   </div>
 </zn-split-pane>
+```
+
+### Events
+
+Listen for `zn-split-pane-focus-change` to react when the focused pane changes on small screens. The new pane is
+reflected to the `focus-pane` attribute (`0` for primary, `1` for secondary) once the split pane has updated.
+
+```html:preview
+<zn-split-pane class="split-pane-events" style="height: 200px;">
+  <div slot="primary" style="padding: 20px;">
+    <zn-button split-pane-focus="1">Show Secondary</zn-button>
+  </div>
+  <div slot="secondary" style="padding: 20px;">
+    <zn-button split-pane-focus="0">Show Primary</zn-button>
+  </div>
+</zn-split-pane>
+<p>Focused pane: <code class="split-pane-events-out">0</code></p>
+
+<script type="module">
+  const pane = document.querySelector('.split-pane-events');
+  const out = document.querySelector('.split-pane-events-out');
+  pane.addEventListener('zn-split-pane-focus-change', async e => {
+    if (e.target !== pane) return;
+    await pane.updateComplete;
+    out.textContent = pane.getAttribute('focus-pane');
+  });
+</script>
 ```

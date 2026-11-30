@@ -21,18 +21,18 @@ component you are using already includes padding or margin it will not be double
     <zn-cols layout="1,1">
       <zn-panel caption="Some Panel" description="Hello World">
         <zn-sp divide no-gap>
-          <zn-item label="Full name">
+          <zn-item caption="Full name">
             <zn-inline-edit name="name" value="Margot Foster"></zn-inline-edit>
           </zn-item>
-          <zn-item label="Full name">
+          <zn-item caption="Full name">
             Something
             <zn-button icon="add" color="secondary" slot="actions" icon-size="20"></zn-button>
           </zn-item>
-          <zn-item label="Full name">
+          <zn-item caption="Full name">
             Something
             <zn-button color="transparent" slot="actions">Update</zn-button>
           </zn-item>
-          <zn-item label="Selet Option">
+          <zn-item caption="Selet Option">
             <zn-inline-edit name="name" value="1"
                             options="{&quot;1&quot;: &quot;Option 1&quot;,&quot;2&quot;: &quot;Option 2&quot;}"></zn-inline-edit>
           </zn-item>
@@ -41,10 +41,10 @@ component you are using already includes padding or margin it will not be double
 
       <zn-panel caption="Some Panel">
         <zn-sp divide>
-          <zn-inline-edit padded inline style="background: rgb(var(--zn-red));" caption="Label 1"
+          <zn-inline-edit padded inline style="background: rgb(var(--zn-red));"
                           value="This is awesome">
           </zn-inline-edit>
-          <zn-inline-edit padded inline style="background: rgb(var(--zn-red));" caption="Label 2"
+          <zn-inline-edit padded inline style="background: rgb(var(--zn-red));"
                           value="This is awesome">
           </zn-inline-edit>
         </zn-sp>
@@ -59,17 +59,17 @@ component you are using already includes padding or margin it will not be double
         </zn-navbar>
 
         <zn-sp id="" divide>
-          <zn-inline-edit padded inline style="background: rgb(var(--zn-red));" caption="Label 1"
+          <zn-inline-edit padded inline style="background: rgb(var(--zn-red));"
                           value="This is awesome"></zn-inline-edit>
-          <zn-inline-edit padded inline style="background: rgb(var(--zn-red));" caption="Label 2"
+          <zn-inline-edit padded inline style="background: rgb(var(--zn-red));"
                           value="This is awesome"></zn-inline-edit>
         </zn-sp>
 
         <zn-sp id="something-else" divide>
-          <zn-inline-edit padded inline style="background: rgb(var(--zn-red));" caption="Label 3"
+          <zn-inline-edit padded inline style="background: rgb(var(--zn-red));"
                           value="This is not awesome">
           </zn-inline-edit>
-          <zn-inline-edit padded inline style="background: rgb(var(--zn-red));" caption="Label 4"
+          <zn-inline-edit padded inline style="background: rgb(var(--zn-red));"
                           value="This is not awesome">
           </zn-inline-edit>
         </zn-sp>
@@ -78,9 +78,9 @@ component you are using already includes padding or margin it will not be double
 
     <zn-panel caption="Some Panel">
       <zn-sp divide>
-        <zn-inline-edit padded inline style="background: rgb(var(--zn-red));" caption="Label 1"
+        <zn-inline-edit padded inline style="background: rgb(var(--zn-red));"
                         value="This is awesome"></zn-inline-edit>
-        <zn-inline-edit padded inline style="background: rgb(var(--zn-red));" caption="Label 2"
+        <zn-inline-edit padded inline style="background: rgb(var(--zn-red));"
                         value="This is awesome"></zn-inline-edit>
       </zn-sp>
     </zn-panel>
@@ -95,16 +95,14 @@ to be full width.
 
 ```html:preview
 
-<zn-container padded>
-  <zn-sp>
-    <zn-panel caption="Some Panel" flush>
-      <zn-sp divide flush>
-        <zn-inline-edit padded inline style="background: rgb(var(--zn-red));" caption="Label 1" value=This is awesome></zn-inline-edit>
-        <zn-inline-edit padded inline style="background: rgb(var(--zn-red));" caption="Label 2" value=This is awesome></zn-inline-edit>
-      </zn-sp>
-    </zn-panel>
-  </zn-sp>
-</zn-container>
+<zn-sp>
+  <zn-panel caption="Some Panel" flush>
+    <zn-sp divide flush>
+      <zn-inline-edit padded inline style="background: rgb(var(--zn-red));" value="This is awesome"></zn-inline-edit>
+      <zn-inline-edit padded inline style="background: rgb(var(--zn-red));" value="This is awesome"></zn-inline-edit>
+    </zn-sp>
+  </zn-panel>
+</zn-sp>
 ```
 
 
@@ -118,25 +116,23 @@ This is the standard way of scaffolding pages with a sidebar
 
   <div slot="side">
     <zn-sp divide flush>
-      <zn-inline-edit padded inline style="background: rgb(var(--zn-red));" caption="Label 1" value="This is awesome">
+      <zn-inline-edit padded inline style="background: rgb(var(--zn-red));" value="This is awesome">
       </zn-inline-edit>
-      <zn-inline-edit padded inline style="background: rgb(var(--zn-red));" caption="Label 2" value="This is awesome">
+      <zn-inline-edit padded inline style="background: rgb(var(--zn-red));" value="This is awesome">
       </zn-inline-edit>
     </zn-sp>
   </div>
 
-  <zn-container padded style="background: var(--zn-color-neutral-50);">
-    <zn-sp>
-      <zn-panel caption="Some Panel" flush>
-        <zn-sp divide flush>
-          <zn-inline-edit padded inline style="background: rgb(var(--zn-red));" caption="Label 1" value="This is awesome">
-          </zn-inline-edit>
-          <zn-inline-edit padded inline style="background: rgb(var(--zn-red));" caption="Label 2" value="This is awesome">
-          </zn-inline-edit>
-        </zn-sp>
-      </zn-panel>
-    </zn-sp>
-  </zn-container>
+  <zn-sp>
+    <zn-panel caption="Some Panel" flush>
+      <zn-sp divide flush>
+        <zn-inline-edit padded inline style="background: rgb(var(--zn-red));" value="This is awesome">
+        </zn-inline-edit>
+        <zn-inline-edit padded inline style="background: rgb(var(--zn-red));" value="This is awesome">
+        </zn-inline-edit>
+      </zn-sp>
+    </zn-panel>
+  </zn-sp>
 
 </zn-sidebar>
 

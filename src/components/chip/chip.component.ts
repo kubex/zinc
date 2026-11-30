@@ -7,17 +7,12 @@ import ZincElement from '../../internal/zinc-element';
 import styles from './chip.scss';
 
 /**
- * @summary Short summary of the component's intended use.
+ * @summary Chips are compact labels for tags, categories and other small pieces of information.
  * @documentation https://zinc.style/components/chip
  * @status experimental
  * @since 1.0
  *
- * @dependency zn-example
- *
- * @event zn-event-name - Emitted as an example.
- *
  * @slot - The default slot.
- * @slot example - An example slot.
  *
  * @csspart base - The component's base wrapper.
  *

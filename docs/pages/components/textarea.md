@@ -369,7 +369,7 @@ Create a character counter using the `zn-input` event and `maxlength` attribute.
     counter.textContent = `${length} / ${max}`;
 
     if (length > max * 0.9) {
-      counter.style.color = 'var(--zn-color-error-600)';
+      counter.style.color = 'var(--zn-color-danger-600)';
     } else if (length > max * 0.75) {
       counter.style.color = 'var(--zn-color-warning-600)';
     } else {

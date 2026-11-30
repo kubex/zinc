@@ -69,6 +69,7 @@
     'menu': 'menu',
     'menu-item': 'list',
     'menu-label': 'tag',
+    'message-item': 'mail',
     'nav-item': 'navigation',
     'nav-list': 'list-tree',
     'navbar': 'panel-top',
@@ -129,6 +130,7 @@
     'translation-grid': 'languages',
     'translation-group': 'languages',
     'translations': 'languages',
+    'tray': 'panel-bottom-open',
     'typewriter': 'text-cursor',
     'vertical-stepper': 'list-ordered',
     'well': 'inbox'

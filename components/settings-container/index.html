@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html class="zn-cloak" lang="en" data-layout="component" data-zinc-version="2.0.56" data-build-id="1795770197815">
+<html class="zn-cloak" lang="en" data-layout="component" data-zinc-version="2.0.57" data-build-id="1796049089065">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="" />
+    <meta
+      name="description"
+      content="Settings containers let users choose which of their items are visible, using filters on item attributes."
+    />
     <title>Settings Container</title>
 
     <meta name="turbo-cache-control" />
@@ -14,7 +17,10 @@
 
     <meta property="og:url" content="https://zinc.style/components/settings-container" />
     <meta property="og:title" content="Settings Container" />
-    <meta property="og:description" content="" />
+    <meta
+      property="og:description"
+      content="Settings containers let users choose which of their items are visible, using filters on item attributes."
+    />
     <meta property="og:image" content="https://zinc.style/assets" />
 
     <link rel="stylesheet" href="/assets/styles/docs.css" />
@@ -51,7 +57,7 @@
       <a class="topbar__logo" href="/">
         <img src="/assets/images/watermark.svg" alt="zinc" />
       </a>
-      <zn-badge class="sidebar-version">2.0.56</zn-badge>
+      <zn-badge class="sidebar-version">2.0.57</zn-badge>
 
       <button class="search-box" type="button" title="Press / to search" data-plugin="search">
         <zn-icon src="search" library="lucide" size="16"></zn-icon>
@@ -626,6 +632,10 @@
               </li>
 
               <li>
+                <a href="/components/tray"> Tray </a>
+              </li>
+
+              <li>
                 <a href="/components/typewriter"> Typewriter </a>
               </li>
 
@@ -652,13 +662,10 @@
             <li data-level="3"><a href="#specific-elements-only">Specific Elements Only</a></li>
             <li data-level="3"><a href="#pull-tab">Pull Tab</a></li>
             <li data-level="3"><a href="#filtering-from-a-navbar">Filtering From a Navbar</a></li>
-            <li data-level="2"><a href="#importing">Importing</a></li>
+            <li data-level="3"><a href="#events">Events</a></li>
             <li data-level="2"><a href="#slots">Slots</a></li>
             <li data-level="2"><a href="#properties">Properties</a></li>
-            <li data-level="2"><a href="#events">Events</a></li>
-            <li data-level="2"><a href="#custom-properties">Custom Properties</a></li>
-            <li data-level="2"><a href="#parts">Parts</a></li>
-            <li data-level="2"><a href="#dependencies">Dependencies</a></li>
+            <li data-level="2"><a href="#events-1">Events</a></li>
           </ul>
         </div>
 
@@ -678,7 +685,9 @@
             </div>
           </header>
 
-          <p class="component-summary">Short summary of the component’s intended use.</p>
+          <p class="component-summary">
+            Settings containers let users choose which of their items are visible, using filters on item attributes.
+          </p>
 
           <p>
             By default, all elements inside a <code>&lt;zn-settings-container&gt;</code> are shown. You can add filters
@@ -756,9 +765,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-1196">
+            <div class="code-preview__source-group" id="code-preview-source-group-1208">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-1539">
+                <pre><code class="language-html" id="code-block-1264">
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token special-attr"><span class="token attr-name">style</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span><span class="token value css language-css"><span class="token property">width</span><span class="token punctuation">:</span> 100%<span class="token punctuation">;</span> <span class="token property">height</span><span class="token punctuation">:</span> 300px<span class="token punctuation">;</span> <span class="token property">border</span><span class="token punctuation">:</span> 1px solid #ccc<span class="token punctuation">;</span></span><span class="token punctuation">"</span></span></span><span class="token punctuation">&gt;</span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-settings-container</span> <span class="token attr-name">store-key</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>example-filters<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
 
@@ -802,7 +811,7 @@
 
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-settings-container</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-1539"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-1264"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -811,7 +820,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-1196"
+                aria-controls="code-preview-source-group-1208"
               >
                 Source
                 <svg
@@ -837,9 +846,9 @@
             ></a>
           </h3>
           <p>
-            You can pass to the settings container only specific elements you want to be affected by the filters. for
-            example by adding item-selector=“zn-inline-edit” only the inline edit elements will be affected by the
-            filters.
+            Give a filter an <code>item-selector</code> to limit it to the items matching that selector. Here one filter
+            toggles only the inline edits and the other only the tiles. Start the selector with <code>&gt;</code> to
+            also search inside shadow roots.
           </p>
           <div class="code-preview">
             <div class="code-preview__preview">
@@ -875,16 +884,8 @@
               </style>
 
               <div style="width: 100%; height: 300px; border: 1px solid #ccc">
-                <zn-settings-container item-selector="zn-inline-edit">
-                  <zn-inline-edit
-                    private=""
-                    caption="Something"
-                    value="1"
-                    action="#"
-                    method="GET"
-                    options='{"1": "Option 1","2": "Option 2"}'
-                  >
-                  </zn-inline-edit>
+                <zn-settings-container>
+                  <zn-inline-edit private="" value="1" options='{"1": "Option 1","2": "Option 2"}'> </zn-inline-edit>
 
                   <zn-tile
                     private=""
@@ -910,15 +911,7 @@
                     </div>
                   </zn-tile>
 
-                  <zn-inline-edit
-                    original=""
-                    caption="Something"
-                    value="1"
-                    action="#"
-                    method="GET"
-                    options='{"1": "Option 1","2": "Option 2"}'
-                  >
-                  </zn-inline-edit>
+                  <zn-inline-edit original="" value="1" options='{"1": "Option 1","2": "Option 2"}'> </zn-inline-edit>
 
                   <zn-tile
                     original=""
@@ -944,9 +937,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-1197">
+            <div class="code-preview__source-group" id="code-preview-source-group-1209">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-1540">
+                <pre><code class="language-html" id="code-block-1265">
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>style</span><span class="token punctuation">&gt;</span></span><span class="token style"><span class="token language-css">
   <span class="token selector">zn-tile, zn-inline-edit</span> <span class="token punctuation">{</span>
     <span class="token property">position</span><span class="token punctuation">:</span> relative<span class="token punctuation">;</span>
@@ -977,9 +970,9 @@
 </span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>style</span><span class="token punctuation">&gt;</span></span>
 
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token special-attr"><span class="token attr-name">style</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span><span class="token value css language-css"><span class="token property">width</span><span class="token punctuation">:</span> 100%<span class="token punctuation">;</span> <span class="token property">height</span><span class="token punctuation">:</span> 300px<span class="token punctuation">;</span> <span class="token property">border</span><span class="token punctuation">:</span> 1px solid #ccc<span class="token punctuation">;</span></span><span class="token punctuation">"</span></span></span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-settings-container</span> <span class="token attr-name">item-selector</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>zn-inline-edit<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-settings-container</span><span class="token punctuation">&gt;</span></span>
 
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-inline-edit</span> <span class="token attr-name">private</span> <span class="token attr-name">caption</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Something<span class="token punctuation">"</span></span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>1<span class="token punctuation">"</span></span> <span class="token attr-name">action</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>#<span class="token punctuation">"</span></span> <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-inline-edit</span> <span class="token attr-name">private</span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>1<span class="token punctuation">"</span></span>
                     <span class="token attr-name">options</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>{<span class="token entity named-entity" title="&quot;">&amp;quot;</span>1<span class="token entity named-entity" title="&quot;">&amp;quot;</span>: <span class="token entity named-entity" title="&quot;">&amp;quot;</span>Option 1<span class="token entity named-entity" title="&quot;">&amp;quot;</span>,<span class="token entity named-entity" title="&quot;">&amp;quot;</span>2<span class="token entity named-entity" title="&quot;">&amp;quot;</span>: <span class="token entity named-entity" title="&quot;">&amp;quot;</span>Option 2<span class="token entity named-entity" title="&quot;">&amp;quot;</span>}<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
     <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-inline-edit</span><span class="token punctuation">&gt;</span></span>
 
@@ -997,7 +990,7 @@
       <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
     <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-tile</span><span class="token punctuation">&gt;</span></span>
 
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-inline-edit</span> <span class="token attr-name">original</span> <span class="token attr-name">caption</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Something<span class="token punctuation">"</span></span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>1<span class="token punctuation">"</span></span> <span class="token attr-name">action</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>#<span class="token punctuation">"</span></span> <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-inline-edit</span> <span class="token attr-name">original</span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>1<span class="token punctuation">"</span></span>
                     <span class="token attr-name">options</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>{<span class="token entity named-entity" title="&quot;">&amp;quot;</span>1<span class="token entity named-entity" title="&quot;">&amp;quot;</span>: <span class="token entity named-entity" title="&quot;">&amp;quot;</span>Option 1<span class="token entity named-entity" title="&quot;">&amp;quot;</span>,<span class="token entity named-entity" title="&quot;">&amp;quot;</span>2<span class="token entity named-entity" title="&quot;">&amp;quot;</span>: <span class="token entity named-entity" title="&quot;">&amp;quot;</span>Option 2<span class="token entity named-entity" title="&quot;">&amp;quot;</span>}<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
     <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-inline-edit</span><span class="token punctuation">&gt;</span></span>
 
@@ -1013,7 +1006,7 @@
 
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-settings-container</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-1540"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-1265"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1022,7 +1015,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-1197"
+                aria-controls="code-preview-source-group-1209"
               >
                 Source
                 <svg
@@ -1094,9 +1087,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-1198">
+            <div class="code-preview__source-group" id="code-preview-source-group-1210">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-1541">
+                <pre><code class="language-html" id="code-block-1266">
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token special-attr"><span class="token attr-name">style</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span><span class="token value css language-css"><span class="token property">width</span><span class="token punctuation">:</span> 100%<span class="token punctuation">;</span> <span class="token property">height</span><span class="token punctuation">:</span> 300px<span class="token punctuation">;</span> <span class="token property">border</span><span class="token punctuation">:</span> 1px solid #ccc<span class="token punctuation">;</span></span><span class="token punctuation">"</span></span></span><span class="token punctuation">&gt;</span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-settings-container</span> <span class="token attr-name">pull-tab</span> <span class="token attr-name">store-key</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>example-pull-tab-filters<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
 
@@ -1126,7 +1119,7 @@
 
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-settings-container</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-1541"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-1266"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1135,7 +1128,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-1198"
+                aria-controls="code-preview-source-group-1210"
               >
                 Source
                 <svg
@@ -1182,9 +1175,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-1199">
+            <div class="code-preview__source-group" id="code-preview-source-group-1211">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-1542"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-settings-container</span> <span class="token attr-name">no-settings</span> <span class="token attr-name">no-scroll</span><span class="token punctuation">&gt;</span></span>
+                <pre><code class="language-html" id="code-block-1267"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-settings-container</span> <span class="token attr-name">no-settings</span> <span class="token attr-name">no-scroll</span><span class="token punctuation">&gt;</span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-navbar</span> <span class="token attr-name">isolated</span> <span class="token attr-name">pill</span> <span class="token attr-name">size</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>small<span class="token punctuation">"</span></span> <span class="token attr-name">flush</span>
              <span class="token attr-name">navigation</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>[{"tab":"","title":"All","active":true},{"tab":"read","title":"Unread"}]<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-navbar</span><span class="token punctuation">&gt;</span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">slot</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>filter<span class="token punctuation">"</span></span> <span class="token attr-name">attribute</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>read<span class="token punctuation">"</span></span> <span class="token attr-name">default</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>true<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Read<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
@@ -1192,7 +1185,7 @@
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">read</span><span class="token punctuation">&gt;</span></span>Read message<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>Another unread message<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-settings-container</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-1542"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-1267"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1201,7 +1194,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-1199"
+                aria-controls="code-preview-source-group-1211"
               >
                 Source
                 <svg
@@ -1217,50 +1210,79 @@
               </button>
             </div>
           </div>
-
-          <h2 id="importing" class="anchor-heading">
-            Importing<a href="#importing" aria-label='Direct link to "Importing"'></a>
-          </h2>
+          <h3 id="events" class="anchor-heading">Events<a href="#events" aria-label='Direct link to "Events"'></a></h3>
           <p>
-            If you’re using the autoloader or the traditional loader, you can ignore this section. Otherwise, feel free
-            to use any of the following snippets to
-            <a href="/getting-started/installation#cherry-picking">cherry pick</a> this component.
+            With <code>pull-tab</code>, listen for <code>zn-show</code> and <code>zn-hide</code> to react when the panel
+            opens and closes. Check that the event’s target is the container, since popups inside it emit the same
+            events.
           </p>
+          <div class="code-preview">
+            <div class="code-preview__preview">
+              <div style="width: 100%; height: 200px; border: 1px solid #ccc">
+                <zn-settings-container class="settings-container-events" pull-tab="">
+                  <p>Unread message</p>
+                  <p read="">Read message</p>
+                  <div slot="filter" attribute="read" default="true">Show read messages</div>
+                </zn-settings-container>
+              </div>
+              <p>Panel: <code class="settings-container-events-out">closed</code></p>
 
-          <zn-collapsible caption="Script">
-            <p>
-              To import this component from
-              <a
-                href="https://www.jsdelivr.com/package/npm/@kubex/zinc"
-                class="external-link"
-                rel="noopener noreferrer"
-                target="_blank"
-                >the CDN</a
+              <script type="module">
+                const container = document.querySelector('.settings-container-events');
+                const out = document.querySelector('.settings-container-events-out');
+                container.addEventListener('zn-show', e => {
+                  if (e.target === container) out.textContent = 'open';
+                });
+                container.addEventListener('zn-hide', e => {
+                  if (e.target === container) out.textContent = 'closed';
+                });
+              </script>
+
+              <div class="code-preview__resizer" aria-hidden="true"></div>
+            </div>
+
+            <div class="code-preview__source-group" id="code-preview-source-group-1212">
+              <div class="code-preview__source code-preview__source--html">
+                <pre><code class="language-html" id="code-block-1268"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token special-attr"><span class="token attr-name">style</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span><span class="token value css language-css"><span class="token property">width</span><span class="token punctuation">:</span> 100%<span class="token punctuation">;</span> <span class="token property">height</span><span class="token punctuation">:</span> 200px<span class="token punctuation">;</span> <span class="token property">border</span><span class="token punctuation">:</span> 1px solid #ccc<span class="token punctuation">;</span></span><span class="token punctuation">"</span></span></span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-settings-container</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>settings-container-events<span class="token punctuation">"</span></span> <span class="token attr-name">pull-tab</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>Unread message<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">read</span><span class="token punctuation">&gt;</span></span>Read message<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">slot</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>filter<span class="token punctuation">"</span></span> <span class="token attr-name">attribute</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>read<span class="token punctuation">"</span></span> <span class="token attr-name">default</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>true<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Show read messages<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-settings-container</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>Panel: <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>code</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>settings-container-events-out<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>closed<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>code</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>module<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span><span class="token script"><span class="token language-javascript">
+  <span class="token keyword">const</span> container <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">'.settings-container-events'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> out <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">'.settings-container-events-out'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  container<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'zn-show'</span><span class="token punctuation">,</span> <span class="token parameter">e</span> <span class="token operator">=&gt;</span> <span class="token punctuation">{</span> <span class="token keyword">if</span> <span class="token punctuation">(</span>e<span class="token punctuation">.</span>target <span class="token operator">===</span> container<span class="token punctuation">)</span> out<span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">'open'</span><span class="token punctuation">;</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  container<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'zn-hide'</span><span class="token punctuation">,</span> <span class="token parameter">e</span> <span class="token operator">=&gt;</span> <span class="token punctuation">{</span> <span class="token keyword">if</span> <span class="token punctuation">(</span>e<span class="token punctuation">.</span>target <span class="token operator">===</span> container<span class="token punctuation">)</span> out<span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">'closed'</span><span class="token punctuation">;</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">&gt;</span></span>
+</code><zn-copy-button class="copy-code-button" from="code-block-1268"></zn-copy-button></pre>
+              </div>
+            </div>
+
+            <div class="code-preview__buttons">
+              <button
+                type="button"
+                class="code-preview__button code-preview__toggle"
+                aria-expanded="false"
+                aria-controls="code-preview-source-group-1212"
               >
-              using a script tag:
-            </p>
-            <pre><code class="language-html" id="code-block-1543"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>module<span class="token punctuation">"</span></span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://cdn.jsdelivr.net/npm/@kubex/zinc@2.0.56/dist/components/settings-container/settings-container.js<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span><span class="token script"></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">&gt;</span></span></code><zn-copy-button class="copy-code-button" from="code-block-1543"></zn-copy-button></pre>
-          </zn-collapsible>
-
-          <zn-collapsible caption="JavaScript">
-            <p>
-              To import this component from
-              <a
-                href="https://www.jsdelivr.com/package/npm/@kubex/zinc"
-                class="external-link"
-                rel="noopener noreferrer"
-                target="_blank"
-                >the CDN</a
-              >
-              using a JavaScript import:
-            </p>
-            <pre><code class="language-js" id="code-block-1544"><span class="token keyword">import</span> <span class="token string">'https://cdn.jsdelivr.net/npm/@kubex/zinc@2.0.56/dist/components/settings-container/settings-container.js'</span><span class="token punctuation">;</span></code><zn-copy-button class="copy-code-button" from="code-block-1544"></zn-copy-button></pre>
-          </zn-collapsible>
-
-          <zn-collapsible caption="Bundler">
-            <p>To import this component using <a href="/getting-started/installation#bundling">a bundler</a>:</p>
-            <pre><code class="language-js" id="code-block-1545"><span class="token keyword">import</span> <span class="token string">'@kubex/zinc/dist/components/settings-container/settings-container.js'</span><span class="token punctuation">;</span></code><zn-copy-button class="copy-code-button" from="code-block-1545"></zn-copy-button></pre>
-          </zn-collapsible>
+                Source
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
 
           <h2 id="slots" class="anchor-heading">Slots<a href="#slots" aria-label='Direct link to "Slots"'></a></h2>
 
@@ -1309,10 +1331,6 @@
             </table>
           </div>
 
-          <p>
-            <em>Learn more about <a href="/getting-started/usage#slots">using slots</a>.</em>
-          </p>
-
           <h2 id="properties" class="anchor-heading">
             Properties<a href="#properties" aria-label='Direct link to "Properties"'></a>
           </h2>
@@ -1357,10 +1375,7 @@
 
                 <tr>
                   <td class="nowrap"><code>updateComplete</code></td>
-                  <td>
-                    A read-only promise that resolves when the component has
-                    <a href="/getting-started/usage?#component-rendering-and-updating">finished updating</a>.
-                  </td>
+                  <td>A read-only promise that resolves when the component has finished updating.</td>
                   <td></td>
                   <td></td>
                   <td></td>
@@ -1369,14 +1384,9 @@
             </table>
           </div>
 
-          <p>
-            <em
-              >Learn more about
-              <a href="/getting-started/usage#attributes-and-properties">attributes and properties</a>.</em
-            >
-          </p>
-
-          <h2 id="events" class="anchor-heading">Events<a href="#events" aria-label='Direct link to "Events"'></a></h2>
+          <h2 id="events-1" class="anchor-heading">
+            Events<a href="#events-1" aria-label='Direct link to "Events"'></a>
+          </h2>
 
           <div class="table-scroll">
             <table>
@@ -1405,73 +1415,6 @@
               </tbody>
             </table>
           </div>
-
-          <p>
-            <em>Learn more about <a href="/getting-started/usage#events">events</a>.</em>
-          </p>
-
-          <h2 id="custom-properties" class="anchor-heading">
-            Custom Properties<a href="#custom-properties" aria-label='Direct link to "Custom Properties"'></a>
-          </h2>
-
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th class="table-name">Name</th>
-                  <th class="table-description">Description</th>
-                  <th class="table-default">Default</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="nowrap"><code>--example</code></td>
-                  <td>An example CSS custom property.</td>
-                  <td></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <p>
-            <em
-              >Learn more about
-              <a href="/getting-started/customizing#custom-properties">customizing CSS custom properties</a>.</em
-            >
-          </p>
-
-          <h2 id="parts" class="anchor-heading">Parts<a href="#parts" aria-label='Direct link to "Parts"'></a></h2>
-
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th class="table-name">Name</th>
-                  <th class="table-description">Description</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="nowrap"><code>base</code></td>
-                  <td>The component’s base wrapper.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <p>
-            <em>Learn more about <a href="/getting-started/customizing/#css-parts">customizing CSS parts</a>.</em>
-          </p>
-
-          <h2 id="dependencies" class="anchor-heading">
-            Dependencies<a href="#dependencies" aria-label='Direct link to "Dependencies"'></a>
-          </h2>
-
-          <p>This component automatically imports the following dependencies.</p>
-
-          <ul>
-            <li><code>&lt;zn-example&gt;</code></li>
-          </ul>
         </div>
       </article>
     </main>

@@ -366,21 +366,14 @@ declare module "components/popup/popup.component" {
         contextElement?: Element;
     }
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Popups anchor a floating element to another element; dropdown and tooltip are built on them.
      * @documentation https://zinc.style/components/popup
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
-     *
      * @event zn-reposition - Emitted each time the popup is positioned.
      *
      * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnPopup extends ZincElement {
         static styles: CSSResultGroup;
@@ -696,23 +689,16 @@ declare module "components/menu-item/menu-item.component" {
     import ZnPopup from "components/popup/index";
     import ZnTooltip from "components/tooltip/index";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Menu items are the rows of a menu, as plain actions, checkboxes, radios or links.
      * @documentation https://zinc.style/components/menu-item
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
      * @slot - The default slot.
-     * @slot example - An example slot.
      *
      * @csspart base - The component's base wrapper.
      * @csspart shortcut - The key cap showing the item's `shortcut`.
      * @csspart count - The pill showing the item's `count`.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnMenuItem extends ZincElement {
         static styles: CSSResultGroup;
@@ -973,21 +959,12 @@ declare module "components/confirm/confirm.component" {
     import ZincElement from "internal/zinc-element";
     import ZnDialog from "components/dialog/index";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Confirms ask users to confirm before a critical action runs.
      * @documentation https://zinc.style/components/confirm-modal
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
      * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnConfirm extends ZincElement {
         static styles: CSSResultGroup;
@@ -1116,21 +1093,17 @@ declare module "components/menu/menu.component" {
     import ZnMenuLabel from "components/menu-label/index";
     import ZnTooltip from "components/tooltip/index";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Menus give users a list of options to choose from.
      * @documentation https://zinc.style/components/menu
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
      *
-     * @event zn-event-name - Emitted as an example.
      *
      * @slot - The default slot.
-     * @slot example - An example slot.
      *
      * @csspart base - The component's base wrapper.
      *
-     * @cssproperty --example - An example CSS custom property.
      * @cssproperty --zn-menu-max-height - Caps the menu's height and makes it scroll internally.
      *  Unset (`none`) by default, so the menu grows to fit its items unless a consumer sets this.
      * @cssproperty --zn-menu-min-width - Overrides the menu's resting width. Defaults to
@@ -1198,22 +1171,16 @@ declare module "components/dropdown/dropdown.component" {
     import type { ZnSelectEvent } from "events/zn-select";
     import type ZnPopup from "components/popup/index";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Dropdowns show a popup containing a menu or other content when their trigger is activated.
      * @documentation https://zinc.style/components/dropdown
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
      * @slot - The default slot.
-     * @slot example - An example slot.
      *
      * @csspart base - The component's base wrapper.
      * @csspart surface - The wrapper around the slotted content; drawn as a panel with `panel`.
      *
-     * @cssproperty --example - An example CSS custom property.
      * @cssproperty --zn-dropdown-panel-width - The width of a `panel` dropdown's surface. Defaults to 17rem.
      * @cssproperty --zn-dropdown-panel-inset - The inline inset of a `panel` dropdown's section labels and segmented controls, to line up with its rows. Defaults to 10px.
      * @cssproperty --zn-dropdown-panel-radius - The corner radius of a `panel` dropdown's surface. Defaults to 12px.
@@ -1244,6 +1211,8 @@ declare module "components/dropdown/dropdown.component" {
         distance: number;
         /** The distance in pixels from which to offset the panel away from the trigger */
         skidding: number;
+        /** The minimum gap in pixels kept between the panel and the viewport edge when the panel is shifted to fit */
+        shiftPadding: number;
         /** Enable this option if the parent is overflow hidden and the dropdown is not visible */
         hoist: boolean;
         /** Syncs the popup width or height with the trigger element */
@@ -1680,21 +1649,12 @@ declare module "components/alert/alert.component" {
     import { type CSSResultGroup } from 'lit';
     import ZincElement from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Alerts display important messages inline or as toast notifications.
      * @documentation https://zinc.style/components/alert
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
      * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnAlert extends ZincElement {
         static styles: CSSResultGroup;
@@ -1727,14 +1687,10 @@ declare module "components/button-group/button-group.component" {
     import { type CSSResultGroup, type PropertyValues } from 'lit';
     import ZincElement from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Button groups arrange related buttons as one unit.
      * @documentation https://zinc.style/components/button-group
      * @status experimental
      * @since 1.0
-     *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
      *
      * @slot - The default slot.
      *
@@ -1936,17 +1892,12 @@ declare module "components/chip/chip.component" {
     import { type CSSResultGroup } from 'lit';
     import ZincElement from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Chips are compact labels for tags, categories and other small pieces of information.
      * @documentation https://zinc.style/components/chip
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
      * @slot - The default slot.
-     * @slot example - An example slot.
      *
      * @csspart base - The component's base wrapper.
      *
@@ -1984,7 +1935,7 @@ declare module "components/well/well.component" {
     import { type CSSResultGroup } from 'lit';
     import ZincElement from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Wells display informational content in a subtle, contained box.
      * @documentation https://zinc.style/components/well
      * @status experimental
      * @since 1.0
@@ -2019,21 +1970,10 @@ declare module "components/copy-button/copy-button.component" {
     import ZincElement from "internal/zinc-element";
     import type ZnTooltip from "components/tooltip/index";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Copy buttons copy text to the clipboard and confirm it visually.
      * @documentation https://zinc.style/components/copy-button
      * @status experimental
      * @since 1.0
-     *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
-     * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnCopyButton extends ZincElement {
         static styles: CSSResultGroup;
@@ -2332,7 +2272,7 @@ declare module "components/option/option.component" {
     import ZincElement from "internal/zinc-element";
     import ZnIcon from "components/icon/index";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Options are the choices inside a select, badge or similar menu.
      * @documentation https://zinc.style/components/option
      * @status experimental
      * @since 1.0
@@ -2939,7 +2879,7 @@ declare module "components/input/input.component" {
     /** How far along its track a range value sits, as a 0–100 percentage. Defaults match the native 0–100 range. */
     export function rangeFillPercent(value: unknown, min: unknown, max: unknown): number;
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Inputs collect data from the user.
      * @documentation https://zinc.style/components/input
      * @status experimental
      * @since 1.0
@@ -3348,7 +3288,7 @@ declare module "components/select/select.component" {
     import type { CSSResultGroup, PropertyValues, TemplateResult } from 'lit';
     import type { ZincFormControl } from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Selects let users choose items from a menu of predefined options.
      * @documentation https://zinc.style/components/select
      * @status experimental
      * @since 1.0
@@ -4045,7 +3985,7 @@ declare module "components/query-builder/query-builder.component" {
         value: string;
     }
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Query builders let users build a list of filter rules from a set of fields and operators.
      * @documentation https://zinc.style/components/query-builder
      * @status experimental
      * @since 1.0
@@ -4055,12 +3995,8 @@ declare module "components/query-builder/query-builder.component" {
      * @dependency zn-option
      * @dependency zn-select
      *
-     * @slot - The default slot.
-     * @slot example - An example slot.
      *
-     * @csspart base - The component's base wrapper.
      *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnQueryBuilder extends ZincElement implements ZincFormControl {
         static styles: CSSResultGroup;
@@ -4445,8 +4381,6 @@ declare module "components/data-table-search/data-table-search.component" {
      *
      * @slot - The default slot for additional form inputs.
      *
-     * @csspart base - The component's base wrapper.
-     *
      * @property {string} name - The name of the search input field (default: "search").
      * @property {string} value - The current search value.
      * @property {string} placeholder - The placeholder text for the search input (default: "Search...").
@@ -4503,21 +4437,12 @@ declare module "components/empty-state/empty-state.component" {
     import { type CSSResultGroup } from 'lit';
     import ZincElement from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Empty states explain that there is nothing to show and what users can do next.
      * @documentation https://zinc.style/components/empty-state
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
      * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnEmptyState extends ZincElement {
         static styles: CSSResultGroup;
@@ -4619,7 +4544,6 @@ declare module "components/panel/panel.component" {
      * @slot actions - Actions displayed in the panel header (buttons, chips, etc).
      * @slot footer - Content displayed in the panel footer.
      *
-     * @csspart base - The component's base wrapper.
      * @csspart header - The header region, when a caption or actions are given.
      * @csspart header-content - The padded row inside the header, forwarded from zn-header.
      * @csspart header-left - The caption and description, forwarded from zn-header.
@@ -4857,7 +4781,7 @@ declare module "components/data-table/data-table.component" {
     }
     type DisplayTemplate = (cell: Cell, row: Row, header: HeaderConfig) => TemplateResult | string;
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Data tables display large sets of tabular data with sorting, filtering, pagination and row selection.
      * @documentation https://zinc.style/components/data-table
      * @status experimental
      * @since 1.0
@@ -4876,7 +4800,6 @@ declare module "components/data-table/data-table.component" {
      * @dependency zn-skeleton
      * @dependency zn-data-table-search
      *
-     * @slot - The default slot.
      * @slot search - Slot for search component, in the header's right-hand group.
      * @slot sort - Slot for sort component, in the header's right-hand group.
      * @slot filter - Slot for filter component, in the header's right-hand group.
@@ -4888,10 +4811,6 @@ declare module "components/data-table/data-table.component" {
      * @slot inputs - Slot for additional input controls.
      * @slot empty-state - Slot for custom empty state.
      * @slot no-results - Slot for a custom no-results state, shown when a search on a no-initial-load table returns no rows.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnDataTable extends ZincElement {
         static styles: CSSResultGroup;
@@ -5658,7 +5577,7 @@ declare module "components/checkbox/checkbox.component" {
     import type { ZincFormControl } from "internal/zinc-element";
     type ColorOption = 'default' | 'primary' | 'secondary' | 'error' | 'info' | 'success' | 'warning' | 'transparent';
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Checkboxes let users toggle an option on or off.
      * @documentation https://zinc.style/components/checkbox
      * @status experimental
      * @since 1.0
@@ -5932,10 +5851,84 @@ declare module "components/date-range/index" {
         }
     }
 }
+declare module "components/tray/tray.component" {
+    import { type CSSResultGroup, type PropertyValues } from 'lit';
+    import ZincElement from "internal/zinc-element";
+    import ZnButton from "components/button/index";
+    /**
+     * @summary Lays a toolbar's filter controls out inline, and on narrow screens folds them behind one summary button
+     * that opens them in a bottom sheet.
+     * @documentation https://zinc.style/components/tray
+     * @status experimental
+     * @since 2.0
+     *
+     * @dependency zn-button
+     *
+     * @event zn-show - Emitted when the sheet opens.
+     * @event zn-close - Emitted when the sheet closes.
+     * @event zn-collapse - Emitted when the controls fold into the sheet.
+     * @event zn-expand - Emitted when the controls return inline.
+     *
+     * @slot - The filter controls: search, date range, filter, group-by and the like.
+     * @slot header-actions - Beside the sheet's heading, such as a reset button.
+     *
+     * @csspart trigger - The summary button shown while collapsed.
+     * @csspart sheet - The bottom sheet.
+     * @csspart header - The sheet's header.
+     * @csspart body - The sheet's body, holding the controls.
+     * @csspart footer - The sheet's footer.
+     */
+    export default class ZnTray extends ZincElement {
+        static styles: CSSResultGroup;
+        static dependencies: {
+            'zn-button': typeof ZnButton;
+        };
+        sheet: HTMLDialogElement;
+        /** The sheet's heading, and the trigger's text when there is no summary. */
+        label: string;
+        /** What the controls are set to, shown on the trigger, e.g. "1–31 Oct 2026 · Department". */
+        summary: string;
+        /** How many filters are applied, shown as a badge on the trigger. */
+        count: number;
+        /** The text of the button that closes the sheet. */
+        doneLabel: string;
+        /** The viewport width, in px, at or below which the controls fold into the sheet. */
+        breakpoint: number;
+        /** Set while the viewport is at or below the breakpoint. Read only. */
+        collapsed: boolean;
+        /** Whether the sheet is open. Only takes effect while collapsed. */
+        open: boolean;
+        private media;
+        connectedCallback(): void;
+        disconnectedCallback(): void;
+        protected willUpdate(changed: PropertyValues<this>): void;
+        protected updated(changed: PropertyValues<this>): void;
+        /** Opens the sheet, when collapsed. */
+        show(): void;
+        /** Closes the sheet. */
+        hide(): void;
+        private watchMedia;
+        private syncCollapsed;
+        private handleCancel;
+        private handleNativeClose;
+        private handleSheetClick;
+        render(): import("lit-html").TemplateResult<1>;
+    }
+}
+declare module "components/tray/index" {
+    import ZnTray from "components/tray/tray.component";
+    export * from "components/tray/tray.component";
+    export default ZnTray;
+    global {
+        interface HTMLElementTagNameMap {
+            'zn-tray': ZnTray;
+        }
+    }
+}
 declare module "components/report-table/report-table.component" {
+    import { type DatePreset } from "components/date-range/date-range-math";
     import { type ReportColumn, type ReportFilterField, type ReportOption, type ReportResponse, type ReportRow } from "components/report-table/report-math";
     import { type CSSResultGroup, type PropertyValues, type TemplateResult } from 'lit';
-    import { type DatePreset } from "components/date-range/date-range-math";
     import { OverlayScrollbarController } from "internal/overlay-scrollbar";
     import ZincElement from "internal/zinc-element";
     import ZnAlert from "components/alert/index";
@@ -5952,6 +5945,7 @@ declare module "components/report-table/report-table.component" {
     import ZnMenuItem from "components/menu-item/index";
     import ZnPanel from "components/panel/index";
     import ZnSkeleton from "components/skeleton/index";
+    import ZnTray from "components/tray/index";
     /**
      * @summary A grouped report: one row per value of a dimension, read column by column, with a total row.
      * @documentation https://zinc.style/components/report-table
@@ -5989,6 +5983,7 @@ declare module "components/report-table/report-table.component" {
             'zn-date-range': typeof ZnDateRange;
             'zn-dropdown': typeof ZnDropdown;
             'zn-empty-state': typeof ZnEmptyState;
+            'zn-tray': typeof ZnTray;
             'zn-icon': typeof ZnIcon;
             'zn-menu': typeof ZnMenu;
             'zn-menu-item': typeof ZnMenuItem;
@@ -6038,6 +6033,7 @@ declare module "components/report-table/report-table.component" {
         protected response: ReportResponse | null;
         protected search: string;
         private sortKey;
+        private trayCollapsed;
         private sortDirection;
         private selected;
         private filterText;
@@ -6118,14 +6114,24 @@ declare module "components/report-table/report-table.component" {
         private renderBody;
         private renderSkeleton;
         private renderRowCount;
+        private groupByLabel;
         private renderGroupBy;
+        private renderGroupByOptions;
         private renderGroupByPopover;
+        private renderChip;
+        private renderSheetDates;
+        private renderSheetGroupBy;
+        private renderSheetFilter;
+        private openFilter;
+        private resetFilters;
+        private traySummary;
         private toggleGroupBy;
         private selectGroupBy;
         private handleSearch;
         private observeDim;
         disconnectedCallback(): void;
         private handleFilter;
+        private handleTrayFold;
         private handleRange;
         private renderActions;
         render(): TemplateResult<1>;
@@ -6145,21 +6151,17 @@ declare module "components/cols/cols.component" {
     import { type CSSResultGroup, type PropertyValues } from 'lit';
     import ZincElement from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Cols lay their children out in columns with configurable layouts, gaps, borders and padding.
      * @documentation https://zinc.style/components/columns
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
      *
-     * @event zn-event-name - Emitted as an example.
      *
      * @slot - The default slot.
-     * @slot example - An example slot.
      *
      * @csspart base - The component's base wrapper.
      *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnCols extends ZincElement {
         static styles: CSSResultGroup;
@@ -6302,22 +6304,14 @@ declare module "components/note/note.component" {
     import { type CSSResultGroup } from 'lit';
     import ZincElement from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Notes display important information with an optional caption, date and expandable content.
      * @documentation https://zinc.style/components/note
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
      * @slot caption - The note's caption.
      * @slot date - The note's date.
      * @slot body - The note's body.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnNote extends ZincElement {
         static styles: CSSResultGroup;
@@ -6347,7 +6341,7 @@ declare module "components/tile/tile.component" {
     import ZnIcon from "components/icon/index";
     import ZnSkeleton from "components/skeleton/index";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Tiles are list items with an image, caption, description, properties and actions.
      * @documentation https://zinc.style/components/tile
      * @status experimental
      * @since 1.0
@@ -6355,15 +6349,10 @@ declare module "components/tile/tile.component" {
      * @dependency zn-icon
      * @dependency zn-skeleton
      *
-     * @event zn-event-name - Emitted as an example.
-     *
      * @slot - The default slot.
-     * @slot example - An example slot.
      *
-     * @csspart base - The component's base wrapper.
      * @csspart icon - The tinted square around the icon.
      *
-     * @cssproperty --example - An example CSS custom property.
      * @cssproperty --zn-tile-hover-caption-color - The caption color while a linked tile is hovered.
      * @cssproperty --zn-tile-hover-caption-decoration - The caption text decoration while a linked tile is hovered.
      */
@@ -6460,21 +6449,12 @@ declare module "components/tile-property/tile-property.component" {
     import { type CSSResultGroup } from 'lit';
     import ZincElement from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Tile properties show a captioned value, with an optional icon, inside a tile.
      * @documentation https://zinc.style/components/tile-property
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
      * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnTileProperty extends ZincElement {
         static styles: CSSResultGroup;
@@ -6654,7 +6634,7 @@ declare module "components/navbar/navbar.component" {
         iconSize?: number;
         iconColor?: string;
         label?: string;
-        /** A selector whose matches are counted, or the count itself, such as a total from the server. */
+        /** A selector whose matches are counted, or the count itself, such as a total from the server. Counts of 100 or more show condensed (99+, 1k+, 10k+…), and exactly in the tab's tooltip. */
         count?: string | number;
         /** Colours the count while it is above 0, such as `error` for a count of things overdue. A count of 0 is muted. */
         countColor?: 'error' | 'warning' | 'success' | 'info' | 'grey';
@@ -6663,20 +6643,17 @@ declare module "components/navbar/navbar.component" {
         tab?: string;
     }
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Navbars show a row of tabs for switching between views, with optional counts, icons and expanding actions.
      * @documentation https://zinc.style/components/navbar
      * @status experimental
      * @since 1.0
      *
      * @dependency zn-dropdown
      *
-     * @event zn-event-name - Emitted as an example.
      *
-     * @slot - The default slot.
      * @slot expand - Expanding action panels rendered alongside the navbar items.
      * @slot bottom - Content rendered below the navbar row (e.g. chips, filters).
      *
-     * @csspart base - The component's base wrapper.
      * @csspart count - The count badge of a navigation item with a `count`.
      * @csspart navbar-item-body - A navigation item's icon, title and count, filled on hover by
      *   `--zn-navbar-tab-body-hover-background`.
@@ -6817,7 +6794,7 @@ declare module "components/radio/radio.component" {
     import type { SelectionCardControlPosition, SelectionCardImagePosition } from "internal/selection-card";
     import type { ZincFormControl } from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Radios let users pick a single option from a group.
      * @documentation https://zinc.style/components/radio
      * @status experimental
      * @since 1.0
@@ -6972,19 +6949,12 @@ declare module "components/radio-group/radio-group.component" {
     import ZincElement from "internal/zinc-element";
     import type { ZincFormControl } from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Radio groups combine radios into a single form control.
      * @documentation https://zinc.style/components/radio-group
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
      * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
      *
      * @cssproperty --zn-radio-group-column-width - Minimum column width used by the horizontal contained grid, or the card basis when `wrap` is set.
      */
@@ -7192,22 +7162,15 @@ declare module "components/header/header.component" {
     import { type CSSResultGroup, type PropertyValues } from 'lit';
     import ZincElement from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Headers show a page title with breadcrumbs, a back link, an icon and navigation.
      * @documentation https://zinc.style/components/header
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
      * @slot - The default slot.
-     * @slot example - An example slot.
      *
      * @csspart base - The component's base wrapper.
      * @csspart header-right - The container that wraps the actions slot.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnHeader extends ZincElement {
         static styles: CSSResultGroup;
@@ -7293,21 +7256,12 @@ declare module "components/tabs/tabs.component" {
     import ZincElement from "internal/zinc-element";
     export const tabContainerSelector = "zn-tabs, zn-page, zn-page-nav, zn-navbar[tabs]";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Tabs organize content into separate views that users switch between.
      * @documentation https://zinc.style/components/tabs
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
      * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnTabs extends ZincElement {
         static styles: CSSResultGroup;
@@ -7413,21 +7367,12 @@ declare module "components/expanding-action/expanding-action.component" {
     import { type CSSResultGroup, type PropertyValues } from 'lit';
     import ZincElement from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Expanding actions are icon buttons that reveal content in a dropdown panel or inline, optionally loaded from a URL.
      * @documentation https://zinc.style/components/expanding-action
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
      * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnExpandingAction extends ZincElement {
         static styles: CSSResultGroup;
@@ -7761,20 +7706,13 @@ declare module "components/inline-edit/inline-edit.component" {
     import type { ZincFormControl } from "internal/zinc-element";
     import type ZnInput from "components/input/index";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Inline edits let users change a value in place, switching between view and edit modes.
      * @documentation https://zinc.style/components/inline-edit
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
      * @slot - Default slot. When `input-type` is `select`, accepts `zn-option` elements to define select options. If provided, takes precedence over the `options` property.
-     * @slot example - An example slot.
      * @slot help-text - Text that describes how to use the input. Alternatively, you can use the `help-text` attribute.
-     *
-     * @csspart base - The component's base wrapper.
      *
      * @cssproperty --zn-inline-edit-hover-background - The fill behind a field while hovered or focused.
      * @cssproperty --zn-inline-edit-bleed - How far the hover fill extends past the left edge of the value.
@@ -8113,21 +8051,10 @@ declare module "components/timer/timer.component" {
     import { type CSSResultGroup } from 'lit';
     import ZincElement from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Timers show the time elapsed since a Unix timestamp, updating every second.
      * @documentation https://zinc.style/components/timer
      * @status experimental
      * @since 1.0
-     *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
-     * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnTimer extends ZincElement {
         static styles: CSSResultGroup;
@@ -8154,21 +8081,10 @@ declare module "components/table/table.component" {
     import { OverlayScrollbarController } from "internal/overlay-scrollbar";
     import ZincElement from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Tables render rows from JSON data, with optional row actions and a fixed first column.
      * @documentation https://zinc.style/components/table
      * @status experimental
      * @since 1.0
-     *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
-     * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnTable extends ZincElement {
         static styles: CSSResultGroup;
@@ -8208,21 +8124,12 @@ declare module "components/pane/pane.component" {
     import { OverlayScrollbarController } from "internal/overlay-scrollbar";
     import ZincElement from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Panes are containers with an optional header that scroll their own overflowing content.
      * @documentation https://zinc.style/components/pane
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
      * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnPane extends ZincElement {
         static styles: CSSResultGroup;
@@ -8259,21 +8166,10 @@ declare module "components/split-pane/split-pane.component" {
     import ZincElement from "internal/zinc-element";
     import { PropertyValues } from "@lit/reactive-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Split panes divide a container into two resizable sections.
      * @documentation https://zinc.style/components/split-pane
      * @status experimental
      * @since 1.0
-     *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
-     * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnSplitPane extends ZincElement {
         static styles: CSSResultGroup;
@@ -8342,21 +8238,12 @@ declare module "components/sidebar/sidebar.component" {
     import { OverlayScrollbarController } from "internal/overlay-scrollbar";
     import ZincElement from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Sidebars place secondary content in a column beside the main content.
      * @documentation https://zinc.style/components/sidebar
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
      * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnSidebar extends ZincElement {
         static styles: CSSResultGroup;
@@ -8403,16 +8290,9 @@ declare module "components/sp/sp.component" {
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
      * @slot - The default slot.
-     * @slot example - An example slot.
      *
      * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnSp extends ZincElement {
         static styles: CSSResultGroup;
@@ -8556,8 +8436,9 @@ declare module "components/stat/stat.component" {
         href: string;
         dataTarget: string;
         gaid: string;
-        /** JSON fetched once to fill the stat: any of `caption`, `amount`, `description`, `previous`, `spark` and
-         * `sparkColor`. The stat's own attributes show until it loads. */
+        /** JSON fetched once to fill the stat: any of `caption`, `amount`, `description`, `previous`, `spark`,
+         * `sparkColor` and `tone`. The stat's own attributes show until it loads; set `spark-color` when the response
+         * brings a sparkline, so the placeholder holds its room. */
         dataUrl: string;
         /** Shows a `tile` as a placeholder. Set while `data-url` loads; the sparkline draws in once it clears. */
         loading: boolean;
@@ -8599,19 +8480,12 @@ declare module "components/scroll-container/scroll-container.component" {
     import { OverlayScrollbarController } from "internal/overlay-scrollbar";
     import ZincElement from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Scroll containers scroll their content between a fixed header and footer.
      * @documentation https://zinc.style/components/scroll-container
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
      * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
      *
      * @cssproperty --zn-scroll-container-height - The height and maximum height of the scroll container.
      * @cssproperty --zn-scroll-container-gutter-gap - With `stable-gutter`, the gap between the content and the scrollbar.
@@ -8661,21 +8535,10 @@ declare module "components/progress-tile/progress-tile.component" {
     import { type CSSResultGroup } from 'lit';
     import ZincElement from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Progress tiles show a person and their status, with a bar filling up as their wait time runs out.
      * @documentation https://zinc.style/components/progress-tile
      * @status experimental
      * @since 1.0
-     *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
-     * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnProgressTile extends ZincElement {
         static styles: CSSResultGroup;
@@ -8774,21 +8637,10 @@ declare module "components/order-table/order-table.component" {
         remaining?: string;
     }
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Order tables show grouped order lines followed by subtotal, shipping, tax, discount and total rows.
      * @documentation https://zinc.style/components/order-table
      * @status experimental
      * @since 1.0
-     *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
-     * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnOrderTable extends ZincElement {
         static styles: CSSResultGroup;
@@ -8841,7 +8693,7 @@ declare module "components/bulk-actions/bulk-actions.component" {
         };
     }
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Bulk actions let users build a list of field-value pairs to apply to many records at once.
      * @documentation https://zinc.style/components/bulk-actions
      * @status experimental
      * @since 1.0
@@ -8850,15 +8702,6 @@ declare module "components/bulk-actions/bulk-actions.component" {
      * @dependency zn-input
      * @dependency zn-option
      * @dependency zn-select
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
-     * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnBulkActions extends ZincElement {
         static styles: CSSResultGroup;
@@ -9634,22 +9477,12 @@ declare module "components/editor/editor.component" {
         compact?: boolean;
     }
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Editors are Quill-based rich text fields for formatted content, images, attachments and more.
      * @documentation https://zinc.style/components/editor
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
-     * @slot - The default slot.
-     * @slot example - An example slot.
      * @slot help-text - Text under the editor. Alternatively, use the `help-text` attribute.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnEditor extends ZincElement implements ZincFormControl {
         static styles: CSSResultGroup;
@@ -9754,21 +9587,12 @@ declare module "components/filter-wrapper/filter-wrapper.component" {
     import { type CSSResultGroup } from 'lit';
     import ZincElement from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Filter wrappers submit the filter inputs inside them to a parent data table.
      * @documentation https://zinc.style/components/filter-wrapper
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
      * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnFilterWrapper extends ZincElement {
         static styles: CSSResultGroup;
@@ -9891,7 +9715,7 @@ declare module "components/form-group/form-group.component" {
     import { type CSSResultGroup, type PropertyValues } from 'lit';
     import ZincElement from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Form groups label and lay out related form controls in a grid.
      * @documentation https://zinc.style/components/form-group
      * @status experimental
      * @since 1.0
@@ -9905,7 +9729,6 @@ declare module "components/form-group/form-group.component" {
      * @cssproperty --zn-form-group-aside-width - Width of the label column of an `aside` group.
      * @cssproperty --zn-form-group-column-min - Narrowest a `columns` field gets before the row drops a column.
      * @cssproperty --zn-form-group-column-max - Widest a `columns` field grows.
-     *
      */
     export default class ZnFormGroup extends ZincElement {
         static styles: CSSResultGroup;
@@ -10048,21 +9871,10 @@ declare module "components/linked-select/linked-select.component" {
         [key: string]: linkedSelectOption;
     }
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Linked selects offer options that depend on the value chosen in another select.
      * @documentation https://zinc.style/components/linked-select
      * @status experimental
      * @since 1.0
-     *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
-     * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnLinkedSelect extends ZincElement implements ZincFormControl {
         static styles: CSSResultGroup;
@@ -10121,17 +9933,11 @@ declare module "components/rating/rating.component" {
     import ZincElement from "internal/zinc-element";
     import type { ZincFormControl } from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Ratings let users view and give feedback with stars.
      * @documentation https://zinc.style/components/rating
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
-     * @slot - The default slot.
-     * @slot example - An example slot.
      * @slot help-text - Text that describes how to use the rating. Alternatively, you can use the `help-text` attribute.
      *
      * @csspart form-control - The form control that wraps the symbols and help text.
@@ -10139,7 +9945,6 @@ declare module "components/rating/rating.component" {
      * @csspart base - The component's base wrapper.
      * @csspart preview - The value shown next to the symbols when `preview` is enabled.
      *
-     * @cssproperty --example - An example CSS custom property.
      * @cssproperty --preview-color - The color of the preview value.
      * @cssproperty --preview-size - The font size of the preview value.
      */
@@ -10519,7 +10324,7 @@ declare module "components/checkbox-group/checkbox-group.component" {
     import ZincElement from "internal/zinc-element";
     import type { ZincFormControl } from "internal/zinc-element";
     /**
-     * @summary Shotrt summary of the component's intended use.
+     * @summary Checkbox groups combine checkboxes into a single form control with one label and value.
      * @documentation https://zinc.style/components/checkbox-group
      * @status experimental
      * @since 1.0
@@ -10772,7 +10577,6 @@ declare module "components/button-menu/button-menu.component" {
      * @slot - The default slot.
      * @slot prefix - Controls shown just before the inline buttons, such as a segmented toggle. Their width is kept
      *   free when working out which buttons fit.
-     *
      */
     export default class ZnButtonMenu extends ZincElement {
         static styles: CSSResultGroup;
@@ -10874,7 +10678,7 @@ declare module "components/slideout/slideout.component" {
     import ZincElement from "internal/zinc-element";
     import ZnButton from "components/button/index";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Slideouts slide in from the side of the screen to show extra content without leaving the page.
      * @documentation https://zinc.style/components/slideout
      * @status experimental
      * @since 1.0
@@ -10956,21 +10760,10 @@ declare module "components/data-table-sort/data-table-sort.component" {
     import { type CSSResultGroup } from 'lit';
     import ZincElement from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Data table sorts let users pick the field and direction a data table is sorted by.
      * @documentation https://zinc.style/components/data-table-sort
      * @status experimental
      * @since 1.0
-     *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
-     * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnDataTableSort extends ZincElement {
         static styles: CSSResultGroup;
@@ -10991,21 +10784,10 @@ declare module "components/action-bar/action-bar.component" {
     import { type CSSResultGroup } from 'lit';
     import ZincElement from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Action bars put menus on the left and action buttons on the right.
      * @documentation https://zinc.style/components/action-bar
      * @status experimental
      * @since 1.0
-     *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
-     * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnActionBar extends ZincElement {
         static styles: CSSResultGroup;
@@ -11040,21 +10822,12 @@ declare module "components/page-nav/page-nav.component" {
         uri: string;
     }
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Page navs show grouped links for moving between the sections of a page.
      * @documentation https://zinc.style/components/page-nav
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
      * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnPageNav extends ZnTabs {
         static styles: CSSResultGroup;
@@ -11185,7 +10958,7 @@ declare module "components/content-block/content-block.component" {
         html?: boolean;
     }
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Content blocks show a message from a sender, switchable between its text and HTML versions, with attachments.
      * @documentation https://zinc.style/components/content-block
      * @status experimental
      * @since 1.0
@@ -11254,12 +11027,10 @@ declare module "components/settings-container/settings-container.component" {
         toggleAttribute?: string;
     }
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Settings containers let users choose which of their items are visible, using filters on item attributes.
      * @documentation https://zinc.style/components/settings-container
      * @status experimental
      * @since 1.0
-     *
-     * @dependency zn-example
      *
      * @event zn-show - Emitted when the pull tab panel opens.
      * @event zn-hide - Emitted when the pull tab panel closes.
@@ -11274,10 +11045,6 @@ declare module "components/settings-container/settings-container.component" {
      *
      * An item fading out after a filter hides it carries `data-leaving` until it is `hidden`, so styles that react to
      * the visible items (e.g. an empty state) can count it as gone while it leaves.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnSettingsContainer extends ZincElement {
         static styles: CSSResultGroup;
@@ -11340,21 +11107,12 @@ declare module "components/filter-container/filter-container.component" {
     import { type CSSResultGroup } from 'lit';
     import ZincElement from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Filter containers show a search input that hides children whose `data-filter` does not match.
      * @documentation https://zinc.style/components/filter-container
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
      * @slot - The default slot.
-     * @slot example - An example slot.
-     *
-     * @csspart base - The component's base wrapper.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnFilterContainer extends ZincElement {
         static styles: CSSResultGroup;
@@ -11380,17 +11138,10 @@ declare module "components/reveal/reveal.component" {
     import { type CSSResultGroup } from 'lit';
     import ZincElement from "internal/zinc-element";
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Reveals mask sensitive text and show it on hover or click.
      * @documentation https://zinc.style/components/reveal
      * @status experimental
      * @since 1.0
-     *
-     * @dependency zn-example
-     *
-     * @event zn-event-name - Emitted as an example.
-     *
-     * @slot - The default slot.
-     * @slot example - An example slot.
      *
      * @csspart base - The component's base wrapper.
      *
@@ -11401,8 +11152,6 @@ declare module "components/reveal/reveal.component" {
      *            revealed="john.doe@hotmail.com" toggle>
      * </zn-reveal>
      * ```
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnReveal extends ZincElement {
         static styles: CSSResultGroup;
@@ -11665,18 +11414,12 @@ declare module "components/audio-select/audio-select.component" {
         url: string;
     }
     /**
-     * @summary Short summary of the component's intended use.
+     * @summary Audio selects let users pick an audio file from a menu and preview it.
      * @documentation https://zinc.style/components/audio-select
      * @status experimental
      * @since 1.0
      *
-     * @slot - The default slot.
-     * @slot actions - The actions slot.
-     * @slot footer - The footer slot.
-     *
      * @csspart preview - The play/pause preview button.
-     *
-     * @cssproperty --example - An example CSS custom property.
      */
     export default class ZnAudioSelect extends ZincElement {
         static styles: CSSResultGroup;
@@ -12758,6 +12501,8 @@ declare module "components/translation-fields/translation-fields.component" {
      *
      * @dependency zn-button
      * @dependency zn-navbar
+     *
+     * @event zn-change - Emitted when the viewer changes the layout or hides or shows the source.
      *
      * @slot - The `zn-translation-field`s.
      * @slot actions - Actions level with the layout switch, after the source toggle.
@@ -16744,6 +16489,7 @@ declare module "zinc" {
     export { default as InfiniteScroll } from "components/infinite-scroll/index";
     export { default as MessageItem } from "components/message-item/index";
     export { default as MenuGroup } from "components/menu-group/index";
+    export { default as Tray } from "components/tray/index";
     export { default as ZincElement } from "internal/zinc-element";
     export * from "utilities/on";
     export * from "utilities/query";

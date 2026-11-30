@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="zn-cloak" lang="en" data-layout="component" data-zinc-version="2.0.56" data-build-id="1795770197815">
+<html class="zn-cloak" lang="en" data-layout="component" data-zinc-version="2.0.57" data-build-id="1796049089065">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -57,7 +57,7 @@
       <a class="topbar__logo" href="/">
         <img src="/assets/images/watermark.svg" alt="zinc" />
       </a>
-      <zn-badge class="sidebar-version">2.0.56</zn-badge>
+      <zn-badge class="sidebar-version">2.0.57</zn-badge>
 
       <button class="search-box" type="button" title="Press / to search" data-plugin="search">
         <zn-icon src="search" library="lucide" size="16"></zn-icon>
@@ -632,6 +632,10 @@
               </li>
 
               <li>
+                <a href="/components/tray"> Tray </a>
+              </li>
+
+              <li>
                 <a href="/components/typewriter"> Typewriter </a>
               </li>
 
@@ -692,12 +696,9 @@
             <li data-level="2"><a href="#data-format">Data Format</a></li>
             <li data-level="2"><a href="#request-format">Request Format</a></li>
             <li data-level="3"><a href="#wrapped-search-fields">Wrapped search fields</a></li>
-            <li data-level="2"><a href="#importing">Importing</a></li>
             <li data-level="2"><a href="#slots">Slots</a></li>
             <li data-level="2"><a href="#properties">Properties</a></li>
             <li data-level="2"><a href="#methods">Methods</a></li>
-            <li data-level="2"><a href="#custom-properties">Custom Properties</a></li>
-            <li data-level="2"><a href="#parts">Parts</a></li>
             <li data-level="2"><a href="#dependencies">Dependencies</a></li>
           </ul>
         </div>
@@ -718,7 +719,9 @@
             </div>
           </header>
 
-          <p class="component-summary">Short summary of the component’s intended use.</p>
+          <p class="component-summary">
+            Data tables display large sets of tabular data with sorting, filtering, pagination and row selection.
+          </p>
 
           <div class="code-preview">
             <div class="code-preview__preview">
@@ -740,9 +743,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-371">
+            <div class="code-preview__source-group" id="code-preview-source-group-370">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-489"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-392"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">empty-state-caption</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>No records found<span class="token punctuation">"</span></span>
@@ -756,7 +759,7 @@
   ]<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-489"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-392"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -765,7 +768,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-371"
+                aria-controls="code-preview-source-group-370"
               >
                 Source
                 <svg
@@ -812,9 +815,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-372">
+            <div class="code-preview__source-group" id="code-preview-source-group-371">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-490"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-393"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">headers</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>[
@@ -824,7 +827,7 @@
     {"key":"status","label":"Status"}
   ]<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-490"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-393"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -833,7 +836,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-372"
+                aria-controls="code-preview-source-group-371"
               >
                 Source
                 <svg
@@ -882,9 +885,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-373">
+            <div class="code-preview__source-group" id="code-preview-source-group-372">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-491"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-394"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">headers</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>[
@@ -901,7 +904,7 @@
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table-search</span><span class="token punctuation">&gt;</span></span>
 
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-491"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-394"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -910,7 +913,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-373"
+                aria-controls="code-preview-source-group-372"
               >
                 Source
                 <svg
@@ -960,9 +963,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-374">
+            <div class="code-preview__source-group" id="code-preview-source-group-373">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-492"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-395"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">sort-column</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>name<span class="token punctuation">"</span></span>
@@ -975,7 +978,7 @@
     {"key":"date","label":"Date", "sortable":true}
   ]<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-492"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-395"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -984,7 +987,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-374"
+                aria-controls="code-preview-source-group-373"
               >
                 Source
                 <svg
@@ -1027,9 +1030,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-375">
+            <div class="code-preview__source-group" id="code-preview-source-group-374">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-493"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-396"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">local-sort</span>
@@ -1042,7 +1045,7 @@
     {"key":"status","label":"Status", "sortable":true}
   ]<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-493"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-396"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1051,7 +1054,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-375"
+                aria-controls="code-preview-source-group-374"
               >
                 Source
                 <svg
@@ -1104,9 +1107,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-376">
+            <div class="code-preview__source-group" id="code-preview-source-group-375">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-494"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-397"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">headers</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>[
@@ -1116,7 +1119,7 @@
     {"key":"status","label":"Status"}
   ]<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-494"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-397"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1125,7 +1128,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-376"
+                aria-controls="code-preview-source-group-375"
               >
                 Source
                 <svg
@@ -1162,9 +1165,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-377">
+            <div class="code-preview__source-group" id="code-preview-source-group-376">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-495"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-398"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">hide-pagination</span>
@@ -1174,7 +1177,7 @@
     {"key":"email","label":"Email"}
   ]<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-495"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-398"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1183,7 +1186,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-377"
+                aria-controls="code-preview-source-group-376"
               >
                 Source
                 <svg
@@ -1225,9 +1228,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-378">
+            <div class="code-preview__source-group" id="code-preview-source-group-377">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-496"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-399"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">headers</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>[
@@ -1242,7 +1245,7 @@
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
 
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-496"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-399"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1251,7 +1254,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-378"
+                aria-controls="code-preview-source-group-377"
               >
                 Source
                 <svg
@@ -1301,9 +1304,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-379">
+            <div class="code-preview__source-group" id="code-preview-source-group-378">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-497"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-400"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">headers</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>[
@@ -1326,7 +1329,7 @@
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
 
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-497"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-400"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1335,7 +1338,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-379"
+                aria-controls="code-preview-source-group-378"
               >
                 Source
                 <svg
@@ -1392,9 +1395,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-380">
+            <div class="code-preview__source-group" id="code-preview-source-group-379">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-498"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-401"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">caption</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Customers<span class="token punctuation">"</span></span>
@@ -1413,7 +1416,7 @@
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-confirm</span><span class="token punctuation">&gt;</span></span>
 
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-498"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-401"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1422,7 +1425,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-380"
+                aria-controls="code-preview-source-group-379"
               >
                 Source
                 <svg
@@ -1461,9 +1464,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-381">
+            <div class="code-preview__source-group" id="code-preview-source-group-380">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-499"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-402"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">headers</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>[
@@ -1475,7 +1478,7 @@
     {"key":"notes","label":"Notes", "secondary":true}
   ]<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-499"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-402"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1484,7 +1487,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-381"
+                aria-controls="code-preview-source-group-380"
               >
                 Source
                 <svg
@@ -1528,9 +1531,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-382">
+            <div class="code-preview__source-group" id="code-preview-source-group-381">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-500"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-403"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">standalone</span>
@@ -1543,7 +1546,7 @@
     {"key":"address","label":"Address", "default":false}
   ]<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-500"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-403"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1552,7 +1555,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-382"
+                aria-controls="code-preview-source-group-381"
               >
                 Source
                 <svg
@@ -1597,9 +1600,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-383">
+            <div class="code-preview__source-group" id="code-preview-source-group-382">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-501"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-404"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">standalone</span>
@@ -1610,7 +1613,7 @@
     {"key":"email","label":"Email"}
   ]<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-501"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-404"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1619,7 +1622,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-383"
+                aria-controls="code-preview-source-group-382"
               >
                 Source
                 <svg
@@ -1660,9 +1663,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-384">
+            <div class="code-preview__source-group" id="code-preview-source-group-383">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-502"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-405"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">hide-columns</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>["id", "internal_id"]<span class="token punctuation">'</span></span>
@@ -1673,7 +1676,7 @@
     {"key":"email","label":"Email"}
   ]<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-502"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-405"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1682,7 +1685,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-384"
+                aria-controls="code-preview-source-group-383"
               >
                 Source
                 <svg
@@ -1719,9 +1722,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-385">
+            <div class="code-preview__source-group" id="code-preview-source-group-384">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-503"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-406"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">hide-headers</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>["actions"]<span class="token punctuation">'</span></span>
@@ -1731,7 +1734,7 @@
     {"key":"actions","label":"Actions"}
   ]<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-503"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-406"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1740,7 +1743,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-385"
+                aria-controls="code-preview-source-group-384"
               >
                 Source
                 <svg
@@ -1763,10 +1766,10 @@
             <code>hide-empty-tabs</code> to hide the tabs whose count is 0, keeping the first and the selected one; tabs
             without a count always show.
           </p>
-          <pre><code class="language-html" id="code-block-504"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span> <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/queues<span class="token punctuation">"</span></span>
+          <pre><code class="language-html" id="code-block-407"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span> <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/queues<span class="token punctuation">"</span></span>
                <span class="token attr-name">tabs</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>[{"value":"","label":"All queues","count":43},{"value":"sales","label":"Sales","count":1},{"value":"billing","label":"Billing","count":0}]<span class="token punctuation">'</span></span>
                <span class="token attr-name">hide-empty-tabs</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-504"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-407"></zn-copy-button></pre>
           <h3 id="unsortable-columns" class="anchor-heading">
             Unsortable Columns<a href="#unsortable-columns" aria-label='Direct link to "Unsortable Columns"'></a>
           </h3>
@@ -1792,9 +1795,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-386">
+            <div class="code-preview__source-group" id="code-preview-source-group-385">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-505"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-408"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">unsortable-headers</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>["actions", "status"]<span class="token punctuation">'</span></span>
@@ -1805,7 +1808,7 @@
     {"key":"actions","label":"Actions"}
   ]<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-505"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-408"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1814,7 +1817,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-386"
+                aria-controls="code-preview-source-group-385"
               >
                 Source
                 <svg
@@ -1848,9 +1851,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-387">
+            <div class="code-preview__source-group" id="code-preview-source-group-386">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-506"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-409"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">unsortable</span>
@@ -1860,7 +1863,7 @@
     {"key":"status","label":"Status"}
   ]<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-506"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-409"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1869,7 +1872,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-387"
+                aria-controls="code-preview-source-group-386"
               >
                 Source
                 <svg
@@ -1909,9 +1912,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-388">
+            <div class="code-preview__source-group" id="code-preview-source-group-387">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-507"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-410"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">no-reorder</span>
@@ -1921,7 +1924,7 @@
     {"key":"status","label":"Status"}
   ]<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-507"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-410"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1930,7 +1933,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-388"
+                aria-controls="code-preview-source-group-387"
               >
                 Source
                 <svg
@@ -1968,9 +1971,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-389">
+            <div class="code-preview__source-group" id="code-preview-source-group-388">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-508"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-411"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">wide-column</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>description<span class="token punctuation">"</span></span>
@@ -1981,7 +1984,7 @@
     {"key":"status","label":"Status"}
   ]<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-508"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-411"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1990,7 +1993,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-389"
+                aria-controls="code-preview-source-group-388"
               >
                 Source
                 <svg
@@ -2029,9 +2032,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-390">
+            <div class="code-preview__source-group" id="code-preview-source-group-389">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-509"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-412"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/empty.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">headers</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>[{"key":"id","label":"ID"},{"key":"name","label":"Name"}]<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
@@ -2045,7 +2048,7 @@
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-empty-state</span><span class="token punctuation">&gt;</span></span>
 
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-509"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-412"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -2054,7 +2057,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-390"
+                aria-controls="code-preview-source-group-389"
               >
                 Source
                 <svg
@@ -2086,9 +2089,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-391">
+            <div class="code-preview__source-group" id="code-preview-source-group-390">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-510"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-413"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/empty.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">empty-state-caption</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>No customers found<span class="token punctuation">"</span></span>
@@ -2096,7 +2099,7 @@
   <span class="token attr-name">caption</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Customers<span class="token punctuation">"</span></span>
   <span class="token attr-name">headers</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>[{"key":"id","label":"ID"},{"key":"name","label":"Name"}]<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-510"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-413"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -2105,7 +2108,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-391"
+                aria-controls="code-preview-source-group-390"
               >
                 Source
                 <svg
@@ -2173,9 +2176,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-392">
+            <div class="code-preview__source-group" id="code-preview-source-group-391">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-511"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-414"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">standalone</span>
   <span class="token attr-name">caption</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Users<span class="token punctuation">"</span></span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
@@ -2199,7 +2202,7 @@
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table-filter</span><span class="token punctuation">&gt;</span></span>
 
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-511"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-414"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -2208,7 +2211,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-392"
+                aria-controls="code-preview-source-group-391"
               >
                 Source
                 <svg
@@ -2251,9 +2254,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-393">
+            <div class="code-preview__source-group" id="code-preview-source-group-392">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-512"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-415"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">standalone</span>
   <span class="token attr-name">caption</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Users<span class="token punctuation">"</span></span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
@@ -2269,7 +2272,7 @@
   ]<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table-search</span> <span class="token attr-name">slot</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>search<span class="token punctuation">"</span></span> <span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Search...<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table-search</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-512"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-415"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -2278,7 +2281,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-393"
+                aria-controls="code-preview-source-group-392"
               >
                 Source
                 <svg
@@ -2347,9 +2350,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-394">
+            <div class="code-preview__source-group" id="code-preview-source-group-393">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-513"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-416"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/products-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">no-initial-load</span>
@@ -2377,7 +2380,7 @@
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-empty-state</span><span class="token punctuation">&gt;</span></span>
 
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-513"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-416"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -2386,7 +2389,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-394"
+                aria-controls="code-preview-source-group-393"
               >
                 Source
                 <svg
@@ -2432,7 +2435,7 @@
                     </zn-navbar>
 
                     <zn-sp gap="sm">
-                      <zn-filter-wrapper with-submit="">
+                      <zn-filter-wrapper>
                         <zn-form-group label="Quick Search" help-text="Search by common fields">
                           <zn-input type="text" name="search" label="Keyword" span="6"></zn-input>
                           <zn-input type="currency" name="price" label="Max Price" span="3"></zn-input>
@@ -2444,7 +2447,7 @@
                     </zn-sp>
 
                     <zn-sp id="advanced" flush-y="">
-                      <zn-filter-wrapper with-submit="">
+                      <zn-filter-wrapper>
                         <zn-query-builder
                           filters='[
               {"id":"name","name":"Name","operators":["eq","contains"]},
@@ -2462,9 +2465,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-395">
+            <div class="code-preview__source-group" id="code-preview-source-group-394">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-514"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-417"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/products-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">headers</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>[
@@ -2482,7 +2485,7 @@
       <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-navbar</span><span class="token punctuation">&gt;</span></span>
 
       <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-sp</span> <span class="token attr-name">gap</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>sm<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-filter-wrapper</span> <span class="token attr-name">with-submit</span><span class="token punctuation">&gt;</span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-filter-wrapper</span><span class="token punctuation">&gt;</span></span>
           <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-form-group</span> <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Quick Search<span class="token punctuation">"</span></span> <span class="token attr-name">help-text</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Search by common fields<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
             <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>text<span class="token punctuation">"</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>search<span class="token punctuation">"</span></span> <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Keyword<span class="token punctuation">"</span></span> <span class="token attr-name">span</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>6<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-input</span><span class="token punctuation">&gt;</span></span>
             <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>currency<span class="token punctuation">"</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>price<span class="token punctuation">"</span></span> <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Max Price<span class="token punctuation">"</span></span> <span class="token attr-name">span</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>3<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-input</span><span class="token punctuation">&gt;</span></span>
@@ -2494,7 +2497,7 @@
       <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-sp</span><span class="token punctuation">&gt;</span></span>
 
       <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-sp</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>advanced<span class="token punctuation">"</span></span> <span class="token attr-name">flush-y</span><span class="token punctuation">&gt;</span></span>
-        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-filter-wrapper</span> <span class="token attr-name">with-submit</span><span class="token punctuation">&gt;</span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-filter-wrapper</span><span class="token punctuation">&gt;</span></span>
           <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-query-builder</span>
             <span class="token attr-name">filters</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>[
               {"id":"name","name":"Name","operators":["eq","contains"]},
@@ -2508,7 +2511,7 @@
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-panel</span><span class="token punctuation">&gt;</span></span>
 
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-514"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-417"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -2517,7 +2520,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-395"
+                aria-controls="code-preview-source-group-394"
               >
                 Source
                 <svg
@@ -2570,9 +2573,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-396">
+            <div class="code-preview__source-group" id="code-preview-source-group-395">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-515"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-418"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">headers</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>[
@@ -2588,7 +2591,7 @@
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">slot</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>inputs<span class="token punctuation">"</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>user_id<span class="token punctuation">"</span></span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>123<span class="token punctuation">"</span></span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>hidden<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
 
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-515"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-418"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -2597,7 +2600,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-396"
+                aria-controls="code-preview-source-group-395"
               >
                 Source
                 <svg
@@ -2646,9 +2649,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-397">
+            <div class="code-preview__source-group" id="code-preview-source-group-396">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-516"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-419"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/products-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">group-by</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>category<span class="token punctuation">"</span></span>
@@ -2665,7 +2668,7 @@
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-empty-state</span><span class="token punctuation">&gt;</span></span>
 
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-516"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-419"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -2674,7 +2677,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-397"
+                aria-controls="code-preview-source-group-396"
               >
                 Source
                 <svg
@@ -2712,9 +2715,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-398">
+            <div class="code-preview__source-group" id="code-preview-source-group-397">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-517"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-420"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/products-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">group-by</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>category<span class="token punctuation">"</span></span>
@@ -2725,7 +2728,7 @@
     {"key":"price","label":"Price"}
   ]<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-517"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-420"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -2734,7 +2737,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-398"
+                aria-controls="code-preview-source-group-397"
               >
                 Source
                 <svg
@@ -2789,9 +2792,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-399">
+            <div class="code-preview__source-group" id="code-preview-source-group-398">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-518"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-421"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>manual-table<span class="token punctuation">"</span></span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
@@ -2817,7 +2820,7 @@
     table<span class="token punctuation">.</span><span class="token function">refresh</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
   <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 </span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-518"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-421"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -2826,7 +2829,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-399"
+                aria-controls="code-preview-source-group-398"
               >
                 Source
                 <svg
@@ -2864,7 +2867,7 @@
             URL that carries relevant parameters forces the first load anyway, so a shared link never lands on an empty
             table.
           </p>
-          <pre><code class="language-html" id="code-block-519"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+          <pre><code class="language-html" id="code-block-422"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">sharable</span>
   <span class="token attr-name">standalone</span>
   <span class="token attr-name">caption</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Users<span class="token punctuation">"</span></span>
@@ -2886,7 +2889,7 @@
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table-filter</span><span class="token punctuation">&gt;</span></span>
 
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-519"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-422"></zn-copy-button></pre>
           <p>
             Opening <code>/users?search=acme&amp;status=&lt;encoded&gt;&amp;page=2</code> reproduces that exact search,
             filter and page; sorting a column or paging then rewrites the query in place.
@@ -2930,9 +2933,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-400">
+            <div class="code-preview__source-group" id="code-preview-source-group-399">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-520"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-423"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">standalone</span>
@@ -2952,7 +2955,7 @@
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">slot</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>create-action<span class="token punctuation">"</span></span> <span class="token attr-name">icon</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>add<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>New Customer<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
 
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-520"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-423"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -2961,7 +2964,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-400"
+                aria-controls="code-preview-source-group-399"
               >
                 Source
                 <svg
@@ -3005,9 +3008,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-401">
+            <div class="code-preview__source-group" id="code-preview-source-group-400">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-521"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-424"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">headers</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>[
@@ -3015,7 +3018,7 @@
     {"key":"email","label":"Email"}
   ]<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-521"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-424"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -3024,7 +3027,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-401"
+                aria-controls="code-preview-source-group-400"
               >
                 Source
                 <svg
@@ -3067,9 +3070,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-402">
+            <div class="code-preview__source-group" id="code-preview-source-group-401">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-522"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-425"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table-error.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">headers</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>[
@@ -3079,7 +3082,7 @@
     {"key":"status","label":"Status"}
   ]<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-522"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-425"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -3088,7 +3091,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-402"
+                aria-controls="code-preview-source-group-401"
               >
                 Source
                 <svg
@@ -3113,7 +3116,7 @@
             Cells support various styling options through the data response format. Each cell can have colors, icons,
             links, chips, and hover content.
           </p>
-          <pre><code class="language-json" id="code-block-523"><span class="token punctuation">{</span>
+          <pre><code class="language-json" id="code-block-426"><span class="token punctuation">{</span>
   <span class="token property">"rows"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
     <span class="token punctuation">{</span>
       <span class="token property">"id"</span><span class="token operator">:</span> <span class="token string">"1"</span><span class="token punctuation">,</span>
@@ -3129,7 +3132,7 @@
   <span class="token property">"perPage"</span><span class="token operator">:</span> <span class="token number">10</span><span class="token punctuation">,</span>
   <span class="token property">"total"</span><span class="token operator">:</span> <span class="token number">100</span>
 <span class="token punctuation">}</span>
-</code><zn-copy-button class="copy-code-button" from="code-block-523"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-426"></zn-copy-button></pre>
           <p>Available cell properties:</p>
           <ul>
             <li><code>text</code>: The display text</li>
@@ -3155,7 +3158,7 @@
             Row Actions<a href="#row-actions" aria-label='Direct link to "Row Actions"'></a>
           </h3>
           <p>Rows can have contextual actions that appear in a dropdown menu.</p>
-          <pre><code class="language-json" id="code-block-524"><span class="token punctuation">{</span>
+          <pre><code class="language-json" id="code-block-427"><span class="token punctuation">{</span>
   <span class="token property">"rows"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
     <span class="token punctuation">{</span>
       <span class="token property">"id"</span><span class="token operator">:</span> <span class="token string">"1"</span><span class="token punctuation">,</span>
@@ -3180,7 +3183,7 @@
     <span class="token punctuation">}</span>
   <span class="token punctuation">]</span>
 <span class="token punctuation">}</span>
-</code><zn-copy-button class="copy-code-button" from="code-block-524"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-427"></zn-copy-button></pre>
           <h3 id="caption" class="anchor-heading">
             Caption<a href="#caption" aria-label='Direct link to "Caption"'></a>
           </h3>
@@ -3204,9 +3207,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-403">
+            <div class="code-preview__source-group" id="code-preview-source-group-402">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-525"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-428"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
   <span class="token attr-name">caption</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Customer Records<span class="token punctuation">"</span></span>
@@ -3215,7 +3218,7 @@
     {"key":"email","label":"Email"}
   ]<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-525"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-428"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -3224,7 +3227,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-403"
+                aria-controls="code-preview-source-group-402"
               >
                 Source
                 <svg
@@ -3279,9 +3282,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-404">
+            <div class="code-preview__source-group" id="code-preview-source-group-403">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-526"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
+                <pre><code class="language-html" id="code-block-429"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span>
   <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>controlled-table<span class="token punctuation">"</span></span>
   <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data/data-table.json<span class="token punctuation">"</span></span>
   <span class="token attr-name">method</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>GET<span class="token punctuation">"</span></span>
@@ -3309,7 +3312,7 @@
     table<span class="token punctuation">.</span><span class="token function">selectAll</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
   <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 </span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-526"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-429"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -3318,7 +3321,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-404"
+                aria-controls="code-preview-source-group-403"
               >
                 Source
                 <svg
@@ -3338,7 +3341,7 @@
             Data Format<a href="#data-format" aria-label='Direct link to "Data Format"'></a>
           </h2>
           <p>The data table expects responses in the following format:</p>
-          <pre><code class="language-json" id="code-block-527"><span class="token punctuation">{</span>
+          <pre><code class="language-json" id="code-block-430"><span class="token punctuation">{</span>
   <span class="token property">"rows"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
     <span class="token punctuation">{</span>
       <span class="token property">"id"</span><span class="token operator">:</span> <span class="token string">"unique-row-id"</span><span class="token punctuation">,</span>
@@ -3366,7 +3369,7 @@
     <span class="token property">"level"</span><span class="token operator">:</span> <span class="token string">"warning"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">}</span>
-</code><zn-copy-button class="copy-code-button" from="code-block-527"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-430"></zn-copy-button></pre>
           <ul>
             <li>
               <code>error</code>: Optional object displayed as an alert row below the column headers, alongside any
@@ -3385,7 +3388,7 @@
             Request Format<a href="#request-format" aria-label='Direct link to "Request Format"'></a>
           </h2>
           <p>For POST requests, the table sends a JSON body:</p>
-          <pre><code class="language-json" id="code-block-528"><span class="token punctuation">{</span>
+          <pre><code class="language-json" id="code-block-431"><span class="token punctuation">{</span>
   <span class="token property">"page"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
   <span class="token property">"perPage"</span><span class="token operator">:</span> <span class="token number">10</span><span class="token punctuation">,</span>
   <span class="token property">"sortColumn"</span><span class="token operator">:</span> <span class="token string">"name"</span><span class="token punctuation">,</span>
@@ -3394,7 +3397,7 @@
   <span class="token property">"search"</span><span class="token operator">:</span> <span class="token string">"search term"</span><span class="token punctuation">,</span>
   <span class="token property">"status"</span><span class="token operator">:</span> <span class="token string">"open"</span>
 <span class="token punctuation">}</span>
-</code><zn-copy-button class="copy-code-button" from="code-block-528"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-431"></zn-copy-button></pre>
           <p>
             Field values from inputs slotted into a <code>zn-data-table-search</code>, and anything set on the table’s
             <code>requestParams</code>, are merged at the <strong>root</strong> of the body under their own
@@ -3414,9 +3417,9 @@
             Add <code>wrap-search-fields</code> to nest the search field values under a <code>searchFields</code> object
             instead, so a backend can bind them to a single map rather than arbitrary top-level keys:
           </p>
-          <pre><code class="language-html" id="code-block-529"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span> <span class="token attr-name">wrap-search-fields</span> <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-529"></zn-copy-button></pre>
-          <pre><code class="language-json" id="code-block-530"><span class="token punctuation">{</span>
+          <pre><code class="language-html" id="code-block-432"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-data-table</span> <span class="token attr-name">wrap-search-fields</span> <span class="token attr-name">data-uri</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/data<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-data-table</span><span class="token punctuation">&gt;</span></span>
+</code><zn-copy-button class="copy-code-button" from="code-block-432"></zn-copy-button></pre>
+          <pre><code class="language-json" id="code-block-433"><span class="token punctuation">{</span>
   <span class="token property">"page"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
   <span class="token property">"perPage"</span><span class="token operator">:</span> <span class="token number">10</span><span class="token punctuation">,</span>
   <span class="token property">"sortColumn"</span><span class="token operator">:</span> <span class="token string">"name"</span><span class="token punctuation">,</span>
@@ -3428,57 +3431,13 @@
     <span class="token property">"status"</span><span class="token operator">:</span> <span class="token string">"open"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">}</span>
-</code><zn-copy-button class="copy-code-button" from="code-block-530"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-433"></zn-copy-button></pre>
           <p>
             <code>q</code> mirrors the <code>search</code> text, which is still sent at the root. Empty values are
             dropped, and <code>searchFields</code> is <code>null</code> when nothing meaningful remains — no search text
             and no field values — so the backend can treat that as “no search”. Parameters from the
             <code>inputs</code> slot stay at the root either way.
           </p>
-
-          <h2 id="importing" class="anchor-heading">
-            Importing<a href="#importing" aria-label='Direct link to "Importing"'></a>
-          </h2>
-          <p>
-            If you’re using the autoloader or the traditional loader, you can ignore this section. Otherwise, feel free
-            to use any of the following snippets to
-            <a href="/getting-started/installation#cherry-picking">cherry pick</a> this component.
-          </p>
-
-          <zn-collapsible caption="Script">
-            <p>
-              To import this component from
-              <a
-                href="https://www.jsdelivr.com/package/npm/@kubex/zinc"
-                class="external-link"
-                rel="noopener noreferrer"
-                target="_blank"
-                >the CDN</a
-              >
-              using a script tag:
-            </p>
-            <pre><code class="language-html" id="code-block-531"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>module<span class="token punctuation">"</span></span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://cdn.jsdelivr.net/npm/@kubex/zinc@2.0.56/dist/components/data-table/data-table.js<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span><span class="token script"></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">&gt;</span></span></code><zn-copy-button class="copy-code-button" from="code-block-531"></zn-copy-button></pre>
-          </zn-collapsible>
-
-          <zn-collapsible caption="JavaScript">
-            <p>
-              To import this component from
-              <a
-                href="https://www.jsdelivr.com/package/npm/@kubex/zinc"
-                class="external-link"
-                rel="noopener noreferrer"
-                target="_blank"
-                >the CDN</a
-              >
-              using a JavaScript import:
-            </p>
-            <pre><code class="language-js" id="code-block-532"><span class="token keyword">import</span> <span class="token string">'https://cdn.jsdelivr.net/npm/@kubex/zinc@2.0.56/dist/components/data-table/data-table.js'</span><span class="token punctuation">;</span></code><zn-copy-button class="copy-code-button" from="code-block-532"></zn-copy-button></pre>
-          </zn-collapsible>
-
-          <zn-collapsible caption="Bundler">
-            <p>To import this component using <a href="/getting-started/installation#bundling">a bundler</a>:</p>
-            <pre><code class="language-js" id="code-block-533"><span class="token keyword">import</span> <span class="token string">'@kubex/zinc/dist/components/data-table/data-table.js'</span><span class="token punctuation">;</span></code><zn-copy-button class="copy-code-button" from="code-block-533"></zn-copy-button></pre>
-          </zn-collapsible>
 
           <h2 id="slots" class="anchor-heading">Slots<a href="#slots" aria-label='Direct link to "Slots"'></a></h2>
 
@@ -3491,11 +3450,6 @@
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td class="nowrap">(default)</td>
-                  <td>The default slot.</td>
-                </tr>
-
                 <tr>
                   <td class="nowrap">
                     <code>search</code>
@@ -3580,10 +3534,6 @@
               </tbody>
             </table>
           </div>
-
-          <p>
-            <em>Learn more about <a href="/getting-started/usage#slots">using slots</a>.</em>
-          </p>
 
           <h2 id="properties" class="anchor-heading">
             Properties<a href="#properties" aria-label='Direct link to "Properties"'></a>
@@ -3806,10 +3756,7 @@
 
                 <tr>
                   <td class="nowrap"><code>updateComplete</code></td>
-                  <td>
-                    A read-only promise that resolves when the component has
-                    <a href="/getting-started/usage?#component-rendering-and-updating">finished updating</a>.
-                  </td>
+                  <td>A read-only promise that resolves when the component has finished updating.</td>
                   <td></td>
                   <td></td>
                   <td></td>
@@ -3817,13 +3764,6 @@
               </tbody>
             </table>
           </div>
-
-          <p>
-            <em
-              >Learn more about
-              <a href="/getting-started/usage#attributes-and-properties">attributes and properties</a>.</em
-            >
-          </p>
 
           <h2 id="methods" class="anchor-heading">
             Methods<a href="#methods" aria-label='Direct link to "Methods"'></a>
@@ -3847,63 +3787,6 @@
               </tbody>
             </table>
           </div>
-
-          <p>
-            <em>Learn more about <a href="/getting-started/usage#methods">methods</a>.</em>
-          </p>
-
-          <h2 id="custom-properties" class="anchor-heading">
-            Custom Properties<a href="#custom-properties" aria-label='Direct link to "Custom Properties"'></a>
-          </h2>
-
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th class="table-name">Name</th>
-                  <th class="table-description">Description</th>
-                  <th class="table-default">Default</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="nowrap"><code>--example</code></td>
-                  <td>An example CSS custom property.</td>
-                  <td></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <p>
-            <em
-              >Learn more about
-              <a href="/getting-started/customizing#custom-properties">customizing CSS custom properties</a>.</em
-            >
-          </p>
-
-          <h2 id="parts" class="anchor-heading">Parts<a href="#parts" aria-label='Direct link to "Parts"'></a></h2>
-
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th class="table-name">Name</th>
-                  <th class="table-description">Description</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="nowrap"><code>base</code></td>
-                  <td>The component’s base wrapper.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <p>
-            <em>Learn more about <a href="/getting-started/customizing/#css-parts">customizing CSS parts</a>.</em>
-          </p>
 
           <h2 id="dependencies" class="anchor-heading">
             Dependencies<a href="#dependencies" aria-label='Direct link to "Dependencies"'></a>
@@ -3929,8 +3812,6 @@
             <li><code>&lt;zn-dropdown&gt;</code></li>
 
             <li><code>&lt;zn-empty-state&gt;</code></li>
-
-            <li><code>&lt;zn-example&gt;</code></li>
 
             <li><code>&lt;zn-hover-container&gt;</code></li>
 

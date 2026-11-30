@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html class="zn-cloak" lang="en" data-layout="component" data-zinc-version="2.0.56" data-build-id="1795770197815">
+<html class="zn-cloak" lang="en" data-layout="component" data-zinc-version="2.0.57" data-build-id="1796049089065">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="" />
+    <meta name="description" content="Automatically hides buttons in a menu when the screen is too small." />
     <title>Button Menu</title>
 
     <meta name="turbo-cache-control" />
@@ -14,7 +14,7 @@
 
     <meta property="og:url" content="https://zinc.style/components/button-menu" />
     <meta property="og:title" content="Button Menu" />
-    <meta property="og:description" content="" />
+    <meta property="og:description" content="Automatically hides buttons in a menu when the screen is too small." />
     <meta property="og:image" content="https://zinc.style/assets" />
 
     <link rel="stylesheet" href="/assets/styles/docs.css" />
@@ -51,7 +51,7 @@
       <a class="topbar__logo" href="/">
         <img src="/assets/images/watermark.svg" alt="zinc" />
       </a>
-      <zn-badge class="sidebar-version">2.0.56</zn-badge>
+      <zn-badge class="sidebar-version">2.0.57</zn-badge>
 
       <button class="search-box" type="button" title="Press / to search" data-plugin="search">
         <zn-icon src="search" library="lucide" size="16"></zn-icon>
@@ -626,6 +626,10 @@
               </li>
 
               <li>
+                <a href="/components/tray"> Tray </a>
+              </li>
+
+              <li>
                 <a href="/components/typewriter"> Typewriter </a>
               </li>
 
@@ -650,15 +654,10 @@
             <li class="top"><a href="#">Button Menu</a></li>
             <li data-level="2"><a href="#examples">Examples</a></li>
             <li data-level="3"><a href="#button-limit">Button Limit</a></li>
-            <li data-level="3"><a href="#button-max-1">Button Max (1)</a></li>
-            <li data-level="3"><a href="#button-max-2">Button Max (2)</a></li>
-            <li data-level="3"><a href="#button-max-3">Button Max (3)</a></li>
-            <li data-level="3">
-              <a href="#button-max-2-no-primary-secondary">Button Max (2) - No Primary / Secondary</a>
-            </li>
+            <li data-level="3"><a href="#levels-shown-as-buttons">Levels Shown as Buttons</a></li>
+            <li data-level="3"><a href="#grouping-the-overflow-menu">Grouping the Overflow Menu</a></li>
             <li data-level="3"><a href="#max-width">Max Width</a></li>
             <li data-level="3"><a href="#no-gap">No Gap</a></li>
-            <li data-level="2"><a href="#importing">Importing</a></li>
             <li data-level="2"><a href="#slots">Slots</a></li>
           </ul>
         </div>
@@ -683,23 +682,17 @@
 
           <div class="code-preview">
             <div class="code-preview__preview">
-              <zn-button-menu limit="4">
-                <zn-button id="trigger-something" color="error" primary="">Cancel</zn-button>
+              <zn-button-menu>
+                <zn-button primary="" icon="edit">Edit</zn-button>
+                <zn-button secondary="" icon="mail">Email</zn-button>
+                <zn-button secondary="" icon="call">Call</zn-button>
+                <zn-button icon="download">Export</zn-button>
+                <zn-button id="button-menu-delete" color="error" icon="delete">Delete</zn-button>
                 <zn-confirm
                   type="error"
-                  trigger="trigger-something"
-                  caption="Cancel Action"
-                  content="Are you sure you want to cancel this action"
-                >
-                </zn-confirm>
-
-                <zn-button primary="" color="error" icon="house">Something sdf</zn-button>
-                <zn-button id="trigger-anotherone" color="warning" icon="house">Another One</zn-button>
-                <zn-confirm
-                  type="error"
-                  trigger="trigger-anotherone"
-                  caption="Another Action"
-                  content="Are you sure you?"
+                  trigger="button-menu-delete"
+                  caption="Delete customer"
+                  content="Are you sure you want to delete this customer?"
                 >
                 </zn-confirm>
               </zn-button-menu>
@@ -707,26 +700,79 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-96">
+            <div class="code-preview__source-group" id="code-preview-source-group-95">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-139">
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button-menu</span> <span class="token attr-name">limit</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>4<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>trigger-something<span class="token punctuation">"</span></span> <span class="token attr-name">color</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>error<span class="token punctuation">"</span></span> <span class="token attr-name">primary</span><span class="token punctuation">&gt;</span></span>Cancel<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+                <pre><code class="language-html" id="code-block-108"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button-menu</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">primary</span> <span class="token attr-name">icon</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>edit<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Edit<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span> <span class="token attr-name">icon</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>mail<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Email<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span> <span class="token attr-name">icon</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>call<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Call<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">icon</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>download<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Export<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>button-menu-delete<span class="token punctuation">"</span></span> <span class="token attr-name">color</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>error<span class="token punctuation">"</span></span> <span class="token attr-name">icon</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>delete<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Delete<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-confirm</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>error<span class="token punctuation">"</span></span>
-              <span class="token attr-name">trigger</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>trigger-something<span class="token punctuation">"</span></span>
-              <span class="token attr-name">caption</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Cancel Action<span class="token punctuation">"</span></span>
-              <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Are you sure you want to cancel this action<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-confirm</span><span class="token punctuation">&gt;</span></span>
-
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">primary</span> <span class="token attr-name">color</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>error<span class="token punctuation">"</span></span> <span class="token attr-name">icon</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>house<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Something sdf<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>trigger-anotherone<span class="token punctuation">"</span></span> <span class="token attr-name">color</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>warning<span class="token punctuation">"</span></span>  <span class="token attr-name">icon</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>house<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Another One<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-confirm</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>error<span class="token punctuation">"</span></span>
-              <span class="token attr-name">trigger</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>trigger-anotherone<span class="token punctuation">"</span></span>
-              <span class="token attr-name">caption</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Another Action<span class="token punctuation">"</span></span>
-              <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Are you sure you?<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+              <span class="token attr-name">trigger</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>button-menu-delete<span class="token punctuation">"</span></span>
+              <span class="token attr-name">caption</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Delete customer<span class="token punctuation">"</span></span>
+              <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Are you sure you want to delete this customer?<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-confirm</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button-menu</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-139"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-108"></zn-copy-button></pre>
+              </div>
+            </div>
+
+            <div class="code-preview__buttons">
+              <button
+                type="button"
+                class="code-preview__button code-preview__toggle"
+                aria-expanded="false"
+                aria-controls="code-preview-source-group-95"
+              >
+                Source
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <p>
+            A button menu lays its buttons out in a row and moves the ones that don’t fit into an overflow menu. Mark
+            the buttons that matter most: <code>primary</code> buttons are placed first, then
+            <code>secondary</code> ones, then the rest. Link a <a href="/components/confirm">Confirm</a> to a button’s
+            <code>id</code> with <code>trigger</code> to ask before it runs.
+          </p>
+          <h2 id="examples" class="anchor-heading">
+            Examples<a href="#examples" aria-label='Direct link to "Examples"'></a>
+          </h2>
+          <h3 id="button-limit" class="anchor-heading">
+            Button Limit<a href="#button-limit" aria-label='Direct link to "Button Limit"'></a>
+          </h3>
+          <p>Set <code>limit</code> to show at most that many buttons, however much room there is.</p>
+          <div class="code-preview">
+            <div class="code-preview__preview">
+              <zn-button-menu limit="2">
+                <zn-button primary="">Edit</zn-button>
+                <zn-button secondary="">Email</zn-button>
+                <zn-button secondary="">Call</zn-button>
+                <zn-button>Export</zn-button>
+              </zn-button-menu>
+
+              <div class="code-preview__resizer" aria-hidden="true"></div>
+            </div>
+
+            <div class="code-preview__source-group" id="code-preview-source-group-96">
+              <div class="code-preview__source code-preview__source--html">
+                <pre><code class="language-html" id="code-block-109"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button-menu</span> <span class="token attr-name">limit</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">primary</span><span class="token punctuation">&gt;</span></span>Edit<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span><span class="token punctuation">&gt;</span></span>Email<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span><span class="token punctuation">&gt;</span></span>Call<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span><span class="token punctuation">&gt;</span></span>Export<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button-menu</span><span class="token punctuation">&gt;</span></span>
+</code><zn-copy-button class="copy-code-button" from="code-block-109"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -751,43 +797,64 @@
               </button>
             </div>
           </div>
-          <h2 id="examples" class="anchor-heading">
-            Examples<a href="#examples" aria-label='Direct link to "Examples"'></a>
-          </h2>
-          <h3 id="button-limit" class="anchor-heading">
-            Button Limit<a href="#button-limit" aria-label='Direct link to "Button Limit"'></a>
+          <h3 id="levels-shown-as-buttons" class="anchor-heading">
+            Levels Shown as Buttons<a
+              href="#levels-shown-as-buttons"
+              aria-label='Direct link to "Levels Shown as Buttons"'
+            ></a>
           </h3>
-          <p>You can limit the number of buttons that are shown in the menu. The rest will be hidden in a dropdown.</p>
+          <p>
+            <code>max-level</code> sets which buttons may show as buttons at all: <code>1</code> for
+            <code>primary</code> only, <code>2</code> (the default) for <code>primary</code> and <code>secondary</code>,
+            and <code>3</code> for every button. The rest always go in the overflow menu.
+          </p>
           <div class="code-preview">
             <div class="code-preview__preview">
-              <zn-button-menu limit="2">
-                <zn-button primary="">Something sdf</zn-button>
-                <zn-button>sd</zn-button>
-                <zn-button secondary="">fdf</zn-button>
-                <zn-button secondary="">fsdsfdf</zn-button>
-                <zn-button>fd</zn-button>
-                <zn-button category="edit">fdsfdf</zn-button>
-                <zn-button primary="" category="edit">d</zn-button>
-                <zn-button secondary="" category="view">dfsf</zn-button>
-              </zn-button-menu>
+              <zn-sp>
+                <zn-button-menu max-level="1">
+                  <zn-button primary="">Primary</zn-button>
+                  <zn-button secondary="">Secondary</zn-button>
+                  <zn-button>Other</zn-button>
+                </zn-button-menu>
+
+                <zn-button-menu max-level="2">
+                  <zn-button primary="">Primary</zn-button>
+                  <zn-button secondary="">Secondary</zn-button>
+                  <zn-button>Other</zn-button>
+                </zn-button-menu>
+
+                <zn-button-menu max-level="3">
+                  <zn-button primary="">Primary</zn-button>
+                  <zn-button secondary="">Secondary</zn-button>
+                  <zn-button>Other</zn-button>
+                </zn-button-menu>
+              </zn-sp>
 
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
             <div class="code-preview__source-group" id="code-preview-source-group-97">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-140">
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button-menu</span> <span class="token attr-name">limit</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">primary</span><span class="token punctuation">&gt;</span></span>Something sdf<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token punctuation">&gt;</span></span>sd<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span><span class="token punctuation">&gt;</span></span>fdf<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span><span class="token punctuation">&gt;</span></span>fsdsfdf<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token punctuation">&gt;</span></span>fd<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">category</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>edit<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>fdsfdf<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">primary</span> <span class="token attr-name">category</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>edit<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>d<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span> <span class="token attr-name">category</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>view<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>dfsf<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button-menu</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-140"></zn-copy-button></pre>
+                <pre><code class="language-html" id="code-block-110"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-sp</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button-menu</span> <span class="token attr-name">max-level</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>1<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">primary</span><span class="token punctuation">&gt;</span></span>Primary<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span><span class="token punctuation">&gt;</span></span>Secondary<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span><span class="token punctuation">&gt;</span></span>Other<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button-menu</span><span class="token punctuation">&gt;</span></span>
+
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button-menu</span> <span class="token attr-name">max-level</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">primary</span><span class="token punctuation">&gt;</span></span>Primary<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span><span class="token punctuation">&gt;</span></span>Secondary<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span><span class="token punctuation">&gt;</span></span>Other<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button-menu</span><span class="token punctuation">&gt;</span></span>
+
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button-menu</span> <span class="token attr-name">max-level</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>3<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">primary</span><span class="token punctuation">&gt;</span></span>Primary<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span><span class="token punctuation">&gt;</span></span>Secondary<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span><span class="token punctuation">&gt;</span></span>Other<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button-menu</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-sp</span><span class="token punctuation">&gt;</span></span>
+</code><zn-copy-button class="copy-code-button" from="code-block-110"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -812,16 +879,15 @@
               </button>
             </div>
           </div>
-          <h3 id="button-max-1" class="anchor-heading">
-            Button Max (1)<a href="#button-max-1" aria-label='Direct link to "Button Max (1)"'></a>
-          </h3>
+          <p>
+            With the default <code>max-level</code>, a menu with no <code>primary</code> or
+            <code>secondary</code> buttons shows only the overflow menu.
+          </p>
           <div class="code-preview">
             <div class="code-preview__preview">
-              <zn-button-menu max-level="1">
-                <zn-button primary="">Primary</zn-button>
-                <zn-button secondary="">Secondary</zn-button>
-                <zn-button>Default</zn-button>
-                <zn-button>Default 2</zn-button>
+              <zn-button-menu>
+                <zn-button>Export</zn-button>
+                <zn-button>Print</zn-button>
               </zn-button-menu>
 
               <div class="code-preview__resizer" aria-hidden="true"></div>
@@ -829,14 +895,11 @@
 
             <div class="code-preview__source-group" id="code-preview-source-group-98">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-141">
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button-menu</span> <span class="token attr-name">max-level</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>1<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">primary</span><span class="token punctuation">&gt;</span></span>Primary<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span><span class="token punctuation">&gt;</span></span>Secondary<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span><span class="token punctuation">&gt;</span></span>Default<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span><span class="token punctuation">&gt;</span></span>Default 2<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+                <pre><code class="language-html" id="code-block-111"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button-menu</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span><span class="token punctuation">&gt;</span></span>Export<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span><span class="token punctuation">&gt;</span></span>Print<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button-menu</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-141"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-111"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -861,16 +924,24 @@
               </button>
             </div>
           </div>
-          <h3 id="button-max-2" class="anchor-heading">
-            Button Max (2)<a href="#button-max-2" aria-label='Direct link to "Button Max (2)"'></a>
+          <h3 id="grouping-the-overflow-menu" class="anchor-heading">
+            Grouping the Overflow Menu<a
+              href="#grouping-the-overflow-menu"
+              aria-label='Direct link to "Grouping the Overflow Menu"'
+            ></a>
           </h3>
+          <p>
+            Give buttons the same <code>category</code> to group them under a submenu named after it when they overflow.
+            A category with a single button is listed on its own.
+          </p>
           <div class="code-preview">
             <div class="code-preview__preview">
-              <zn-button-menu max-level="2">
-                <zn-button primary="">Primary</zn-button>
-                <zn-button secondary="">Secondary</zn-button>
-                <zn-button>Default</zn-button>
-                <zn-button>Default 2</zn-button>
+              <zn-button-menu limit="1">
+                <zn-button primary="">Edit</zn-button>
+                <zn-button>Export</zn-button>
+                <zn-button category="manage">Merge</zn-button>
+                <zn-button category="manage">Archive</zn-button>
+                <zn-button category="share">Copy link</zn-button>
               </zn-button-menu>
 
               <div class="code-preview__resizer" aria-hidden="true"></div>
@@ -878,14 +949,14 @@
 
             <div class="code-preview__source-group" id="code-preview-source-group-99">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-142">
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button-menu</span> <span class="token attr-name">max-level</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">primary</span><span class="token punctuation">&gt;</span></span>Primary<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span><span class="token punctuation">&gt;</span></span>Secondary<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span><span class="token punctuation">&gt;</span></span>Default<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span><span class="token punctuation">&gt;</span></span>Default 2<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+                <pre><code class="language-html" id="code-block-112"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button-menu</span> <span class="token attr-name">limit</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>1<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">primary</span><span class="token punctuation">&gt;</span></span>Edit<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span><span class="token punctuation">&gt;</span></span>Export<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">category</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>manage<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Merge<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">category</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>manage<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Archive<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">category</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>share<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Copy link<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button-menu</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-142"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-112"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -910,16 +981,17 @@
               </button>
             </div>
           </div>
-          <h3 id="button-max-3" class="anchor-heading">
-            Button Max (3)<a href="#button-max-3" aria-label='Direct link to "Button Max (3)"'></a>
+          <h3 id="max-width" class="anchor-heading">
+            Max Width<a href="#max-width" aria-label='Direct link to "Max Width"'></a>
           </h3>
+          <p>Set <code>max-width</code> in pixels to fit the buttons into less room than the parent offers.</p>
           <div class="code-preview">
             <div class="code-preview__preview">
-              <zn-button-menu max-level="3">
-                <zn-button primary="">Primary</zn-button>
-                <zn-button secondary="">Secondary</zn-button>
-                <zn-button>Default</zn-button>
-                <zn-button>Default 2</zn-button>
+              <zn-button-menu max-width="300">
+                <zn-button primary="">Edit</zn-button>
+                <zn-button secondary="">Email</zn-button>
+                <zn-button secondary="">Call</zn-button>
+                <zn-button secondary="">Schedule</zn-button>
               </zn-button-menu>
 
               <div class="code-preview__resizer" aria-hidden="true"></div>
@@ -927,14 +999,13 @@
 
             <div class="code-preview__source-group" id="code-preview-source-group-100">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-143">
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button-menu</span> <span class="token attr-name">max-level</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>3<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">primary</span><span class="token punctuation">&gt;</span></span>Primary<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span><span class="token punctuation">&gt;</span></span>Secondary<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span><span class="token punctuation">&gt;</span></span>Default<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span><span class="token punctuation">&gt;</span></span>Default 2<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+                <pre><code class="language-html" id="code-block-113"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button-menu</span> <span class="token attr-name">max-width</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>300<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">primary</span><span class="token punctuation">&gt;</span></span>Edit<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span><span class="token punctuation">&gt;</span></span>Email<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span><span class="token punctuation">&gt;</span></span>Call<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span><span class="token punctuation">&gt;</span></span>Schedule<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button-menu</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-143"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-113"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -959,17 +1030,14 @@
               </button>
             </div>
           </div>
-          <h3 id="button-max-2-no-primary-secondary" class="anchor-heading">
-            Button Max (2) - No Primary / Secondary<a
-              href="#button-max-2-no-primary-secondary"
-              aria-label='Direct link to "Button Max (2) - No Primary / Secondary"'
-            ></a>
-          </h3>
+          <h3 id="no-gap" class="anchor-heading">No Gap<a href="#no-gap" aria-label='Direct link to "No Gap"'></a></h3>
+          <p>Add <code>no-gap</code> to remove the space between the buttons.</p>
           <div class="code-preview">
             <div class="code-preview__preview">
-              <zn-button-menu max-level="2">
-                <zn-button>Default</zn-button>
-                <zn-button>Default 2</zn-button>
+              <zn-button-menu no-gap="">
+                <zn-button primary="">Edit</zn-button>
+                <zn-button secondary="">Email</zn-button>
+                <zn-button secondary="">Call</zn-button>
               </zn-button-menu>
 
               <div class="code-preview__resizer" aria-hidden="true"></div>
@@ -977,12 +1045,12 @@
 
             <div class="code-preview__source-group" id="code-preview-source-group-101">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-144">
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button-menu</span> <span class="token attr-name">max-level</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span><span class="token punctuation">&gt;</span></span>Default<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span><span class="token punctuation">&gt;</span></span>Default 2<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+                <pre><code class="language-html" id="code-block-114"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button-menu</span> <span class="token attr-name">no-gap</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">primary</span><span class="token punctuation">&gt;</span></span>Edit<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span><span class="token punctuation">&gt;</span></span>Email<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span><span class="token punctuation">&gt;</span></span>Call<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button-menu</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-144"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-114"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1007,166 +1075,6 @@
               </button>
             </div>
           </div>
-          <h3 id="max-width" class="anchor-heading">
-            Max Width<a href="#max-width" aria-label='Direct link to "Max Width"'></a>
-          </h3>
-          <p>
-            Below is an example of a button menu with a maximum width of 200px. The menu will not exceed this width,
-            even if the buttons inside it are wider.
-          </p>
-          <div class="code-preview">
-            <div class="code-preview__preview">
-              <zn-button-menu max-width="300">
-                <zn-button primary="">Something sdf</zn-button>
-                <zn-button>sd</zn-button>
-                <zn-button secondary="">fdf</zn-button>
-                <zn-button secondary="">fsdsfdf</zn-button>
-                <zn-button>fd</zn-button>
-                <zn-button category="edit">fdsfdf</zn-button>
-                <zn-button primary="" category="edit">d</zn-button>
-                <zn-button secondary="" category="view">dfsf</zn-button>
-              </zn-button-menu>
-
-              <div class="code-preview__resizer" aria-hidden="true"></div>
-            </div>
-
-            <div class="code-preview__source-group" id="code-preview-source-group-102">
-              <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-145">
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button-menu</span> <span class="token attr-name">max-width</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>300<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">primary</span><span class="token punctuation">&gt;</span></span>Something sdf<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token punctuation">&gt;</span></span>sd<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span><span class="token punctuation">&gt;</span></span>fdf<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span><span class="token punctuation">&gt;</span></span>fsdsfdf<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token punctuation">&gt;</span></span>fd<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">category</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>edit<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>fdsfdf<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">primary</span> <span class="token attr-name">category</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>edit<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>d<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span> <span class="token attr-name">category</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>view<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>dfsf<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button-menu</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-145"></zn-copy-button></pre>
-              </div>
-            </div>
-
-            <div class="code-preview__buttons">
-              <button
-                type="button"
-                class="code-preview__button code-preview__toggle"
-                aria-expanded="false"
-                aria-controls="code-preview-source-group-102"
-              >
-                Source
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </button>
-            </div>
-          </div>
-          <h3 id="no-gap" class="anchor-heading">No Gap<a href="#no-gap" aria-label='Direct link to "No Gap"'></a></h3>
-          <div class="code-preview">
-            <div class="code-preview__preview">
-              <zn-button-menu no-gap="" max-width="200">
-                <zn-button primary="">Something sdf</zn-button>
-                <zn-button>sd</zn-button>
-                <zn-button secondary="">fdf</zn-button>
-                <zn-button secondary="">fsdsfdf</zn-button>
-                <zn-button>fd</zn-button>
-                <zn-button category="edit">fdsfdf</zn-button>
-                <zn-button primary="" category="edit">d</zn-button>
-                <zn-button secondary="" category="view">dfsf</zn-button>
-              </zn-button-menu>
-
-              <div class="code-preview__resizer" aria-hidden="true"></div>
-            </div>
-
-            <div class="code-preview__source-group" id="code-preview-source-group-103">
-              <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-146">
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button-menu</span> <span class="token attr-name">no-gap</span> <span class="token attr-name">max-width</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>200<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">primary</span><span class="token punctuation">&gt;</span></span>Something sdf<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token punctuation">&gt;</span></span>sd<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span><span class="token punctuation">&gt;</span></span>fdf<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span><span class="token punctuation">&gt;</span></span>fsdsfdf<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token punctuation">&gt;</span></span>fd<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">category</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>edit<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>fdsfdf<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">primary</span> <span class="token attr-name">category</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>edit<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>d<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-button</span> <span class="token attr-name">secondary</span> <span class="token attr-name">category</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>view<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>dfsf<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button</span><span class="token punctuation">&gt;</span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-button-menu</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-146"></zn-copy-button></pre>
-              </div>
-            </div>
-
-            <div class="code-preview__buttons">
-              <button
-                type="button"
-                class="code-preview__button code-preview__toggle"
-                aria-expanded="false"
-                aria-controls="code-preview-source-group-103"
-              >
-                Source
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <h2 id="importing" class="anchor-heading">
-            Importing<a href="#importing" aria-label='Direct link to "Importing"'></a>
-          </h2>
-          <p>
-            If you’re using the autoloader or the traditional loader, you can ignore this section. Otherwise, feel free
-            to use any of the following snippets to
-            <a href="/getting-started/installation#cherry-picking">cherry pick</a> this component.
-          </p>
-
-          <zn-collapsible caption="Script">
-            <p>
-              To import this component from
-              <a
-                href="https://www.jsdelivr.com/package/npm/@kubex/zinc"
-                class="external-link"
-                rel="noopener noreferrer"
-                target="_blank"
-                >the CDN</a
-              >
-              using a script tag:
-            </p>
-            <pre><code class="language-html" id="code-block-147"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>module<span class="token punctuation">"</span></span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://cdn.jsdelivr.net/npm/@kubex/zinc@2.0.56/dist/components/button-menu/button-menu.js<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span><span class="token script"></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">&gt;</span></span></code><zn-copy-button class="copy-code-button" from="code-block-147"></zn-copy-button></pre>
-          </zn-collapsible>
-
-          <zn-collapsible caption="JavaScript">
-            <p>
-              To import this component from
-              <a
-                href="https://www.jsdelivr.com/package/npm/@kubex/zinc"
-                class="external-link"
-                rel="noopener noreferrer"
-                target="_blank"
-                >the CDN</a
-              >
-              using a JavaScript import:
-            </p>
-            <pre><code class="language-js" id="code-block-148"><span class="token keyword">import</span> <span class="token string">'https://cdn.jsdelivr.net/npm/@kubex/zinc@2.0.56/dist/components/button-menu/button-menu.js'</span><span class="token punctuation">;</span></code><zn-copy-button class="copy-code-button" from="code-block-148"></zn-copy-button></pre>
-          </zn-collapsible>
-
-          <zn-collapsible caption="Bundler">
-            <p>To import this component using <a href="/getting-started/installation#bundling">a bundler</a>:</p>
-            <pre><code class="language-js" id="code-block-149"><span class="token keyword">import</span> <span class="token string">'@kubex/zinc/dist/components/button-menu/button-menu.js'</span><span class="token punctuation">;</span></code><zn-copy-button class="copy-code-button" from="code-block-149"></zn-copy-button></pre>
-          </zn-collapsible>
 
           <h2 id="slots" class="anchor-heading">Slots<a href="#slots" aria-label='Direct link to "Slots"'></a></h2>
 
@@ -1196,10 +1104,6 @@
               </tbody>
             </table>
           </div>
-
-          <p>
-            <em>Learn more about <a href="/getting-started/usage#slots">using slots</a>.</em>
-          </p>
         </div>
       </article>
     </main>

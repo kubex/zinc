@@ -158,7 +158,10 @@
     letter-spacing: var(--zn-text-page-title-letter-spacing, normal);
     color: rgba(var(--zn-text-panel-title), 100%);
     line-height: var(--zn-page-caption-line-height, var(--zn-page-title-line-height, var(--zn-spacing-medium)));
-    margin: 0;
+    // The clip box reaches past the text, which stays put, so a slotted inline edit's hover fill and focus ring
+    // aren't cut off: its 10px --zn-inline-edit-bleed plus the 3px ring, with a pixel spare.
+    margin: -4px -14px;
+    padding: 4px 14px;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -167,7 +170,8 @@
     align-items: center;
     text-wrap: auto;
     flex-wrap: var(--zn-page-caption-wrap, nowrap);
-    min-height: 36px; // Keep in step with the actions row: both bands share a centre line.
+    // Keep in step with the actions row: both bands share a centre line. 36px once the clip padding is taken back.
+    min-height: calc(36px + 8px);
   }
 
   // Inline in the title by default; a theme can lift it onto its own row above the

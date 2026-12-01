@@ -81,6 +81,9 @@ export default class ZnInlineEdit extends ZincElement implements ZincFormControl
 
   @property({ type: Boolean, reflect: true }) padded: boolean
 
+  /** Edits a title in place: the value keeps the surrounding text's font and sizes to fit. */
+  @property({ type: Boolean, reflect: true }) heading: boolean
+
   @property({ reflect: true }) size: 'small' | 'medium' | 'large' = 'medium';
 
   @property({ type: Boolean }) required: boolean
@@ -236,6 +239,9 @@ export default class ZnInlineEdit extends ZincElement implements ZincFormControl
 
   async firstUpdated() {
     await this.updateComplete;
+    this.sizeHeading();
+    // Measured in a fallback font until the title's web font arrives
+    if (this.heading) document.fonts.ready.then(() => this.sizeHeading());
     this.input.addEventListener('onclick', this.handleEditClick);
     this.conditionalController.setup();
   }
@@ -254,6 +260,22 @@ export default class ZnInlineEdit extends ZincElement implements ZincFormControl
   async handleValueChange() {
     await this.updateComplete;
     this.formControlController.updateValidity();
+    this.sizeHeading();
+  }
+
+  private static measure?: CanvasRenderingContext2D | null;
+
+  // A heading is as wide as its text. Measured rather than left to CSS field-sizing, which not every browser has.
+  private sizeHeading() {
+    const control = this.textControl;
+    if (!this.heading || !control) return;
+    const context = ZnInlineEdit.measure ??= document.createElement('canvas').getContext('2d');
+    if (!context) return;
+    const style = getComputedStyle(control);
+    context.font = style.font;
+    context.letterSpacing = style.letterSpacing;
+    const width = context.measureText(control.value || control.placeholder).width;
+    this.style.setProperty('--ai-heading-text-width', `${Math.ceil(width) + 1}px`);
   }
 
   @watch('isEditing', { waitUntilFirstUpdate: true })
@@ -265,6 +287,8 @@ export default class ZnInlineEdit extends ZincElement implements ZincFormControl
     if (this.isEditing) {
       // Masked fields hide the input until now, and the edit button holds focus itself
       if (!this.input.matches(':focus-within')) this.input.focus();
+      // Renaming a title replaces it more often than it amends it
+      if (this.heading) this.textControl?.select();
       this.textControl?.addEventListener('scroll', this.updateTextScrolledToEnd);
       this.updateTextScrolledToEnd();
     }
@@ -395,6 +419,7 @@ export default class ZnInlineEdit extends ZincElement implements ZincFormControl
     this.startEditing();
 
     this.value = (e.target as (HTMLInputElement | HTMLSelectElement)).value;
+    this.sizeHeading();
     this.emit('zn-input');
     requestAnimationFrame(this.updateTextScrolledToEnd);
   };
@@ -485,6 +510,7 @@ export default class ZnInlineEdit extends ZincElement implements ZincFormControl
                 </zn-button>` : html`
                 <zn-button @click="${this.disabled ? undefined : this.handleEditClick}"
                            class="button--edit"
+                           label="${this.heading ? 'Rename' : 'Edit'}"
                            icon="pencil@lu"
                            icon-size="16"
                            color="transparent"

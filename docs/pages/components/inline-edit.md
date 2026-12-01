@@ -510,6 +510,19 @@ Use the `padded` attribute to add padding around the component.
 </div>
 ```
 
+### Heading
+
+Use the `heading` attribute to edit a title in place. The value keeps the font of the text around it and sizes to fit.
+A muted edit button beside it marks it as renameable, and hovering fills it. Editing selects the whole value and widens
+to fit what's typed, and the title doesn't move. Here it fills a page's `caption` slot.
+
+```html:preview
+<zn-page caption="Quarterly report" style="height: 140px">
+  <zn-inline-edit slot="caption" heading name="title" value="Quarterly report"></zn-inline-edit>
+  <p>Page content</p>
+</zn-page>
+```
+
 ### Text Direction
 
 Use the `dir` attribute to control text direction. Useful for right-to-left languages.

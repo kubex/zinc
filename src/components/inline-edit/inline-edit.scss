@@ -321,6 +321,100 @@ zn-textarea::part(textarea) {
   --ai-input-height: var(--zn-input-height-small);
 }
 
+:host([heading]) {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  vertical-align: middle;
+  // Inline-size containment would take the width from the container, and a title's shrinks to fit its text
+  container-type: normal;
+
+  // Tall enough for the 28px edit actions with a little fill round them, so hover and editing are one height
+  .ai {
+    width: auto;
+    min-height: 32px;
+    align-items: center;
+    gap: var(--zn-spacing-3x-small);
+  }
+
+  .ai__left {
+    width: auto;
+    cursor: text;
+  }
+
+  .ai__right zn-button {
+    --zn-button-height: 28px;
+    --zn-button-icon-width: 28px;
+  }
+
+  // A title is plainly text, so the pencil stays in view at rest, muted, to say it can be renamed. No colour
+  // transition of its own: zn-button fades its colour on the same timing as the fill, and a second fade here
+  // chains onto that one, landing the pencil after the fill.
+  .ai:not(.ai--editing) .button--edit {
+    opacity: 1;
+    color: rgb(var(--zn-text-muted, var(--zn-text)));
+    transition: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ai:not(.ai--editing):hover .button--edit {
+      color: rgb(var(--zn-primary));
+    }
+  }
+
+  .ai:not(.ai--editing):focus-within .button--edit {
+    color: rgb(var(--zn-primary));
+  }
+
+  .ai .ai__input::part(input) {
+    text-decoration: none;
+  }
+
+  // The fill, border and ring of a focused input, standing in for the field box a title doesn't get
+  .ai--editing {
+    background-color: var(--zn-inline-edit-hover-background, var(--zn-color-primary-50));
+    box-shadow: inset 0 0 0 1px var(--zn-input-border-color-focus, rgb(var(--zn-primary))),
+                0 0 0 var(--zn-focus-ring-width, 3px) var(--zn-input-focus-ring-color, rgb(var(--zn-primary) / 0.35));
+  }
+
+  .ai .ai__input::part(base) {
+    width: auto;
+    height: auto;
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  // Sized from the measured text (set by the component), so padding sits outside it
+  .ai .ai__input::part(input) {
+    box-sizing: content-box;
+    width: var(--ai-heading-text-width, auto);
+    height: auto;
+    min-width: 1ch;
+    padding-block: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+    color: inherit;
+  }
+
+  // Room to type into, however short the title it starts from
+  .ai--editing .ai__input::part(input) {
+    min-width: 12ch;
+  }
+
+  // Centred on the line rather than the field height, which a title doesn't have
+  .ai--editing .ai__right {
+    inset-block: 0;
+    height: auto;
+    align-items: center;
+  }
+}
+
 :host([size="large"]) {
   --ai-input-height: var(--zn-input-height-large);
 }

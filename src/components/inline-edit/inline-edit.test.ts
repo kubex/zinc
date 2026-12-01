@@ -669,4 +669,38 @@ describe('<zn-inline-edit>', () => {
 
     expect(height(maskedEdit)).to.equal(height(plainEdit));
   });
+
+  it('should size a heading to its value and take the surrounding font in a container that shrinks to fit', async () => {
+    const el = await fixture<HTMLSpanElement>(html`
+      <span style="display: inline-flex; font: 700 24px/30px serif;">
+        <zn-inline-edit heading value="Quarterly report"></zn-inline-edit>
+      </span>
+    `);
+    const edit = el.querySelector<ZnInlineEdit>('zn-inline-edit')!;
+    await edit.updateComplete;
+    const input = edit.shadowRoot!.querySelector<HTMLElement>('.ai__input')!.shadowRoot!.querySelector('input')!;
+
+    expect(edit.getBoundingClientRect().width).to.be.greaterThan(0);
+    expect(getComputedStyle(input).fontSize).to.equal('24px');
+    expect(getComputedStyle(input).fontWeight).to.equal('700');
+  });
+
+  it('should widen a heading to fit what is typed, without clipping it', async () => {
+    const el = await fixture<HTMLSpanElement>(html`
+      <span style="display: inline-flex; width: 800px; font: 700 16px/20px sans-serif;">
+        <zn-inline-edit heading value="Test"></zn-inline-edit>
+      </span>
+    `);
+    const edit = el.querySelector<ZnInlineEdit>('zn-inline-edit')!;
+    await edit.updateComplete;
+    const input = edit.shadowRoot!.querySelector<HTMLElement>('.ai__input')!.shadowRoot!.querySelector('input')!;
+
+    input.focus();
+    input.value = 'Test window for the quarterly accounts review';
+    input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    await edit.updateComplete;
+    await new Promise(requestAnimationFrame);
+
+    expect(input.scrollWidth).to.be.at.most(input.clientWidth + 1);
+  });
 });

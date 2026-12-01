@@ -574,16 +574,19 @@
   .button:after {
     content: '';
     position: absolute;
-    top: 0;
+    top: 25%;
     inset-inline-start: 0;
-    bottom: 0;
-    border-left: solid 1px;
-    // PERF: a blend mode here gave every non-first button in every group its own
-    // render surface, and the :not(:hover) above meant hovering a group added and
-    // removed surfaces — re-running layerize and re-compositing on pointer move.
-    // A semi-transparent border reads the same over the button fills.
-    color: rgba(var(--zn-border-color), 0.85);
+    bottom: 25%;
+    // PERF: no blend mode — it gave every grouped button its own render surface,
+    // re-compositing on hover. Faded ink reads the same over every fill.
+    border-left: solid 1px currentColor;
+    opacity: 0.35;
   }
+}
+
+// Scaling one joined button on press opens a seam against its neighbour
+:host([data-zn-button-group__button]) .button:active:not([disabled]) {
+  transform: none;
 }
 
 // Lift the focused button so later siblings don't paint over its focus ring

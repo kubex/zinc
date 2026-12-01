@@ -113,7 +113,7 @@ export default class ZnSplitButton extends ZincElement implements ZincFormContro
                      @click=${this.handleTriggerClick}>
             ${this.caption}
           </zn-button>
-          <zn-button class="split-button__caret" icon="chevron-down@lu" label="More options"></zn-button>
+          <zn-button class="split-button__caret" icon="chevron-down@lu" icon-size="16" label="More options"></zn-button>
         </zn-button-group>
       </div>
     `;

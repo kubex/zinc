@@ -97,7 +97,7 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
   static dependencies = {'zn-input': ZnInput};
 
   private formControlController = new FormControlController(this, {});
-  private readonly hasSlotController = new HasSlotController(this, 'help-text');
+  private readonly hasSlotController = new HasSlotController(this, 'help-text', 'actions');
 
   // The text lives in one box for the editor's life; a layout change moves it, where drawing a new one would leave
   // the editing attached to the old
@@ -1044,7 +1044,7 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
       </zn-popup>
       ${composer ? this._renderComposer() : quiet ? this._renderQuiet() : html`
         ${this._renderBox()}
-        <div id="action-container">
+        <div id="action-container" class="editor__actions" ?hidden=${!this.hasSlotController.test('actions')}>
           <slot name="actions"></slot>
         </div>`}
       <input type="text" id="editorHtml" name="${this.name}" value="${this.value}" style="display: none;">

@@ -1052,13 +1052,22 @@
     margin-block: calc(-1 * var(--zn-spacing-2x-small));
   }
 
-  // The files behind the front one peek out into the row's padding too
-  .attachments--stacked > .attachments__list {
-    margin-top: 0;
+  // A pile's front card is a little shorter still, leaving the row's padding above it for the two behind to peek into
+  .attachments--stacked {
+    --attachment-height: calc(var(--zn-button-height, 36px) + var(--zn-spacing-2x-small));
+
+    > .attachments__list {
+      margin-top: 0;
+    }
+
+    .attachment {
+      padding-block: var(--zn-spacing-3x-small);
+    }
   }
 
+  // Each rises past its own shrink, so a sliver shows above the one in front
   .attachments--stacked:not(.attachments--open) .attachment {
-    transform: translateY(calc(var(--depth) * -2px)) scale(calc(1 - var(--depth) * 0.04));
+    transform: translateY(calc(var(--depth) * -4px)) scale(calc(1 - var(--depth) * 0.04));
   }
 
   // The bar has no padding here, so the column's buttons sit on its own edges

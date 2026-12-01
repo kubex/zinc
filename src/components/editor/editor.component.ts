@@ -306,6 +306,11 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
     // Ahead of the editor's own Enter handling, so a chat can send instead of adding a line
     this.content.addEventListener('keydown', this._handleEnter, {capture: true});
     this.content.addEventListener('keydown', this._handleBubbleShortcut);
+    this.content.addEventListener('scroll', this._updateMoreBelow, {passive: true});
+    // Edits, a resize and an image loading each move where the text ends
+    new MutationObserver(this._updateMoreBelow).observe(this.content, {childList: true, subtree: true, characterData: true});
+    new ResizeObserver(this._updateMoreBelow).observe(this.content);
+    this.content.addEventListener('load', this._updateMoreBelow, true);
 
     this.getForm()?.addEventListener('submit', () => {
       this._clearCachedContent();
@@ -742,6 +747,11 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
   }
 
   // Clicking a link opens it for editing; a drag that only ends on one is a selection
+  private _updateMoreBelow = () => {
+    const content = this.content;
+    content.toggleAttribute('data-more-below', content.scrollTop + content.clientHeight < content.scrollHeight - 1);
+  };
+
   private _handleContentClick = (e: MouseEvent) => {
     if (this.readonly || !(e.target as Element).closest?.('a[href]')) return;
     if (this._editor.getSelection()?.length) return;

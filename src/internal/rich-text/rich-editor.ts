@@ -1,6 +1,6 @@
 import {atomOf, buildSchema, createInline, formatValue, inlineFormatOf} from './extension';
 import {GUARD, indexToPoint, isList, length, lineAt, lines, linesIn, pointToIndex, slots, textOf, toRange} from './positions';
-import {hasFocus, readRange, writeRange} from './selection';
+import {hasFocus, readRange, revealCaret, writeRange} from './selection';
 import {History} from './history';
 import {isEmptyDocument, parse, serialize, structure} from './parse';
 import {matchesBinding, matchesShortcut} from './keymap';
@@ -373,6 +373,8 @@ export default class RichEditor extends EventTarget {
   private afterChange(source: ChangeSource, typing = false) {
     this.history.record(this.snapshot(), typing);
     this.updateEmpty();
+    // Selections the engine writes itself, such as after Enter or a paste, don't scroll the way typing does
+    if (source === 'user' && this.editing()) revealCaret(this.root);
     this.dispatch('change', {source});
   }
 
@@ -380,7 +382,10 @@ export default class RichEditor extends EventTarget {
     if (!snapshot) return;
     this.root.innerHTML = snapshot.html;
     // Replacing the content drops a lingering selection to the start, where it shows as a second caret
-    if (snapshot.selection && this.editing()) this.setSelection(snapshot.selection.index, snapshot.selection.length);
+    if (snapshot.selection && this.editing()) {
+      this.setSelection(snapshot.selection.index, snapshot.selection.length);
+      revealCaret(this.root);
+    }
     this.updateEmpty();
     this.dispatch('change', {source: 'user'});
   }

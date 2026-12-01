@@ -38,7 +38,7 @@
   #action-container {
     display: flex;
     flex-wrap: wrap;
-    gap: 5px;
+    gap: var(--zn-spacing-small);
     justify-content: space-between;
     align-items: center;
     padding-inline: var(--editor-gutter);
@@ -990,6 +990,14 @@
 
 #toolbar {
   padding-inline: var(--editor-gutter);
+}
+
+#action-container.editor__actions {
+  padding-block: 8px;
+
+  &[hidden] {
+    display: none;
+  }
 }
 
 // Composer: one card holding the text, an optional formatting row and the tools along its bottom edge

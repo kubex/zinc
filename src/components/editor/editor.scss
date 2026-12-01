@@ -64,6 +64,9 @@
   line-height: 1.6;
   padding-block: 16px;
   padding-inline: var(--editor-gutter);
+  // Shades the bottom edge while text runs on below it; with nothing to scroll the timeline is inactive and it's flat
+  animation: editor-more-below linear both;
+  animation-timeline: scroll(self);
 
   p, h1, h2, h3, h4, h5, h6, blockquote, pre, ol, ul {
     margin: 0;
@@ -1156,5 +1159,15 @@
 
   @media (prefers-reduced-motion: reduce) {
     transition: opacity 120ms ease-out;
+  }
+}
+
+@keyframes editor-more-below {
+  from, 90% {
+    box-shadow: inset 0 -18px 14px -14px rgba(var(--zn-border-color), 0.8);
+  }
+
+  to {
+    box-shadow: none;
   }
 }

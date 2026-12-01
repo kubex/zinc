@@ -64,9 +64,16 @@
   line-height: 1.6;
   padding-block: 16px;
   padding-inline: var(--editor-gutter);
-  // Shades the bottom edge while text runs on below it; with nothing to scroll the timeline is inactive and it's flat
-  animation: editor-more-below linear both;
-  animation-timeline: scroll(self);
+  // The mask hangs 32px below the box, all opaque; with text below the fold it slides up so the last 32px fade out
+  mask-image: linear-gradient(#000 calc(100% - 32px), transparent);
+  mask-size: 100% calc(100% + 32px);
+  mask-repeat: no-repeat;
+  mask-position: 0 0;
+  transition: mask-position 200ms var(--zn-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+
+  &[data-more-below] {
+    mask-position: 0 100%;
+  }
 
   p, h1, h2, h3, h4, h5, h6, blockquote, pre, ol, ul {
     margin: 0;
@@ -980,6 +987,7 @@
     height: auto;
     padding: 0;
     overflow: visible;
+    mask: none;
     line-height: 1.5;
     color: inherit;
     font-size: inherit;
@@ -1159,15 +1167,5 @@
 
   @media (prefers-reduced-motion: reduce) {
     transition: opacity 120ms ease-out;
-  }
-}
-
-@keyframes editor-more-below {
-  from, 90% {
-    box-shadow: inset 0 -18px 14px -14px rgba(var(--zn-border-color), 0.8);
-  }
-
-  to {
-    box-shadow: none;
   }
 }

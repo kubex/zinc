@@ -62,11 +62,11 @@
   background-color: rgba(var(--zn-panel), var(--zn-panel-opacity));
   font-size: var(--zn-font-size-medium);
   line-height: 1.6;
-  padding-block: 16px;
+  padding-block: var(--zn-spacing-small);
   padding-inline: var(--editor-gutter);
-  // The mask hangs 32px below the box, all opaque; with text below the fold it slides up so the last 32px fade out
-  mask-image: linear-gradient(#000 calc(100% - 32px), transparent);
-  mask-size: 100% calc(100% + 32px);
+  // The mask hangs a fade-length below the box, all opaque; with text below the fold it slides up so the fade shows
+  mask-image: linear-gradient(#000 calc(100% - var(--zn-spacing-large)), transparent);
+  mask-size: 100% calc(100% + var(--zn-spacing-large));
   mask-repeat: no-repeat;
   mask-position: 0 0;
   transition: mask-position 200ms var(--zn-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
@@ -169,7 +169,7 @@
   }
 
   blockquote {
-    padding-inline-start: 16px;
+    padding-inline-start: var(--zn-spacing-small);
     border-inline-start: 4px solid rgb(var(--zn-border-color));
   }
 
@@ -183,19 +183,19 @@
   }
 
   pre:not(pre + pre) {
-    padding-top: 8px;
+    padding-top: var(--zn-spacing-x-small);
     border-start-start-radius: var(--zn-border-radius);
     border-start-end-radius: var(--zn-border-radius);
   }
 
   pre:not(:has(+ pre)) {
-    padding-bottom: 8px;
+    padding-bottom: var(--zn-spacing-x-small);
     border-end-start-radius: var(--zn-border-radius);
     border-end-end-radius: var(--zn-border-radius);
   }
 
   code {
-    padding: 1px 4px;
+    padding: 1px var(--zn-spacing-2x-small);
     border-radius: var(--zn-border-radius-small);
     background-color: rgb(var(--zn-color-tab));
     font-family: var(--zn-font-mono);
@@ -256,7 +256,7 @@
   display: flex;
   flex: none;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--zn-spacing-x-small);
   padding: 0 var(--editor-gutter) 16px;
 
   // Drop target ring while files are dragged over the bar
@@ -265,7 +265,7 @@
     position: absolute;
     inset: -6px calc(var(--editor-gutter) - 6px) 10px;
     border: 1.5px dashed rgb(var(--zn-primary));
-    border-radius: 12px;
+    border-radius: var(--zn-border-radius-large);
     background-color: rgba(var(--zn-primary), 0.06);
     opacity: 0;
     pointer-events: none;
@@ -293,7 +293,7 @@
     z-index: 2;
     inset-inline: 0;
     bottom: 0;
-    padding-top: 8px;
+    padding-top: var(--zn-spacing-x-small);
     background-color: rgba(var(--zn-panel), 0.92);
     transition: opacity 120ms ease-out;
 
@@ -404,7 +404,7 @@
   content: "";
   position: absolute;
   bottom: -12px;
-  inset-inline: -16px;
+  inset-inline: -var(--zn-spacing-small);
   height: calc(var(--shown, 1) * (var(--attachment-height, 50px) + 6px) + 36px);
   background-color: rgba(var(--zn-panel), 0.9);
   backdrop-filter: blur(4px);
@@ -426,9 +426,9 @@
   left: calc(var(--editor-gutter) + var(--stack-width, 260px) / 2);
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--zn-spacing-2x-small);
   height: 24px;
-  padding: 0 10px 0 8px;
+  padding: 0 10px 0 var(--zn-spacing-x-small);
   border: 1px solid rgb(var(--zn-border-color));
   border-radius: 999px;
   background-color: rgb(var(--zn-panel));
@@ -479,7 +479,7 @@
 .attachment .attachments__badge {
   min-width: 32px;
   height: 24px;
-  padding: 0 8px;
+  padding: 0 var(--zn-spacing-x-small);
   border-radius: 999px;
   background-color: rgba(var(--zn-primary), 0.14);
   color: rgb(var(--zn-primary));
@@ -540,7 +540,7 @@
     flex: none;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: var(--zn-spacing-2x-small);
     height: 28px;
     padding: 0;
     border: 0;
@@ -637,7 +637,7 @@
 }
 
 .attachment .attachment__retry {
-  padding-inline: 8px;
+  padding-inline: var(--zn-spacing-x-small);
   font-size: 12px;
   font-weight: var(--zn-font-weight-semibold);
 
@@ -733,7 +733,7 @@
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--zn-spacing-x-small);
   width: 300px;
   max-width: calc(100% - 12px);
   box-sizing: border-box;
@@ -1004,7 +1004,7 @@
 }
 
 #action-container.editor__actions {
-  padding-block: 8px;
+  padding-block: var(--zn-spacing-x-small);
 
   &[hidden] {
     display: none;
@@ -1048,7 +1048,7 @@
     // The card grows with the text, up to a cap where it scrolls
     min-height: var(--editor-min-height, 72px);
     max-height: var(--editor-max-height, 40vh);
-    padding: 12px 18px 4px;
+    padding: 12px 18px var(--zn-spacing-2x-small);
     background-color: transparent;
   }
 
@@ -1064,15 +1064,15 @@
   }
 
   .editor__format {
-    padding: 4px 10px 0;
+    padding: var(--zn-spacing-2x-small) 10px 0;
   }
 
   .editor__composer-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px;
-    padding: 8px 8px 8px 10px;
+    gap: var(--zn-spacing-2x-small);
+    padding: var(--zn-spacing-x-small) var(--zn-spacing-x-small) var(--zn-spacing-x-small) 10px;
 
     > zn-toolbar {
       flex: none;
@@ -1086,7 +1086,7 @@
 
   .editor__format-toggle::part(base) {
     min-width: 34px;
-    padding-inline: 8px;
+    padding-inline: var(--zn-spacing-x-small);
     border-radius: var(--zn-border-radius);
     color: rgb(var(--zn-color-muted-text));
   }
@@ -1100,7 +1100,7 @@
   #action-container.editor__composer-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--zn-spacing-x-small);
     margin-inline-start: auto;
     padding: 0;
   }
@@ -1117,13 +1117,13 @@
     flex: none;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px;
+    gap: var(--zn-spacing-2x-small);
     padding: 8px var(--editor-gutter);
     border-top: 1px solid rgb(var(--zn-border-color));
   }
 
   .editor__hint {
-    margin-inline-start: 8px;
+    margin-inline-start: var(--zn-spacing-x-small);
     color: rgb(var(--zn-color-muted-text));
     font-size: var(--zn-font-size-small);
 
@@ -1140,7 +1140,7 @@
   #action-container.editor__footer-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--zn-spacing-x-small);
     margin-inline-start: auto;
     padding: 0;
   }
@@ -1151,7 +1151,7 @@
 }
 
 .editor__bubble zn-toolbar {
-  padding: 4px;
+  padding: var(--zn-spacing-2x-small);
   border: 1px solid rgb(var(--zn-border-color));
   border-radius: 10px;
   background-color: rgb(var(--zn-panel));

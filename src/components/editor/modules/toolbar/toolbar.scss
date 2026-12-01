@@ -7,14 +7,14 @@
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--zn-spacing-x-small);
 }
 
 .toolbar__group {
   display: flex;
   flex: none;
   align-items: center;
-  gap: 2px;
+  gap: var(--zn-spacing-3x-small);
 }
 
 zn-button::part(base) {
@@ -53,7 +53,7 @@ zn-button[data-active]::part(base) {
     content: "";
     width: 1px;
     height: 18px;
-    margin-inline: 8px;
+    margin-inline: var(--zn-spacing-x-small);
     background-color: rgb(var(--zn-border-color));
   }
 
@@ -63,7 +63,7 @@ zn-button[data-active]::part(base) {
   }
 
   .toolbar__menu--block > zn-button::part(base) {
-    padding-inline: 10px 8px;
+    padding-inline: 10px var(--zn-spacing-x-small);
     color: rgb(var(--zn-text));
     font-weight: var(--zn-font-weight-medium);
   }
@@ -91,11 +91,11 @@ zn-button[data-active]::part(base) {
 
   .toolbar,
   .toolbar__group {
-    gap: 2px;
+    gap: var(--zn-spacing-3x-small);
   }
 
   zn-button::part(base) {
-    padding: 4px;
+    padding: var(--zn-spacing-2x-small);
   }
 }
 
@@ -103,12 +103,12 @@ zn-button[data-active]::part(base) {
   --zn-button-height: 32px;
 
   .toolbar {
-    gap: 2px;
+    gap: var(--zn-spacing-3x-small);
   }
 
   zn-button::part(base) {
     min-width: 32px;
-    padding-inline: 8px;
+    padding-inline: var(--zn-spacing-x-small);
   }
 
   // Groups sit apart by a hairline rather than a gap
@@ -116,7 +116,7 @@ zn-button[data-active]::part(base) {
     content: "";
     width: 1px;
     height: 18px;
-    margin-inline: 4px;
+    margin-inline: var(--zn-spacing-2x-small);
     background-color: rgb(var(--zn-border-color));
   }
 }
@@ -126,7 +126,7 @@ zn-button[data-active]::part(base) {
 
   zn-button::part(base) {
     min-width: 34px;
-    padding-inline: 8px;
+    padding-inline: var(--zn-spacing-x-small);
   }
 }
 
@@ -230,7 +230,7 @@ zn-menu-item zn-icon {
   &::after {
     content: "";
     position: absolute;
-    inset: 50% 4px auto;
+    inset: 50% var(--zn-spacing-2x-small) auto;
     height: 2px;
     border-radius: 2px;
     background-color: var(--zn-color-red-500);

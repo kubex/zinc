@@ -360,6 +360,7 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
     // A layout change renders new toolbars
     const toolbar = this._module<Toolbar>('toolbar');
     if (toolbar) this._attachToolbars(toolbar);
+    this._placeAttachments();
     if (changed.has('readonly')) this._editor.setReadonly(this.readonly);
     if (changed.has('stackAttachments')) this._module<Attachment>('attachment')?.layout();
     if (changed.has('placeholder')) this._editor.setPlaceholder(this.placeholder);
@@ -374,6 +375,17 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
     const extensions = [marks, heading, lists, link, hr, color, textStyle, alignment, blockquote, codeBlock, image, video];
     if (this.mergeFieldsEnabled) extensions.push(mergeFields(this._mergeFieldLabels()));
     return extensions;
+  }
+
+  // In the toolbar layout the files share the actions row; anywhere else they sit in the box under the text
+  private _placeAttachments() {
+    const bar = this._module<Attachment>('attachment')?.element;
+    if (!bar) return;
+    const row = this.layout === 'toolbar' && this.hasSlotController.test('actions')
+      ? this.shadowRoot!.querySelector<HTMLElement>('.editor__files')
+      : null;
+    const target = row ?? this.editor;
+    if (bar.parentElement !== target) target.append(bar);
   }
 
   private _module<T>(name: string): T | undefined {
@@ -1055,6 +1067,7 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
       ${composer ? this._renderComposer() : quiet ? this._renderQuiet() : html`
         ${this._renderBox()}
         <div id="action-container" class="editor__actions" ?hidden=${!this.hasSlotController.test('actions')}>
+          <div class="editor__files"></div>
           <slot name="actions"></slot>
         </div>`}
       <input type="text" id="editorHtml" name="${this.name}" value="${this.value}" style="display: none;">

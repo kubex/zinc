@@ -1000,10 +1000,49 @@
 }
 
 #action-container.editor__actions {
+  position: relative;
   padding-block: var(--zn-spacing-x-small);
 
   &[hidden] {
     display: none;
+  }
+}
+
+// The files lead the actions row, pushing the actions to its end, and wrap onto a row of their own when both don't fit
+.editor__files {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  margin-inline-end: auto;
+
+  .attachments {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0;
+
+    &::after {
+      inset: -6px;
+    }
+  }
+
+  // The front file centres on the actions; the two peeking out behind it rise into the row's padding
+  .attachments--stacked > .attachments__list {
+    margin-block: 5px;
+  }
+
+  // With no files it leaves the row to the actions; a drag still raises the drop target over the bottom of the text
+  &:not(:has(.attachments__list > *)) {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 100%;
+
+    .attachments {
+      padding: var(--zn-spacing-x-small) var(--editor-gutter);
+
+      &::after {
+        inset: 2px calc(var(--editor-gutter) - 6px);
+      }
+    }
   }
 }
 

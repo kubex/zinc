@@ -94,8 +94,10 @@ export default class Attachment {
     this._container.addEventListener('dragover', e => {
       if (e.dataTransfer?.types.includes('Files')) bar.classList.add('attachments--armed');
     });
+    // The bar can sit outside the box, in the actions row, so moving between the two keeps it armed
+    const outside = (node: EventTarget | null) => !this._container.contains(node as Node | null) && !bar.contains(node as Node | null);
     this._container.addEventListener('dragleave', e => {
-      if (!this._container.contains(e.relatedTarget as Node | null)) bar.classList.remove('attachments--armed');
+      if (outside(e.relatedTarget)) bar.classList.remove('attachments--armed');
     });
     this._container.addEventListener('drop', () => bar.classList.remove('attachments--armed'), true);
     bar.addEventListener('dragover', e => {
@@ -105,9 +107,10 @@ export default class Attachment {
     });
     bar.addEventListener('dragleave', e => {
       if (!bar.contains(e.relatedTarget as Node | null)) bar.classList.remove('attachments--drop');
+      if (outside(e.relatedTarget)) bar.classList.remove('attachments--armed');
     });
     bar.addEventListener('drop', e => {
-      bar.classList.remove('attachments--drop');
+      bar.classList.remove('attachments--drop', 'attachments--armed');
       if (!e.dataTransfer?.files.length) return;
       e.preventDefault();
       e.stopPropagation();
@@ -115,6 +118,11 @@ export default class Attachment {
     });
     this._attachmentContainer.append(this._list, this._moreAbove, this._moreBelow);
     this._container.appendChild(this._attachmentContainer);
+  }
+
+  /** The bar holding the files, which the editor may move to sit beside its actions. */
+  public get element(): HTMLElement {
+    return this._attachmentContainer;
   }
 
   private _selectLocalImage() {

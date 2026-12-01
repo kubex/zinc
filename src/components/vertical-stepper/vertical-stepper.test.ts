@@ -42,4 +42,32 @@ describe('<zn-vertical-stepper>', () => {
     expect(el.hasAttribute('dashed')).to.be.true;
     expect(el.hasAttribute('highlight-line')).to.be.true;
   });
+
+  it('stacks and panels a step with sub-steps, and stacks the sub-steps', async () => {
+    const el = await fixture<ZnVerticalStepper>(html`
+      <zn-vertical-stepper caption="Phase" description="Parent">
+        <div>
+          <zn-vertical-stepper caption="Sub" description="Child" last></zn-vertical-stepper>
+        </div>
+      </zn-vertical-stepper>
+    `);
+    const sub = el.querySelector<ZnVerticalStepper>('zn-vertical-stepper')!;
+    await sub.updateComplete;
+
+    const parentVs = el.shadowRoot!.querySelector('.vs')!.classList;
+    const subVs = sub.shadowRoot!.querySelector('.vs')!.classList;
+    expect(parentVs.contains('vs--parent')).to.be.true;
+    expect(parentVs.contains('vs--stacked')).to.be.true;
+    expect(subVs.contains('vs--sub')).to.be.true;
+    expect(subVs.contains('vs--stacked')).to.be.true;
+  });
+
+  it('stays inline unless stacked or nested', async () => {
+    const el = await fixture<ZnVerticalStepper>(html` <zn-vertical-stepper caption="Step"><span>Meta</span></zn-vertical-stepper> `);
+    expect(el.shadowRoot!.querySelector('.vs')!.classList.contains('vs--stacked')).to.be.false;
+
+    el.stacked = true;
+    await el.updateComplete;
+    expect(el.shadowRoot!.querySelector('.vs')!.classList.contains('vs--stacked')).to.be.true;
+  });
 });

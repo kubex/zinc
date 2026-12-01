@@ -420,7 +420,7 @@ Add interactive elements next to each step for expanded functionality.
 
 ### Nested Steps
 
-Show hierarchical relationships by nesting vertical steppers or indenting them.
+Nest sub-steps in a step's default slot, wrapped in a single element. They render in a panel under their parent, with smaller markers, while the parent's line runs on to the next step. Steps with sub-steps, and the sub-steps themselves, put the description on its own line; add `stacked` to the other steps in the list to match.
 
 ```html:preview
 <zn-vertical-stepper type="success"
@@ -428,31 +428,49 @@ Show hierarchical relationships by nesting vertical steppers or indenting them.
   description="Define project scope and requirements"
   first>
   <zn-icon slot="icon" src="check" size="16"></zn-icon>
+  <zn-chip slot="suffix" type="success">2 of 2 done</zn-chip>
+  <div>
+    <zn-vertical-stepper type="success"
+      caption="Research"
+      description="Market analysis completed">
+      <zn-icon slot="icon" src="check" size="12"></zn-icon>
+    </zn-vertical-stepper>
+    <zn-vertical-stepper type="success"
+      caption="Design"
+      description="Wireframes and mockups"
+      last>
+      <zn-icon slot="icon" src="check" size="12"></zn-icon>
+    </zn-vertical-stepper>
+  </div>
 </zn-vertical-stepper>
-
-<div style="padding-left: 40px;">
-  <zn-vertical-stepper type="success"
-    caption="1.1 Research"
-    description="Market analysis completed">
-    <zn-icon slot="icon" src="check" size="16"></zn-icon>
-  </zn-vertical-stepper>
-  <zn-vertical-stepper type="success"
-    caption="1.2 Design"
-    description="Wireframes and mockups">
-    <zn-icon slot="icon" src="check" size="16"></zn-icon>
-  </zn-vertical-stepper>
-</div>
 
 <zn-vertical-stepper type="primary"
   caption="Phase 2: Development"
   description="Build and test features"
   active>
   <zn-icon slot="icon" src="code" size="16"></zn-icon>
+  <zn-chip slot="suffix" type="primary">1 of 2 done</zn-chip>
+  <div>
+    <zn-vertical-stepper type="success"
+      caption="Build"
+      description="Core features implemented">
+      <zn-icon slot="icon" src="check" size="12"></zn-icon>
+    </zn-vertical-stepper>
+    <zn-vertical-stepper type="primary"
+      caption="Test"
+      description="QA in progress"
+      selected
+      last>
+      <zn-icon slot="icon" src="more_horiz" size="12"></zn-icon>
+    </zn-vertical-stepper>
+  </div>
 </zn-vertical-stepper>
 
 <zn-vertical-stepper
   caption="Phase 3: Deployment"
   description="Release to production"
+  dashed
+  stacked
   last>
   <zn-icon slot="icon" src="pending" size="16"></zn-icon>
 </zn-vertical-stepper>

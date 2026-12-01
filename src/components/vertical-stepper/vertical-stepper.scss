@@ -110,6 +110,60 @@
   }
 }
 
+// Steps that own or are sub-steps put the description on its own line, with suffix chips beside the caption.
+.vs--stacked {
+  .vs__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--zn-spacing-x-small);
+  }
+
+  .vs__suffix {
+    order: 1;
+    margin-inline-start: 0;
+  }
+
+  .vs__description {
+    order: 2;
+    flex-basis: 100%;
+    font-size: var(--zn-font-size-small);
+    color: var(--zn-vertical-stepper-description-color, rgb(var(--zn-color-muted-text)));
+  }
+
+  .vs__caption + .vs__description:not(:empty)::before {
+    content: none;
+  }
+}
+
+.vs--parent .vs__content {
+  margin-top: var(--zn-spacing-small);
+  padding: var(--zn-spacing-small) var(--zn-spacing-medium);
+  background-color: rgb(var(--zn-body));
+  border: 1px solid rgba(var(--zn-border-color), .60);
+  border-radius: var(--zn-border-radius-large);
+  // The panel's own background sits behind a selected sub-step's ring.
+  --zn-vertical-stepper-ring-gap-color: rgb(var(--zn-body));
+}
+
+.vs--sub {
+  --zn-vertical-stepper-marker-size: 20px;
+  --zn-vertical-stepper-gap: var(--zn-spacing-small);
+
+  .vs__right {
+    font-size: 13px;
+  }
+
+  .vs__caption {
+    font-weight: 500;
+  }
+
+  .vs__description {
+    font-size: 12px;
+    line-height: 18px;
+  }
+}
+
 :host([last]) {
   .vs__line {
     display: none;

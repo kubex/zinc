@@ -1,3 +1,4 @@
+import { classMap } from 'lit/directives/class-map.js';
 import { type CSSResultGroup, html, unsafeCSS } from 'lit';
 import { HasSlotController } from '../../internal/slot';
 import { property } from 'lit/decorators.js';
@@ -20,8 +21,9 @@ import styles from './vertical-stepper.scss';
  * @property {boolean} selected - When true, rings the marker to show the step is picked.
  * @property {boolean} dashed - When true, draws the marker's border dashed, for a step that is not yet final.
  * @property {boolean} highlightLine - When true, colours the line below this step's marker, joining it to the next step.
+ * @property {boolean} stacked - When true, puts the description on its own line below the caption. Steps with sub-steps, and the sub-steps themselves, stack automatically.
  *
- * @slot - Content below the caption and description, such as metadata or chips.
+ * @slot - Content below the caption and description, such as metadata or chips. Sub-steps wrapped in one element here render in a panel.
  * @slot icon - Optional slot for adding an icon or indicator before the step content.
  * @slot suffix - Inline content after the caption and description, such as status chips.
  * @slot actions - Controls aligned to the end of the step.
@@ -50,6 +52,7 @@ export default class ZnVerticalStepper extends ZincElement {
   @property({ type: Boolean, reflect: true }) selected = false;
   @property({ type: Boolean, reflect: true }) dashed = false;
   @property({ attribute: 'highlight-line', type: Boolean, reflect: true }) highlightLine = false;
+  @property({ type: Boolean, reflect: true }) stacked = false;
 
   private readonly hasSlotController = new HasSlotController(this, '[default]', 'suffix', 'actions');
 
@@ -57,8 +60,15 @@ export default class ZnVerticalStepper extends ZincElement {
     const hasContent = this.hasSlotController.test('[default]');
     const hasSuffix = this.hasSlotController.test('suffix');
     const hasActions = this.hasSlotController.test('actions');
+    const hasSubSteps = hasContent && this.querySelector(':scope > :not([slot]) zn-vertical-stepper, :scope > zn-vertical-stepper:not([slot])') !== null;
+    const isSubStep = !!this.parentElement?.closest('zn-vertical-stepper');
     return html`
-      <div class="vs" part="vs">
+      <div class=${classMap({
+        'vs': true,
+        'vs--stacked': this.stacked || hasSubSteps || isSubStep,
+        'vs--parent': hasSubSteps,
+        'vs--sub': isSubStep
+      })} part="vs">
         <div class="vs__left" part="vs__left">
           <div class="vs__icon" part="vs__icon">
             <slot name="icon"></slot>

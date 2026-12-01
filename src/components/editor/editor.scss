@@ -683,7 +683,7 @@
   .attachment {
     width: auto;
     max-width: 220px;
-    height: 32px;
+    height: var(--attachment-height);
     gap: 6px;
     padding: 3px;
     border-radius: var(--zn-border-radius);
@@ -1025,7 +1025,10 @@
   max-width: 100%;
   margin-inline-end: auto;
 
+  // A full card, a little shorter, that reaches into the row's padding so it's no taller than the actions
   .attachments {
+    --attachment-height: calc(var(--zn-button-height, 36px) + var(--zn-spacing-x-small));
+
     flex: 1 1 auto;
     min-width: 0;
     padding: 0;
@@ -1033,11 +1036,42 @@
     &::after {
       inset: -6px;
     }
+
+    .attachment {
+      height: var(--attachment-height);
+      padding: var(--zn-spacing-2x-small);
+    }
+
+    .attachment__icon {
+      width: calc(var(--attachment-height) - var(--zn-spacing-2x-small) * 2 - 2px);
+      height: calc(var(--attachment-height) - var(--zn-spacing-2x-small) * 2 - 2px);
+    }
   }
 
-  // The front file centres on the actions; the two peeking out behind it rise into the row's padding
+  &:has(.attachments__list > *) .attachments {
+    margin-block: calc(-1 * var(--zn-spacing-2x-small));
+  }
+
+  // The files behind the front one peek out into the row's padding too
   .attachments--stacked > .attachments__list {
-    margin-block: 5px;
+    margin-top: 0;
+  }
+
+  .attachments--stacked:not(.attachments--open) .attachment {
+    transform: translateY(calc(var(--depth) * -2px)) scale(calc(1 - var(--depth) * 0.04));
+  }
+
+  // The bar has no padding here, so the column's buttons sit on its own edges
+  .attachments .attachments__more {
+    left: calc(var(--stack-width, 260px) / 2);
+  }
+
+  .attachments__more--above {
+    bottom: calc(var(--shown, 1) * (var(--attachment-height) + 6px) - 3px);
+  }
+
+  .attachments__more--below {
+    bottom: 0;
   }
 
   // With no files it leaves the row to the actions; a drag still raises the drop target over the bottom of the text

@@ -64,15 +64,12 @@
   line-height: 1.6;
   padding-block: var(--zn-spacing-small);
   padding-inline: var(--editor-gutter);
-  // The mask hangs a fade-length below the box, all opaque; with text below the fold it slides up so the fade shows
-  mask-image: linear-gradient(#000 calc(100% - var(--zn-spacing-large)), transparent);
-  mask-size: 100% calc(100% + var(--zn-spacing-large));
-  mask-repeat: no-repeat;
-  mask-position: 0 0;
-  transition: mask-position 200ms var(--zn-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+  // A rule along the bottom edge only while text runs on below it
+  box-shadow: inset 0 -1px 0 rgba(var(--zn-border-color), 0);
+  transition: box-shadow 150ms ease-out;
 
   &[data-more-below] {
-    mask-position: 0 100%;
+    box-shadow: inset 0 -1px 0 rgb(var(--zn-border-color));
   }
 
   p, h1, h2, h3, h4, h5, h6, blockquote, pre, ol, ul {
@@ -257,13 +254,13 @@
   flex: none;
   flex-wrap: wrap;
   gap: var(--zn-spacing-x-small);
-  padding: 0 var(--editor-gutter) 16px;
+  padding: var(--zn-spacing-x-small) var(--editor-gutter) var(--zn-spacing-small);
 
   // Drop target ring while files are dragged over the bar
   &::after {
     content: "";
     position: absolute;
-    inset: -6px calc(var(--editor-gutter) - 6px) 10px;
+    inset: 2px calc(var(--editor-gutter) - 6px) 10px;
     border: 1.5px dashed rgb(var(--zn-primary));
     border-radius: var(--zn-border-radius-large);
     background-color: rgba(var(--zn-primary), 0.06);
@@ -987,7 +984,6 @@
     height: auto;
     padding: 0;
     overflow: visible;
-    mask: none;
     line-height: 1.5;
     color: inherit;
     font-size: inherit;

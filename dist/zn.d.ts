@@ -7746,6 +7746,8 @@ declare module "components/inline-edit/inline-edit.component" {
         disabled: boolean;
         inline: boolean;
         padded: boolean;
+        /** Edits a title in place: the value keeps the surrounding text's font and sizes to fit. */
+        heading: boolean;
         size: 'small' | 'medium' | 'large';
         required: boolean;
         pattern: string;
@@ -7825,6 +7827,8 @@ declare module "components/inline-edit/inline-edit.component" {
         firstUpdated(): Promise<void>;
         protected willUpdate(changedProperties: PropertyValues): void;
         handleValueChange(): Promise<void>;
+        private static measure?;
+        private sizeHeading;
         handleIsEditingChange(): Promise<void>;
         private get textControl();
         updateTextScrolledToEnd: () => void;
@@ -7912,8 +7916,9 @@ declare module "components/vertical-stepper/vertical-stepper.component" {
      * @property {boolean} selected - When true, rings the marker to show the step is picked.
      * @property {boolean} dashed - When true, draws the marker's border dashed, for a step that is not yet final.
      * @property {boolean} highlightLine - When true, colours the line below this step's marker, joining it to the next step.
+     * @property {boolean} stacked - When true, puts the description on its own line below the caption. Steps with sub-steps, and the sub-steps themselves, stack automatically.
      *
-     * @slot - Content below the caption and description, such as metadata or chips.
+     * @slot - Content below the caption and description, such as metadata or chips. Sub-steps wrapped in one element here render in a panel.
      * @slot icon - Optional slot for adding an icon or indicator before the step content.
      * @slot suffix - Inline content after the caption and description, such as status chips.
      * @slot actions - Controls aligned to the end of the step.
@@ -7939,6 +7944,7 @@ declare module "components/vertical-stepper/vertical-stepper.component" {
         selected: boolean;
         dashed: boolean;
         highlightLine: boolean;
+        stacked: boolean;
         private readonly hasSlotController;
         render(): import("lit-html").TemplateResult<1>;
     }

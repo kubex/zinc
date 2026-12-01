@@ -2747,6 +2747,11 @@
         { "name": "inline", "values": [] },
         { "name": "padded", "values": [] },
         {
+          "name": "heading",
+          "description": "Edits a title in place: the value keeps the surrounding text's font and sizes to fit.",
+          "values": []
+        },
+        {
           "name": "size",
           "values": [
             { "name": "small" },
@@ -6962,7 +6967,7 @@
     },
     {
       "name": "zn-vertical-stepper",
-      "description": "Vertical steppers display a sequence of steps in a vertical layout with descriptions and optional icons.\n---\n\n\n### **Slots:**\n - _default_ - Content below the caption and description, such as metadata or chips.\n- **icon** - Optional slot for adding an icon or indicator before the step content.\n- **suffix** - Inline content after the caption and description, such as status chips.\n- **actions** - Controls aligned to the end of the step.\n\n### **CSS Parts:**\n - **vs** - The main container for the vertical stepper.\n- **vs__left** - The left section containing the icon and connecting line.\n- **vs__icon** - The icon container.\n- **vs__line** - The vertical connecting line between steps.\n- **vs__right** - The right section containing caption and description text.\n- **vs__caption** - The caption/title text element.\n- **vs__description** - The description text element.\n- **vs__content** - The container for the default slot.\n- **vs__actions** - The container for the actions slot.",
+      "description": "Vertical steppers display a sequence of steps in a vertical layout with descriptions and optional icons.\n---\n\n\n### **Slots:**\n - _default_ - Content below the caption and description, such as metadata or chips. Sub-steps wrapped in one element here render in a panel.\n- **icon** - Optional slot for adding an icon or indicator before the step content.\n- **suffix** - Inline content after the caption and description, such as status chips.\n- **actions** - Controls aligned to the end of the step.\n\n### **CSS Parts:**\n - **vs** - The main container for the vertical stepper.\n- **vs__left** - The left section containing the icon and connecting line.\n- **vs__icon** - The icon container.\n- **vs__line** - The vertical connecting line between steps.\n- **vs__right** - The right section containing caption and description text.\n- **vs__caption** - The caption/title text element.\n- **vs__description** - The description text element.\n- **vs__content** - The container for the default slot.\n- **vs__actions** - The container for the actions slot.",
       "attributes": [
         {
           "name": "last",
@@ -7007,6 +7012,11 @@
         {
           "name": "highlight-line",
           "description": "When true, colours the line below this step's marker, joining it to the next step.",
+          "values": []
+        },
+        {
+          "name": "stacked",
+          "description": "When true, puts the description on its own line below the caption. Steps with sub-steps, and the sub-steps themselves, stack automatically.",
           "values": []
         }
       ],

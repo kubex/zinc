@@ -24894,6 +24894,16 @@
             },
             {
               "kind": "field",
+              "name": "heading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Edits a title in place: the value keeps the surrounding text's font and sizes to fit.",
+              "attribute": "heading",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "size",
               "type": {
                 "text": "'small' | 'medium' | 'large'"
@@ -25265,6 +25275,20 @@
               "name": "handleValueChange"
             },
             {
+              "kind": "field",
+              "name": "measure",
+              "type": {
+                "text": "CanvasRenderingContext2D | null | undefined"
+              },
+              "privacy": "private",
+              "static": true
+            },
+            {
+              "kind": "method",
+              "name": "sizeHeading",
+              "privacy": "private"
+            },
+            {
               "kind": "method",
               "name": "handleIsEditingChange"
             },
@@ -25490,6 +25514,14 @@
                 "text": "boolean"
               },
               "fieldName": "padded"
+            },
+            {
+              "name": "heading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Edits a title in place: the value keeps the surrounding text's font and sizes to fit.",
+              "fieldName": "heading"
             },
             {
               "name": "size",
@@ -65942,7 +65974,7 @@
           ],
           "slots": [
             {
-              "description": "Content below the caption and description, such as metadata or chips.",
+              "description": "Content below the caption and description, such as metadata or chips. Sub-steps wrapped in one element here render in a panel.",
               "name": ""
             },
             {
@@ -66057,6 +66089,17 @@
             },
             {
               "kind": "field",
+              "name": "stacked",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "When true, puts the description on its own line below the caption. Steps with sub-steps, and the sub-steps themselves, stack automatically.",
+              "attribute": "stacked",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "hasSlotController",
               "privacy": "private",
               "readonly": true,
@@ -66141,6 +66184,15 @@
               "default": "false",
               "description": "When true, colours the line below this step's marker, joining it to the next step.",
               "fieldName": "highlightLine"
+            },
+            {
+              "name": "stacked",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "When true, puts the description on its own line below the caption. Steps with sub-steps, and the sub-steps themselves, stack automatically.",
+              "fieldName": "stacked"
             }
           ],
           "superclass": {
@@ -66151,7 +66203,7 @@
           "tagNameWithoutPrefix": "vertical-stepper",
           "tagName": "zn-vertical-stepper",
           "customElement": true,
-          "jsDoc": "/**\n * @summary Vertical steppers display a sequence of steps in a vertical layout with descriptions and optional icons.\n * @documentation https://zinc.style/components/vertical-stepper\n * @status experimental\n * @since 1.0\n *\n * @property {boolean} last - When true, removes the connecting line below this step (use for the final step in a sequence).\n * @property {boolean} first - When true, indicates this is the first step in the sequence (affects visual styling).\n * @property {boolean} active - When true, highlights this step as the current active step in the process.\n * @property {string} description - A descriptive text explaining what happens in this step or its current status.\n * @property {string} caption - The main label/title for this step.\n * @property {string} type - Marker colour: neutral, primary, success, error, warning, info or ai (AI-generated steps only). Overrides `active`.\n * @property {boolean} selected - When true, rings the marker to show the step is picked.\n * @property {boolean} dashed - When true, draws the marker's border dashed, for a step that is not yet final.\n * @property {boolean} highlightLine - When true, colours the line below this step's marker, joining it to the next step.\n *\n * @slot - Content below the caption and description, such as metadata or chips.\n * @slot icon - Optional slot for adding an icon or indicator before the step content.\n * @slot suffix - Inline content after the caption and description, such as status chips.\n * @slot actions - Controls aligned to the end of the step.\n *\n * @csspart vs - The main container for the vertical stepper.\n * @csspart vs__left - The left section containing the icon and connecting line.\n * @csspart vs__icon - The icon container.\n * @csspart vs__line - The vertical connecting line between steps.\n * @csspart vs__right - The right section containing caption and description text.\n * @csspart vs__caption - The caption/title text element.\n * @csspart vs__description - The description text element.\n * @csspart vs__content - The container for the default slot.\n * @csspart vs__actions - The container for the actions slot.\n */",
+          "jsDoc": "/**\n * @summary Vertical steppers display a sequence of steps in a vertical layout with descriptions and optional icons.\n * @documentation https://zinc.style/components/vertical-stepper\n * @status experimental\n * @since 1.0\n *\n * @property {boolean} last - When true, removes the connecting line below this step (use for the final step in a sequence).\n * @property {boolean} first - When true, indicates this is the first step in the sequence (affects visual styling).\n * @property {boolean} active - When true, highlights this step as the current active step in the process.\n * @property {string} description - A descriptive text explaining what happens in this step or its current status.\n * @property {string} caption - The main label/title for this step.\n * @property {string} type - Marker colour: neutral, primary, success, error, warning, info or ai (AI-generated steps only). Overrides `active`.\n * @property {boolean} selected - When true, rings the marker to show the step is picked.\n * @property {boolean} dashed - When true, draws the marker's border dashed, for a step that is not yet final.\n * @property {boolean} highlightLine - When true, colours the line below this step's marker, joining it to the next step.\n * @property {boolean} stacked - When true, puts the description on its own line below the caption. Steps with sub-steps, and the sub-steps themselves, stack automatically.\n *\n * @slot - Content below the caption and description, such as metadata or chips. Sub-steps wrapped in one element here render in a panel.\n * @slot icon - Optional slot for adding an icon or indicator before the step content.\n * @slot suffix - Inline content after the caption and description, such as status chips.\n * @slot actions - Controls aligned to the end of the step.\n *\n * @csspart vs - The main container for the vertical stepper.\n * @csspart vs__left - The left section containing the icon and connecting line.\n * @csspart vs__icon - The icon container.\n * @csspart vs__line - The vertical connecting line between steps.\n * @csspart vs__right - The right section containing caption and description text.\n * @csspart vs__caption - The caption/title text element.\n * @csspart vs__description - The description text element.\n * @csspart vs__content - The container for the default slot.\n * @csspart vs__actions - The container for the actions slot.\n */",
           "documentation": "https://zinc.style/components/vertical-stepper",
           "status": "experimental",
           "since": "1.0"
@@ -66295,7 +66347,7 @@
   "package": {
     "name": "@kubex/zinc",
     "description": "A collection of web components for building web applications based off of @shoelace-style/Shoelace",
-    "version": "2.0.57",
+    "version": "2.0.58",
     "author": "",
     "license": "MIT"
   }

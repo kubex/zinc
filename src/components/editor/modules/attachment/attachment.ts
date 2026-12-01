@@ -19,6 +19,8 @@ interface AttachmentOptions {
   attachmentInput?: HTMLInputElement;
   /** From this many files they fold into one stack that opens their list; 0 never stacks. Read on every change. */
   stackAt?: () => number;
+  /** The width the files can take side by side, when something other than the bar's own line decides it. */
+  room?: () => number | undefined;
 }
 
 type ChipState = 'uploading' | 'uploaded' | 'failed' | 'too-large';
@@ -118,6 +120,7 @@ export default class Attachment {
     });
     this._attachmentContainer.append(this._list, this._moreAbove, this._moreBelow);
     this._container.appendChild(this._attachmentContainer);
+    new ResizeObserver(() => this.layout()).observe(this._container);
   }
 
   /** The bar holding the files, which the editor may move to sit beside its actions. */
@@ -198,13 +201,13 @@ export default class Attachment {
   }
 
   /**
-   * Enough files pile up like the shell's minimised windows: the newest in front, two more peeking out behind, and
-   * a badge on the front one that fans them all out.
+   * Enough files, or more than fit on one line, pile up like the shell's minimised windows: the newest in front, two
+   * more peeking out behind, and a badge on the front one that fans them all out.
    */
   public layout() {
     const chips = Array.from(this._list.children) as HTMLElement[];
     const stackAt = this._options.stackAt?.() ?? 0;
-    const stacked = stackAt > 0 && chips.length >= stackAt;
+    const stacked = stackAt > 0 && chips.length > 1 && (chips.length >= stackAt || !this._fitsOnOneLine(chips));
     this._attachmentContainer.classList.toggle('attachments--stacked', stacked);
     chips.forEach((chip, index) => chip.style.setProperty('--depth', String(chips.length - 1 - index)));
     if (!stacked) {
@@ -223,6 +226,19 @@ export default class Attachment {
     this._badge.classList.toggle('attachments__badge--alert', failing > 0);
     this._labelBadge(failing);
     this._place();
+  }
+
+  /** Whether the files, side by side, fit across the line the bar sits on, or the room the editor gives them. */
+  private _fitsOnOneLine(chips: HTMLElement[]) {
+    const bar = this._attachmentContainer;
+    const line = bar.offsetParent;
+    if (!(line instanceof HTMLElement)) return true;
+    const px = (el: Element, property: string) => parseFloat(getComputedStyle(el).getPropertyValue(property)) || 0;
+    const room = this._options.room?.() ?? line.clientWidth - px(line, 'padding-left') - px(line, 'padding-right')
+      - px(bar, 'padding-left') - px(bar, 'padding-right');
+    // Piled up, every file is as wide as the pile, so a pile only comes apart once they'd fit at that width
+    const needed = chips.reduce((total, chip) => total + chip.offsetWidth, 0) + px(bar, 'column-gap') * (chips.length - 1);
+    return needed <= room;
   }
 
   /**

@@ -436,8 +436,8 @@ uses one that only pretends to upload: any file with "fail" in its name fails, s
 Add `condensed-attachments` for smaller tiles: one line per file, with upload progress as a ring around its icon and its
 status, such as why an upload failed, in its tooltip.
 
-From four files, the files pile up: the newest in front, with a badge counting the rest, which turns red when one of
-them failed. The badge fans them all out over the text, where each can be retried or removed; more than fit scroll, with
+From four files, or as soon as two or more don't fit side by side (beside the actions, when they share a row), the files
+pile up: the newest in front, with a badge counting the rest, which turns red when one of them failed. The badge fans them all out over the text, where each can be retried or removed; more than fit scroll, with
 a button above and below for the ones out of view. Set `stack-attachments` to stack from a different number, or to `0`
 to never stack.
 

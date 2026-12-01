@@ -217,6 +217,8 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
 
   private _editor: RichEditor;
   private readonly _modules = new Map<string, unknown>();
+  // The actions widen, as when a follow-up's fields open, leaving the files less room beside them
+  private readonly _actionsObserver = new ResizeObserver(() => this._module<Attachment>('attachment')?.layout());
   private _content: string = '';
   private _selectionRange: TextRange = {index: 0, length: 0};
   private _promptRange: TextRange | null = null;
@@ -385,7 +387,24 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
       ? this.shadowRoot!.querySelector<HTMLElement>('.editor__files')
       : null;
     const target = row ?? this.editor;
-    if (bar.parentElement !== target) target.append(bar);
+    if (bar.parentElement === target) return;
+    target.append(bar);
+    this._actionsObserver.disconnect();
+    const actions = row?.parentElement?.querySelector('slot[name="actions"]');
+    if (actions) this._actionsObserver.observe(actions);
+    // How many fit on one line depends on where the bar is
+    this._module<Attachment>('attachment')?.layout();
+  }
+
+  // Beside the actions, the files have what the row leaves once the actions take their width
+  private _attachmentRoom(): number | undefined {
+    const files = this.shadowRoot?.querySelector<HTMLElement>('.editor__files');
+    const row = files?.parentElement;
+    const actions = row?.querySelector<HTMLElement>('slot[name="actions"]');
+    if (!files?.firstElementChild || !row || !actions) return undefined;
+    const style = getComputedStyle(row);
+    return row.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+      - actions.offsetWidth - parseFloat(style.columnGap);
   }
 
   private _module<T>(name: string): T | undefined {
@@ -452,6 +471,7 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
         onFileUploaded: () => this._settleUpload(),
         onFileUploadFailed: () => this._settleUpload(),
         stackAt: () => this.stackAttachments,
+        room: () => this._attachmentRoom(),
         upload: (file, options) => {
           this._pendingUploads++;
           window.onbeforeunload = () => 'You have unsaved changes. Are you sure you want to leave?';

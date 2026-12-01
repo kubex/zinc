@@ -1006,6 +1006,16 @@
   &[hidden] {
     display: none;
   }
+
+  // The actions wrap as one group at the row's end, so a narrow row breaks before them rather than between them
+  > slot[name="actions"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--zn-spacing-small);
+    margin-inline-start: auto;
+  }
 }
 
 // The files lead the actions row, pushing the actions to its end, and wrap onto a row of their own when both don't fit

@@ -55,3 +55,21 @@ export function writeRange(root: HTMLElement, start: Point, end: Point = start) 
   // addRange doesn't reach into a shadow root in WebKit; setBaseAndExtent does in every engine
   document.getSelection()?.setBaseAndExtent(start[0], start[1], end[0], end[1]);
 }
+
+/** Scrolls `root`, and nothing around it, just far enough to show the caret. */
+export function revealCaret(root: HTMLElement) {
+  const range = readRange(root);
+  if (!range) return;
+  let rect = range.getBoundingClientRect();
+  // A caret on an empty line has no box of its own, so take the line's
+  if (!rect.height) {
+    const start = range.startContainer;
+    const node = start instanceof Element ? start.childNodes[range.startOffset] ?? start : start;
+    const el = node instanceof Element ? node : node.parentElement;
+    if (!el) return;
+    rect = el.getBoundingClientRect();
+  }
+  const box = root.getBoundingClientRect();
+  if (rect.bottom > box.bottom) root.scrollTop += rect.bottom - box.bottom;
+  else if (rect.top < box.top) root.scrollTop -= box.top - rect.top;
+}

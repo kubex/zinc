@@ -6,6 +6,10 @@
   -webkit-user-select: none;
 }
 
+:host(:not(:first-child)) {
+  margin-top: var(--zn-menu-item-gap, var(--zn-spacing-3x-small));
+}
+
 :host([hidden]) {
   display: none !important;
 }
@@ -31,16 +35,18 @@
 }
 
 
-/* Selected is the base highlight; hover/current below take priority over it. */
+/* Drawn as a checked menu radio: the selected fill holds through hover and keyboard focus */
 .option--selected {
   background-color: var(--zn-option-selected-background, var(--zn-color-primary-200));
   color: var(--zn-option-selected-color, var(--zn-input-color));
 }
 
-/* Mouse-hover and keyboard-current take priority over the selected background. */
-.option--hover:not(.option--disabled),
-.option--current,
-.option--current.option--disabled {
+.option--selected .option__label {
+  font-weight: var(--zn-menu-item-checked-font-weight, var(--zn-font-weight-semibold));
+}
+
+.option--hover:not(.option--disabled, .option--selected),
+.option--current:not(.option--selected) {
   background-color: var(--zn-menu-item-hover-background, var(--zn-color-primary-100));
   opacity: 1;
 }
@@ -64,8 +70,11 @@
   align-items: center;
   justify-content: center;
   visibility: hidden;
-  padding-inline-start: 0.375rem;
-  padding-inline-end: 0.375rem;
+  margin-inline-start: var(--zn-menu-item-icon-gap, var(--zn-spacing-small));
+}
+
+.option--singular .option__check {
+  transform: scale(var(--zn-menu-item-radio-check-scale, 0.75));
 }
 
 .option--selected .option__check {

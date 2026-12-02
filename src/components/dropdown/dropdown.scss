@@ -27,6 +27,13 @@
   margin: 4px var(--zn-dropdown-panel-inset, 10px) 6px;
 }
 
+// Menu items with variant="dropdown" sit as the panel's toggle and radio rows do
+:host([panel]) {
+  --zn-menu-item-padding: 0 var(--zn-dropdown-panel-inset, 10px);
+  --zn-menu-item-border-radius: var(--zn-border-radius-medium);
+  --zn-menu-item-hover-background: rgb(var(--zn-color-tab));
+}
+
 // Labels head the panel's sections on the same inset as its rows, each section after the first divided off
 :host([panel]) ::slotted(zn-menu-label) {
   --zn-menu-label-padding: 10px var(--zn-dropdown-panel-inset, 10px) 4px;

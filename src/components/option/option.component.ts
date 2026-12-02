@@ -132,7 +132,8 @@ export default class ZnOption extends ZincElement {
         <zn-icon
           part="checked-option-icon"
           class="option__check"
-          src="check_small"
+          src="check@lu"
+          size="18"
           aria-hidden="true"
         ></zn-icon>
       </div>

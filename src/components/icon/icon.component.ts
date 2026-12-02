@@ -96,8 +96,8 @@ export default class ZnIcon extends ZincElement {
   /** Size in pixels, or one of the avatar sizes `sm` (22), `md` (28), `lg` (40) and `xl` (56). */
   @property({
     reflect: true,
-    converter: {fromAttribute: (value: string | null) => namedSizes[value ?? ''] ?? (value === null ? 24 : Number(value))}
-  }) size: number = 24;
+    converter: {fromAttribute: (value: string | null) => namedSizes[value ?? ''] ?? (value === null ? 16 : Number(value))}
+  }) size: number = 16;
 
   @property({type: Boolean, reflect: true}) round = false;
   @property({type: Boolean, reflect: true}) tile = false;

@@ -305,6 +305,7 @@ html:root {
 
   // Links and other primary text use the guide's link blue, a step deeper than the fill.
   --zn-color-primary-fg: #064DD0;
+  --zn-navigation-selected-text: var(--zn-color-primary-800);
 
   --zn-overlay-background-color: rgba(13, 23, 56, 0.45);
 
@@ -501,8 +502,10 @@ html:root {
   --zn-menu-item-icon-gap: 10px;
   --zn-menu-item-icon-color: var(--zn-color-neutral-500);
   --zn-menu-divider-color: var(--zn-color-neutral-100);
-  --zn-option-selected-background: var(--zn-color-primary-50);
-  --zn-option-selected-color: var(--zn-color-primary-fg);
+  --zn-menu-item-checked-background: var(--zn-color-primary-100);
+  --zn-menu-item-checked-color: var(--zn-navigation-selected-text);
+  --zn-option-selected-background: var(--zn-menu-item-checked-background);
+  --zn-option-selected-color: var(--zn-menu-item-checked-color);
   --zn-opt-group-label-font-size: 11px;
   --zn-opt-group-gap: 4px;
 
@@ -876,6 +879,7 @@ html:root[m="dark"], html:root[t="dark"], html:root.theme-dark {
   --zn-dialog-footer-background: #25262D;
   --zn-skeleton-shimmer: rgba(255, 255, 255, 0.09);
   --zn-color-primary-fg: #92AEE8;
+  --zn-navigation-selected-text: var(--zn-color-primary-fg);
 
   // Info is sky in dark mode so it doesn't read as primary; the places that
   // borrow info for primary pin the primary blue instead.

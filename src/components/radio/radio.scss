@@ -323,9 +323,9 @@
   align-items: center;
   width: 100%;
   box-sizing: border-box;
-  min-height: 36px;
+  min-height: var(--zn-menu-item-min-height, var(--zn-input-height-medium));
   padding: 0 var(--zn-radio-menu-inset, 10px);
-  border-radius: 8px;
+  border-radius: var(--zn-border-radius-medium);
   transition: background-color 120ms ease;
 
   .radio__control {
@@ -334,8 +334,8 @@
 
   .radio__label {
     margin-inline-start: 0;
-    font-size: 13.5px;
-    font-weight: 400;
+    font-size: var(--zn-text-menu-link-font-size);
+    font-weight: var(--zn-text-menu-link-font-weight);
     color: var(--zn-input-label-color);
   }
 }

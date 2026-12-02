@@ -50,6 +50,8 @@ interface NavItem {
  *  Unset (`none`) by default, so the menu grows to fit its items unless a consumer sets this.
  * @cssproperty --zn-menu-min-width - Overrides the menu's resting width. Defaults to
  *  `--zn-size-spanel`, or 245px for `variant="shell"`.
+ * @cssproperty --zn-menu-input-group-padding - Padding around a slotted `zn-input-group`; set its inline
+ *  value to match `--zn-menu-item-padding`.
  */
 export default class ZnMenu extends ZincElement {
   static styles: CSSResultGroup = unsafeCSS(styles);

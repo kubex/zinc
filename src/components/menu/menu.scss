@@ -94,6 +94,13 @@ zn-confirm, ::slotted(zn-confirm) {
   display: contents;
 }
 
+// Fills the menu instead of sizing it; a zn-select's intrinsic width otherwise widens the whole menu.
+// Inline padding matches zn-menu-item and zn-menu-label so the controls line up with their content.
+::slotted(zn-input-group) {
+  contain: inline-size;
+  padding: var(--zn-menu-input-group-padding, var(--zn-spacing-2x-small) var(--zn-spacing-large) var(--zn-spacing-x-small));
+}
+
 ::slotted(zn-menu-item + zn-menu-item) {
   border-top: var(--zn-menu-item-divider, 1px solid rgb(var(--zn-border-color)));
 }

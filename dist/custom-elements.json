@@ -58,6 +58,48 @@
     },
     {
       "kind": "javascript-module",
+      "path": "components/action-bar/action-bar.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ZnActionBar",
+          "members": [
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            }
+          ],
+          "superclass": {
+            "name": "ZincElement",
+            "module": "/src/internal/zinc-element"
+          },
+          "summary": "Action bars put menus on the left and action buttons on the right.",
+          "tagNameWithoutPrefix": "action-bar",
+          "tagName": "zn-action-bar",
+          "customElement": true,
+          "jsDoc": "/**\n * @summary Action bars put menus on the left and action buttons on the right.\n * @documentation https://zinc.style/components/action-bar\n * @status experimental\n * @since 1.0\n */",
+          "documentation": "https://zinc.style/components/action-bar",
+          "status": "experimental",
+          "since": "1.0"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "ZnActionBar",
+            "module": "components/action-bar/action-bar.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "components/alert/alert.js",
       "declarations": [
         {
@@ -242,48 +284,6 @@
           "declaration": {
             "name": "ZnAlert",
             "module": "components/alert/alert.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "components/action-bar/action-bar.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "",
-          "name": "ZnActionBar",
-          "members": [
-            {
-              "kind": "field",
-              "name": "localize",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new LocalizeController(this)"
-            }
-          ],
-          "superclass": {
-            "name": "ZincElement",
-            "module": "/src/internal/zinc-element"
-          },
-          "summary": "Action bars put menus on the left and action buttons on the right.",
-          "tagNameWithoutPrefix": "action-bar",
-          "tagName": "zn-action-bar",
-          "customElement": true,
-          "jsDoc": "/**\n * @summary Action bars put menus on the left and action buttons on the right.\n * @documentation https://zinc.style/components/action-bar\n * @status experimental\n * @since 1.0\n */",
-          "documentation": "https://zinc.style/components/action-bar",
-          "status": "experimental",
-          "since": "1.0"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "ZnActionBar",
-            "module": "components/action-bar/action-bar.js"
           }
         }
       ]
@@ -30543,6 +30543,10 @@
             {
               "description": "Overrides the menu's resting width. Defaults to `--zn-size-spanel`, or 245px for `variant=\"shell\"`.",
               "name": "--zn-menu-min-width"
+            },
+            {
+              "description": "Padding around a slotted `zn-input-group`; set its inline value to match `--zn-menu-item-padding`.",
+              "name": "--zn-menu-input-group-padding"
             }
           ],
           "cssParts": [
@@ -30685,7 +30689,7 @@
           "tagNameWithoutPrefix": "menu",
           "tagName": "zn-menu",
           "customElement": true,
-          "jsDoc": "/**\n * @summary Menus give users a list of options to choose from.\n * @documentation https://zinc.style/components/menu\n * @status experimental\n * @since 1.0\n *\n *\n *\n * @slot - The default slot.\n *\n * @csspart base - The component's base wrapper.\n *\n * @cssproperty --zn-menu-max-height - Caps the menu's height and makes it scroll internally.\n *  Unset (`none`) by default, so the menu grows to fit its items unless a consumer sets this.\n * @cssproperty --zn-menu-min-width - Overrides the menu's resting width. Defaults to\n *  `--zn-size-spanel`, or 245px for `variant=\"shell\"`.\n */",
+          "jsDoc": "/**\n * @summary Menus give users a list of options to choose from.\n * @documentation https://zinc.style/components/menu\n * @status experimental\n * @since 1.0\n *\n *\n *\n * @slot - The default slot.\n *\n * @csspart base - The component's base wrapper.\n *\n * @cssproperty --zn-menu-max-height - Caps the menu's height and makes it scroll internally.\n *  Unset (`none`) by default, so the menu grows to fit its items unless a consumer sets this.\n * @cssproperty --zn-menu-min-width - Overrides the menu's resting width. Defaults to\n *  `--zn-size-spanel`, or 245px for `variant=\"shell\"`.\n * @cssproperty --zn-menu-input-group-padding - Padding around a slotted `zn-input-group`; set its inline\n *  value to match `--zn-menu-item-padding`.\n */",
           "documentation": "https://zinc.style/components/menu",
           "status": "experimental",
           "since": "1.0"
@@ -66347,7 +66351,7 @@
   "package": {
     "name": "@kubex/zinc",
     "description": "A collection of web components for building web applications based off of @shoelace-style/Shoelace",
-    "version": "2.0.58",
+    "version": "2.0.59",
     "author": "",
     "license": "MIT"
   }

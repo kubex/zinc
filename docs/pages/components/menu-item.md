@@ -57,7 +57,7 @@ of values, say. `stay-open-on-select` on the dropdown itself still covers every 
 ### Choosing One of Several
 
 `type="radio"` is a choice of one: choosing an item ticks it and unticks the menu's other radio items, and screen
-readers announce it as one of a set.
+readers announce it as one of a set. Unlike checkboxes, unchecked radio items keep no space for the tick.
 
 ```html:preview
 <zn-dropdown>

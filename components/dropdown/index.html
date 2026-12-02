@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="zn-cloak" lang="en" data-layout="component" data-zinc-version="2.0.59" data-build-id="1796214265630">
+<html class="zn-cloak" lang="en" data-layout="component" data-zinc-version="2.0.60" data-build-id="1796221814509">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -57,7 +57,7 @@
       <a class="topbar__logo" href="/">
         <img src="/assets/images/watermark.svg" alt="zinc" />
       </a>
-      <zn-badge class="sidebar-version">2.0.59</zn-badge>
+      <zn-badge class="sidebar-version">2.0.60</zn-badge>
 
       <button class="search-box" type="button" title="Press / to search" data-plugin="search">
         <zn-icon src="search" library="lucide" size="16"></zn-icon>
@@ -1604,10 +1604,10 @@
           <p>
             Add <code>panel</code> to draw the menu’s surface around non-menu content, for a dropdown of settings or
             other controls. The dropdown stays open while they are used, Tab moves through them, and Escape closes it.
-            Give its toggles and radio groups <code>menu</code> to draw them as menu rows. Set
-            <code>--zn-dropdown-panel-width</code>, <code>--zn-dropdown-panel-radius</code> and
-            <code>--zn-dropdown-panel-shadow</code> to change the surface. A plain icon-button trigger keeps its hover
-            fill while the panel is open.
+            Give its toggles and radio groups <code>menu</code>, and its menu items <code>variant="dropdown"</code>, to
+            draw them as menu rows. Set <code>--zn-dropdown-panel-width</code>,
+            <code>--zn-dropdown-panel-radius</code> and <code>--zn-dropdown-panel-shadow</code> to change the surface. A
+            plain icon-button trigger keeps its hover fill while the panel is open.
           </p>
           <div class="code-preview">
             <div class="code-preview__preview">
@@ -1623,10 +1623,12 @@
                   <zn-radio value="mine">Mine</zn-radio>
                 </zn-radio-group>
                 <zn-menu-label>Order</zn-menu-label>
-                <zn-radio-group name="order" value="default" menu="">
-                  <zn-radio value="default">Default</zn-radio>
-                  <zn-radio value="name">A–Z</zn-radio>
-                </zn-radio-group>
+                <div role="group" aria-label="Order">
+                  <zn-menu-item type="radio" value="default" variant="dropdown" checked-position="right" checked=""
+                    >Default</zn-menu-item
+                  >
+                  <zn-menu-item type="radio" value="name" variant="dropdown" checked-position="right">A–Z</zn-menu-item>
+                </div>
               </zn-dropdown>
 
               <div class="code-preview__resizer" aria-hidden="true"></div>
@@ -1646,10 +1648,10 @@
     <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-radio</span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>mine<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Mine<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-radio</span><span class="token punctuation">&gt;</span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-radio-group</span><span class="token punctuation">&gt;</span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-menu-label</span><span class="token punctuation">&gt;</span></span>Order<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-menu-label</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-radio-group</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>order<span class="token punctuation">"</span></span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>default<span class="token punctuation">"</span></span> <span class="token attr-name">menu</span><span class="token punctuation">&gt;</span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-radio</span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>default<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Default<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-radio</span><span class="token punctuation">&gt;</span></span>
-    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-radio</span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>name<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>A–Z<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-radio</span><span class="token punctuation">&gt;</span></span>
-  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-radio-group</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">role</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>group<span class="token punctuation">"</span></span> <span class="token attr-name">aria-label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Order<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-menu-item</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>radio<span class="token punctuation">"</span></span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>default<span class="token punctuation">"</span></span> <span class="token attr-name">variant</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>dropdown<span class="token punctuation">"</span></span> <span class="token attr-name">checked-position</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>right<span class="token punctuation">"</span></span> <span class="token attr-name">checked</span><span class="token punctuation">&gt;</span></span>Default<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-menu-item</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-menu-item</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>radio<span class="token punctuation">"</span></span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>name<span class="token punctuation">"</span></span> <span class="token attr-name">variant</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>dropdown<span class="token punctuation">"</span></span> <span class="token attr-name">checked-position</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>right<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>A–Z<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-menu-item</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-dropdown</span><span class="token punctuation">&gt;</span></span>
 </code><zn-copy-button class="copy-code-button" from="code-block-513"></zn-copy-button></pre>
               </div>

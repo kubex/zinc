@@ -211,7 +211,8 @@ Set `--zn-radio-scale-segment-height` and `--zn-radio-scale-segment-radius` on t
 
 Add `segmented` to draw the radios as a segmented control: one track of segments, each as wide as its label, with
 the checked one raised. Use it for a short set of exclusive options such as a view or a mode. Arrow keys move between
-segments.
+segments. Set `--zn-radio-group-segmented-width` to size the track and `--zn-radio-group-segment-width` to size each
+segment, such as `100%` and `1fr` for equal segments across the full width.
 
 ```html:preview
 <zn-radio-group name="count" label="Count" value="active" segmented>

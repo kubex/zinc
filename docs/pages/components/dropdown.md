@@ -309,7 +309,8 @@ Dropdowns can contain any content, not just menus. Use the default slot to add c
 
 Add `panel` to draw the menu's surface around non-menu content, for a dropdown of settings or other controls. The
 dropdown stays open while they are used, Tab moves through them, and Escape closes it. Give its toggles and radio
-groups `menu`, and its menu items `variant="dropdown"`, to draw them as menu rows. Set `--zn-dropdown-panel-width`, `--zn-dropdown-panel-radius` and
+groups `menu`, and its menu items `variant="dropdown"`, to draw them as menu rows. Segmented radio groups span the
+panel, their segments sharing its width equally. Set `--zn-dropdown-panel-width`, `--zn-dropdown-panel-radius` and
 `--zn-dropdown-panel-shadow` to change the surface. A plain icon-button trigger keeps its hover fill while the panel is
 open.
 

@@ -257,9 +257,9 @@
   bottom: 0;
   left: 0;
   clip-path: polygon(
-      var(--safe-triangle-cursor-x, 0) var(--safe-triangle-cursor-y, 0),
-      var(--safe-triangle-submenu-start-x, 0) var(--safe-triangle-submenu-start-y, 0),
-      var(--safe-triangle-submenu-end-x, 0) var(--safe-triangle-submenu-end-y, 0)
+    var(--safe-triangle-cursor-x, 0) var(--safe-triangle-cursor-y, 0),
+    var(--safe-triangle-submenu-start-x, 0) var(--safe-triangle-submenu-start-y, 0),
+    var(--safe-triangle-submenu-end-x, 0) var(--safe-triangle-submenu-end-y, 0)
   );
 }
 
@@ -324,6 +324,29 @@
 
 :host([role="menuitemradio"]:not([checked])) .menu-item .menu-item__check {
   display: none;
+}
+
+:host([role="menuitemradio"]:not(:first-child)), :host([role="menuitemcheckbox"]:not(:first-child)) {
+  margin-top: var(--zn-spacing-3x-small);
+}
+
+:host([role="menuitemradio"][checked]) {
+  --color: rgb(var(--zn-primary));
+  --hover-color: rgb(var(--zn-primary));
+  --hover-bg: rgba(var(--zn-primary), 0.08);
+  --zn-text-menu-link-font-weight: 600;
+}
+
+:host([role="menuitemradio"][checked]) .menu-item {
+  background-color: var(--hover-bg);
+}
+
+:host([role="menuitemradio"][checked]) .menu-item__suffix::slotted(*) {
+  color: rgb(var(--zn-primary));
+}
+
+:host([role="menuitemradio"]) .menu-item__check {
+  transform: scale(0.75);
 }
 
 .menu-item--checked .menu-item__check,

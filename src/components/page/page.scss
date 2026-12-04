@@ -40,6 +40,11 @@
   color: var(--zn-page-modal-description-color, var(--zn-text-subheading-color));
 }
 
+// The header's bottom padding gives up a base-gap, so the tabs take it back above themselves.
+:host([modal]) .page__header:not(.page__header--headless) zn-navbar.page__navbar {
+  padding-top: var(--zn-base-gap, 0);
+}
+
 // The content's own base-gap padding sets the space under the header, so a tighter gap pulls it up.
 :host([modal]) .page__tabs {
   margin-top: calc(var(--zn-page-modal-header-gap, var(--zn-base-gap)) - var(--zn-base-gap));

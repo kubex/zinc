@@ -670,6 +670,40 @@
       ]
     },
     {
+      "name": "zn-chart-switcher",
+      "description": "Shows one chart at a time from a set, picked by metric and by what the metric is broken down by, or the\nchart's data as a table.\n---\n\n\n### **Slots:**\n - _default_ - The charts. Each sets a `metric`, plus `by` when its metric is offered with more than one breakdown.\n\n### **CSS Parts:**\n - **base** - The panel holding the controls and charts.",
+      "attributes": [
+        { "name": "caption", "values": [] },
+        {
+          "name": "description",
+          "description": "Muted text beside the caption, such as the period the charts cover.",
+          "values": []
+        },
+        {
+          "name": "metric",
+          "description": "The metric shown, and the default before a stored choice exists. Falls back to the first chart's metric.",
+          "values": []
+        },
+        {
+          "name": "by",
+          "description": "The breakdown shown, kept across metrics that offer it. Falls back to the metric's first breakdown.",
+          "values": []
+        },
+        {
+          "name": "store-key",
+          "description": "Remembers the chosen metric and breakdown under this key, so they survive the switcher being re-rendered.",
+          "values": []
+        },
+        { "name": "local-storage", "values": [] }
+      ],
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://zinc.style/components/chart-switcher"
+        }
+      ]
+    },
+    {
       "name": "zn-chart",
       "description": "\n---\n\n\n### **Methods:**\n - **resetZoom()** - Shows the whole data set again after a drag has narrowed it.",
       "attributes": [
@@ -750,40 +784,6 @@
         {
           "name": "Documentation",
           "url": "https://zinc.style/components/chart"
-        }
-      ]
-    },
-    {
-      "name": "zn-chart-switcher",
-      "description": "Shows one chart at a time from a set, picked by metric and by what the metric is broken down by, or the\nchart's data as a table.\n---\n\n\n### **Slots:**\n - _default_ - The charts. Each sets a `metric`, plus `by` when its metric is offered with more than one breakdown.\n\n### **CSS Parts:**\n - **base** - The panel holding the controls and charts.",
-      "attributes": [
-        { "name": "caption", "values": [] },
-        {
-          "name": "description",
-          "description": "Muted text beside the caption, such as the period the charts cover.",
-          "values": []
-        },
-        {
-          "name": "metric",
-          "description": "The metric shown, and the default before a stored choice exists. Falls back to the first chart's metric.",
-          "values": []
-        },
-        {
-          "name": "by",
-          "description": "The breakdown shown, kept across metrics that offer it. Falls back to the metric's first breakdown.",
-          "values": []
-        },
-        {
-          "name": "store-key",
-          "description": "Remembers the chosen metric and breakdown under this key, so they survive the switcher being re-rendered.",
-          "values": []
-        },
-        { "name": "local-storage", "values": [] }
-      ],
-      "references": [
-        {
-          "name": "Documentation",
-          "url": "https://zinc.style/components/chart-switcher"
         }
       ]
     },

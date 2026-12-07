@@ -26,6 +26,7 @@ export function sanitizeHtml(source: string, keep: string[] = [], colors = false
     FORBID_CONTENTS: DROPPED,
     RETURN_DOM_FRAGMENT: true,
   });
+  if (!fragment) return '';
 
   const blocks = BLOCKS.filter(tag => !keep.includes(tag));
   fragment.querySelectorAll(blocks.join(',')).forEach(block => {

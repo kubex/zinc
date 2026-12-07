@@ -1904,7 +1904,9 @@ export default class ZnSelect extends ZincElement implements ZincFormControl {
 
   private toggleDisabled(target: HTMLInputElement, disabled: boolean) {
     const reset = () => {
-      if ('defaultValue' in target && typeof target.defaultValue !== 'undefined') {
+      if ('defaultChecked' in target && typeof target.defaultChecked === 'boolean') {
+        target.checked = target.defaultChecked;
+      } else if ('defaultValue' in target && typeof target.defaultValue !== 'undefined') {
         target.value = target.defaultValue;
       }
     }

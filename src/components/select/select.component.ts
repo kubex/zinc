@@ -105,6 +105,7 @@ export default class ZnSelect extends ZincElement implements ZincFormControl {
   @query('.select__display-input') displayInput: HTMLInputElement;
   @query('.select__value-input') valueInput: HTMLInputElement;
   @query('.select__listbox') listbox: HTMLSlotElement;
+  @query('.select__tags') tagsContainer: HTMLElement;
   @query('slot[name="prefix"]') prefixSlot: HTMLSlotElement;
 
   @state() private hasFocus = false;
@@ -113,6 +114,11 @@ export default class ZnSelect extends ZincElement implements ZincFormControl {
   @state() selectedOptions: ZnOption[] = [];
   @state() private valueHasChanged: boolean = false;
   @state() private checkboxPrefix = false;
+
+  /** How many tags fit on the closed select's single row; the rest fold into the "+n" chip. */
+  @state() private _fittingTags = Infinity;
+  private _fitRun = 0;
+  private readonly _resizeObserver = new ResizeObserver(() => this.fitTags());
 
   /** @internal - current search/filter text when search is enabled (lowercased for matching) */
   private _searchQuery = '';
@@ -267,7 +273,8 @@ export default class ZnSelect extends ZincElement implements ZincFormControl {
 
   /**
    * The maximum number of selected options to show when `multiple` is true. After the maximum, "+n" will be shown to
-   * indicate the number of additional items that are selected. Set to 0 to remove the limit.
+   * indicate the number of additional items that are selected. Set to 0 to remove the limit. While closed, tags that
+   * don't fit on one row also fold into "+n".
    */
   @property({attribute: 'max-options-visible', type: Number}) maxOptionsVisible = 3;
 
@@ -433,7 +440,10 @@ export default class ZnSelect extends ZincElement implements ZincFormControl {
     super.connectedCallback();
     this.addEventListener('zn-change', this.handleNavigate);
 
-    this.updateComplete.then(() => this.handleDefaultSlotChange());
+    this.updateComplete.then(() => {
+      this.handleDefaultSlotChange();
+      this._resizeObserver.observe(this.combobox);
+    });
 
     // Because this is a form control, it shouldn't be opened initially
     this.open = false;
@@ -449,6 +459,7 @@ export default class ZnSelect extends ZincElement implements ZincFormControl {
   disconnectedCallback() {
     super.disconnectedCallback();
     this.removeEventListener('zn-change', this.handleNavigate);
+    this._resizeObserver.disconnect();
     this._fetchAbortController?.abort();
     this._fetchAbortController = null;
     if (this._searchDebounceTimer !== null) {
@@ -1380,14 +1391,18 @@ export default class ZnSelect extends ZincElement implements ZincFormControl {
   }
 
   protected get tags() {
+    const limit = Math.min(
+      this.maxOptionsVisible > 0 ? this.maxOptionsVisible : Infinity,
+      this.open ? Infinity : this._fittingTags
+    );
     return this.selectedOptions.map((option, index) => {
-      if (index < this.maxOptionsVisible || this.maxOptionsVisible <= 0) {
+      if (index < limit) {
         const tag = this.getTag(option, index);
         return html`
           <div @zn-remove=${(e: ZnRemoveEvent) => this.handleTagRemove(e, option)}>
             ${typeof tag === 'string' ? unsafeHTML(tag) : tag}
           </div>`;
-      } else if (index === this.maxOptionsVisible) {
+      } else if (index === limit) {
         // Hit tag limit
         return html`
           <zn-chip>+${this.selectedOptions.length - index}</zn-chip>`;
@@ -1431,6 +1446,26 @@ export default class ZnSelect extends ZincElement implements ZincFormControl {
   protected updated(_changedProperties: PropertyValues) {
     super.updated(_changedProperties);
     this.updateOptGroupSeparators();
+    if (['selectedOptions', 'open', 'maxOptionsVisible'].some(p => _changedProperties.has(p))) {
+      this.fitTags();
+    }
+  }
+
+  /** Shows every tag, then drops one at a time until the closed row no longer overflows. */
+  private async fitTags() {
+    const run = ++this._fitRun;
+    await this.updateComplete;
+    if (run !== this._fitRun || !this.multiple) return;
+
+    this._fittingTags = Infinity;
+    await this.updateComplete;
+    const tags = this.tagsContainer;
+    while (run === this._fitRun && !this.open && tags && tags.scrollWidth > tags.clientWidth) {
+      const shown = Math.min(this._fittingTags, this.selectedOptions.length);
+      if (shown <= 1) return;
+      this._fittingTags = shown - 1;
+      await this.updateComplete;
+    }
   }
 
   protected firstUpdated(_changedProperties: PropertyValues) {

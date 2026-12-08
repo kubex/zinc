@@ -58,6 +58,48 @@
     },
     {
       "kind": "javascript-module",
+      "path": "components/action-bar/action-bar.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ZnActionBar",
+          "members": [
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            }
+          ],
+          "superclass": {
+            "name": "ZincElement",
+            "module": "/src/internal/zinc-element"
+          },
+          "summary": "Action bars put menus on the left and action buttons on the right.",
+          "tagNameWithoutPrefix": "action-bar",
+          "tagName": "zn-action-bar",
+          "customElement": true,
+          "jsDoc": "/**\n * @summary Action bars put menus on the left and action buttons on the right.\n * @documentation https://zinc.style/components/action-bar\n * @status experimental\n * @since 1.0\n */",
+          "documentation": "https://zinc.style/components/action-bar",
+          "status": "experimental",
+          "since": "1.0"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "ZnActionBar",
+            "module": "components/action-bar/action-bar.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "components/alert/alert.js",
       "declarations": [
         {
@@ -242,48 +284,6 @@
           "declaration": {
             "name": "ZnAlert",
             "module": "components/alert/alert.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "components/action-bar/action-bar.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "",
-          "name": "ZnActionBar",
-          "members": [
-            {
-              "kind": "field",
-              "name": "localize",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new LocalizeController(this)"
-            }
-          ],
-          "superclass": {
-            "name": "ZincElement",
-            "module": "/src/internal/zinc-element"
-          },
-          "summary": "Action bars put menus on the left and action buttons on the right.",
-          "tagNameWithoutPrefix": "action-bar",
-          "tagName": "zn-action-bar",
-          "customElement": true,
-          "jsDoc": "/**\n * @summary Action bars put menus on the left and action buttons on the right.\n * @documentation https://zinc.style/components/action-bar\n * @status experimental\n * @since 1.0\n */",
-          "documentation": "https://zinc.style/components/action-bar",
-          "status": "experimental",
-          "since": "1.0"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "ZnActionBar",
-            "module": "components/action-bar/action-bar.js"
           }
         }
       ]
@@ -4221,327 +4221,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "components/chart-switcher/chart-switcher.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "",
-          "name": "ZnChartSwitcher",
-          "cssParts": [
-            {
-              "description": "The panel holding the controls and charts.",
-              "name": "base"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The charts. Each sets a `metric`, plus `by` when its metric is offered with more than one breakdown.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "tableScrollbar",
-              "privacy": "protected",
-              "readonly": true,
-              "default": "new OverlayScrollbarController(this, () => this.renderRoot.querySelector<HTMLElement>('.table-wrap'))"
-            },
-            {
-              "kind": "field",
-              "name": "dependencies",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ 'zn-button': ZnButton, 'zn-dropdown': ZnDropdown, 'zn-icon': ZnIcon, 'zn-menu': ZnMenu, 'zn-menu-item': ZnMenuItem, 'zn-menu-label': ZnMenuLabel, 'zn-navbar': ZnNavbar, 'zn-panel': ZnPanel, 'zn-radio': ZnRadio, 'zn-radio-group': ZnRadioGroup, }"
-            },
-            {
-              "kind": "field",
-              "name": "caption",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "attribute": "caption"
-            },
-            {
-              "kind": "field",
-              "name": "description",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Muted text beside the caption, such as the period the charts cover.",
-              "attribute": "description"
-            },
-            {
-              "kind": "field",
-              "name": "metric",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The metric shown, and the default before a stored choice exists. Falls back to the first chart's metric.",
-              "attribute": "metric",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "by",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The breakdown shown, kept across metrics that offer it. Falls back to the metric's first breakdown.",
-              "attribute": "by",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "storeKey",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Remembers the chosen metric and breakdown under this key, so they survive the switcher being re-rendered.",
-              "attribute": "store-key"
-            },
-            {
-              "kind": "field",
-              "name": "localStorage",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "local-storage"
-            },
-            {
-              "kind": "field",
-              "name": "charts",
-              "type": {
-                "text": "HTMLElement[]"
-              },
-              "privacy": "private",
-              "default": "[]"
-            },
-            {
-              "kind": "field",
-              "name": "asTable",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false",
-              "description": "Shows the chart on show as a table of its values, for reading exact figures without hovering."
-            },
-            {
-              "kind": "field",
-              "name": "collapsed",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false",
-              "description": "Swaps the metric and breakdown controls for one menu when they don't fit the header."
-            },
-            {
-              "kind": "field",
-              "name": "store",
-              "type": {
-                "text": "Store | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "fitFrame",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
-            },
-            {
-              "kind": "method",
-              "name": "alignHeader",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "scheduleFit",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "fitControls",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "collectCharts",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "metrics",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "string[]"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "breakdowns",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "string[]"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "metric",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "select",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "metric",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "by",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "current",
-              "privacy": "private",
-              "description": "The metric and breakdown on show, after falling back from choices no chart offers."
-            },
-            {
-              "kind": "method",
-              "name": "renderTable",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "element",
-                  "type": {
-                    "text": "HTMLElement | undefined"
-                  }
-                }
-              ]
-            }
-          ],
-          "attributes": [
-            {
-              "name": "caption",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "fieldName": "caption"
-            },
-            {
-              "name": "description",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Muted text beside the caption, such as the period the charts cover.",
-              "fieldName": "description"
-            },
-            {
-              "name": "metric",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The metric shown, and the default before a stored choice exists. Falls back to the first chart's metric.",
-              "fieldName": "metric"
-            },
-            {
-              "name": "by",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The breakdown shown, kept across metrics that offer it. Falls back to the metric's first breakdown.",
-              "fieldName": "by"
-            },
-            {
-              "name": "store-key",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Remembers the chosen metric and breakdown under this key, so they survive the switcher being re-rendered.",
-              "fieldName": "storeKey"
-            },
-            {
-              "name": "local-storage",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "localStorage"
-            }
-          ],
-          "superclass": {
-            "name": "ZincElement",
-            "module": "/src/internal/zinc-element"
-          },
-          "summary": "Shows one chart at a time from a set, picked by metric and by what the metric is broken down by, or the\nchart's data as a table.",
-          "tagNameWithoutPrefix": "chart-switcher",
-          "tagName": "zn-chart-switcher",
-          "customElement": true,
-          "jsDoc": "/**\n * @summary Shows one chart at a time from a set, picked by metric and by what the metric is broken down by, or the\n * chart's data as a table.\n * @documentation https://zinc.style/components/chart-switcher\n * @status experimental\n * @since 2.0\n *\n * @dependency zn-button\n * @dependency zn-dropdown\n * @dependency zn-icon\n * @dependency zn-menu\n * @dependency zn-menu-item\n * @dependency zn-menu-label\n * @dependency zn-navbar\n * @dependency zn-panel\n * @dependency zn-radio\n * @dependency zn-radio-group\n *\n * @slot - The charts. Each sets a `metric`, plus `by` when its metric is offered with more than one breakdown.\n *\n * @csspart base - The panel holding the controls and charts.\n */",
-          "documentation": "https://zinc.style/components/chart-switcher",
-          "status": "experimental",
-          "since": "2.0",
-          "dependencies": [
-            "zn-button",
-            "zn-dropdown",
-            "zn-icon",
-            "zn-menu",
-            "zn-menu-item",
-            "zn-menu-label",
-            "zn-navbar",
-            "zn-panel",
-            "zn-radio",
-            "zn-radio-group"
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "ZnChartSwitcher",
-            "module": "components/chart-switcher/chart-switcher.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "components/chart/chart.js",
       "declarations": [
         {
@@ -5750,6 +5429,327 @@
           "declaration": {
             "name": "ZnChart",
             "module": "components/chart/chart.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/chart-switcher/chart-switcher.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ZnChartSwitcher",
+          "cssParts": [
+            {
+              "description": "The panel holding the controls and charts.",
+              "name": "base"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The charts. Each sets a `metric`, plus `by` when its metric is offered with more than one breakdown.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tableScrollbar",
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new OverlayScrollbarController(this, () => this.renderRoot.querySelector<HTMLElement>('.table-wrap'))"
+            },
+            {
+              "kind": "field",
+              "name": "dependencies",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ 'zn-button': ZnButton, 'zn-dropdown': ZnDropdown, 'zn-icon': ZnIcon, 'zn-menu': ZnMenu, 'zn-menu-item': ZnMenuItem, 'zn-menu-label': ZnMenuLabel, 'zn-navbar': ZnNavbar, 'zn-panel': ZnPanel, 'zn-radio': ZnRadio, 'zn-radio-group': ZnRadioGroup, }"
+            },
+            {
+              "kind": "field",
+              "name": "caption",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "caption"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Muted text beside the caption, such as the period the charts cover.",
+              "attribute": "description"
+            },
+            {
+              "kind": "field",
+              "name": "metric",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The metric shown, and the default before a stored choice exists. Falls back to the first chart's metric.",
+              "attribute": "metric",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "by",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The breakdown shown, kept across metrics that offer it. Falls back to the metric's first breakdown.",
+              "attribute": "by",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "storeKey",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Remembers the chosen metric and breakdown under this key, so they survive the switcher being re-rendered.",
+              "attribute": "store-key"
+            },
+            {
+              "kind": "field",
+              "name": "localStorage",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "local-storage"
+            },
+            {
+              "kind": "field",
+              "name": "charts",
+              "type": {
+                "text": "HTMLElement[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "asTable",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Shows the chart on show as a table of its values, for reading exact figures without hovering."
+            },
+            {
+              "kind": "field",
+              "name": "collapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Swaps the metric and breakdown controls for one menu when they don't fit the header."
+            },
+            {
+              "kind": "field",
+              "name": "store",
+              "type": {
+                "text": "Store | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "fitFrame",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "method",
+              "name": "alignHeader",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "scheduleFit",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "fitControls",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "collectCharts",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "metrics",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string[]"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "breakdowns",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string[]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "metric",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "metric",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "by",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "current",
+              "privacy": "private",
+              "description": "The metric and breakdown on show, after falling back from choices no chart offers."
+            },
+            {
+              "kind": "method",
+              "name": "renderTable",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "element",
+                  "type": {
+                    "text": "HTMLElement | undefined"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "caption",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "caption"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Muted text beside the caption, such as the period the charts cover.",
+              "fieldName": "description"
+            },
+            {
+              "name": "metric",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The metric shown, and the default before a stored choice exists. Falls back to the first chart's metric.",
+              "fieldName": "metric"
+            },
+            {
+              "name": "by",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The breakdown shown, kept across metrics that offer it. Falls back to the metric's first breakdown.",
+              "fieldName": "by"
+            },
+            {
+              "name": "store-key",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Remembers the chosen metric and breakdown under this key, so they survive the switcher being re-rendered.",
+              "fieldName": "storeKey"
+            },
+            {
+              "name": "local-storage",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "localStorage"
+            }
+          ],
+          "superclass": {
+            "name": "ZincElement",
+            "module": "/src/internal/zinc-element"
+          },
+          "summary": "Shows one chart at a time from a set, picked by metric and by what the metric is broken down by, or the\nchart's data as a table.",
+          "tagNameWithoutPrefix": "chart-switcher",
+          "tagName": "zn-chart-switcher",
+          "customElement": true,
+          "jsDoc": "/**\n * @summary Shows one chart at a time from a set, picked by metric and by what the metric is broken down by, or the\n * chart's data as a table.\n * @documentation https://zinc.style/components/chart-switcher\n * @status experimental\n * @since 2.0\n *\n * @dependency zn-button\n * @dependency zn-dropdown\n * @dependency zn-icon\n * @dependency zn-menu\n * @dependency zn-menu-item\n * @dependency zn-menu-label\n * @dependency zn-navbar\n * @dependency zn-panel\n * @dependency zn-radio\n * @dependency zn-radio-group\n *\n * @slot - The charts. Each sets a `metric`, plus `by` when its metric is offered with more than one breakdown.\n *\n * @csspart base - The panel holding the controls and charts.\n */",
+          "documentation": "https://zinc.style/components/chart-switcher",
+          "status": "experimental",
+          "since": "2.0",
+          "dependencies": [
+            "zn-button",
+            "zn-dropdown",
+            "zn-icon",
+            "zn-menu",
+            "zn-menu-item",
+            "zn-menu-label",
+            "zn-navbar",
+            "zn-panel",
+            "zn-radio",
+            "zn-radio-group"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "ZnChartSwitcher",
+            "module": "components/chart-switcher/chart-switcher.js"
           }
         }
       ]
@@ -19964,6 +19964,22 @@
           "kind": "class",
           "description": "",
           "name": "ZnFilterContainer",
+          "cssProperties": [
+            {
+              "description": "How far below the top of the scroll container a `sticky` filter pins. Defaults to 0.",
+              "name": "--zn-filter-container-sticky-top"
+            },
+            {
+              "description": "The gap above a `sticky` filter, which its band covers so the input does not shift as it sticks. Defaults to the enclosing zn-sp's padding.",
+              "name": "--zn-filter-container-sticky-inset"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The band holding the filter input, which is what sticks when `sticky` is set.",
+              "name": "bar"
+            }
+          ],
           "slots": [
             {
               "description": "The default slot.",
@@ -19979,6 +19995,17 @@
               },
               "default": "'filter'",
               "attribute": "attr"
+            },
+            {
+              "kind": "field",
+              "name": "sticky",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Pins the filter input to the top of the scroll container while the items scroll beneath it.",
+              "attribute": "sticky",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -20024,6 +20051,15 @@
               },
               "default": "'filter'",
               "fieldName": "attr"
+            },
+            {
+              "name": "sticky",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Pins the filter input to the top of the scroll container while the items scroll beneath it.",
+              "fieldName": "sticky"
             }
           ],
           "superclass": {
@@ -20034,7 +20070,7 @@
           "tagNameWithoutPrefix": "filter-container",
           "tagName": "zn-filter-container",
           "customElement": true,
-          "jsDoc": "/**\n * @summary Filter containers show a search input that hides children whose `data-filter` does not match.\n * @documentation https://zinc.style/components/filter-container\n * @status experimental\n * @since 1.0\n *\n * @slot - The default slot.\n */",
+          "jsDoc": "/**\n * @summary Filter containers show a search input that hides children whose `data-filter` does not match.\n * @documentation https://zinc.style/components/filter-container\n * @status experimental\n * @since 1.0\n *\n * @slot - The default slot.\n *\n * @csspart bar - The band holding the filter input, which is what sticks when `sticky` is set.\n *\n * @cssproperty --zn-filter-container-sticky-top - How far below the top of the scroll container a `sticky` filter\n * pins. Defaults to 0.\n * @cssproperty --zn-filter-container-sticky-inset - The gap above a `sticky` filter, which its band covers so the input\n * does not shift as it sticks. Defaults to the enclosing zn-sp's padding.\n */",
           "documentation": "https://zinc.style/components/filter-container",
           "status": "experimental",
           "since": "1.0"
@@ -50904,6 +50940,13 @@
             },
             {
               "kind": "field",
+              "name": "tagsContainer",
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "kind": "field",
               "name": "prefixSlot",
               "type": {
                 "text": "HTMLSlotElement"
@@ -50958,6 +51001,29 @@
               },
               "privacy": "private",
               "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "_fittingTags",
+              "privacy": "private",
+              "default": "Infinity",
+              "description": "How many tags fit on the closed select's single row; the rest fold into the \"+n\" chip."
+            },
+            {
+              "kind": "field",
+              "name": "_fitRun",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "_resizeObserver",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ResizeObserver(() => this.fitTags())"
             },
             {
               "kind": "field",
@@ -51072,7 +51138,7 @@
                 "text": "number"
               },
               "default": "3",
-              "description": "The maximum number of selected options to show when `multiple` is true. After the maximum, \"+n\" will be shown to\nindicate the number of additional items that are selected. Set to 0 to remove the limit.",
+              "description": "The maximum number of selected options to show when `multiple` is true. After the maximum, \"+n\" will be shown to\nindicate the number of additional items that are selected. Set to 0 to remove the limit. While closed, tags that\ndon't fit on one row also fold into \"+n\".",
               "attribute": "max-options-visible"
             },
             {
@@ -51761,6 +51827,12 @@
             },
             {
               "kind": "method",
+              "name": "fitTags",
+              "privacy": "private",
+              "description": "Shows every tag, then drops one at a time until the closed row no longer overflows."
+            },
+            {
+              "kind": "method",
               "name": "handleDisabledChange"
             },
             {
@@ -52136,7 +52208,7 @@
                 "text": "number"
               },
               "default": "3",
-              "description": "The maximum number of selected options to show when `multiple` is true. After the maximum, \"+n\" will be shown to\nindicate the number of additional items that are selected. Set to 0 to remove the limit.",
+              "description": "The maximum number of selected options to show when `multiple` is true. After the maximum, \"+n\" will be shown to\nindicate the number of additional items that are selected. Set to 0 to remove the limit. While closed, tags that\ndon't fit on one row also fold into \"+n\".",
               "fieldName": "maxOptionsVisible"
             },
             {
@@ -65932,6 +66004,129 @@
     },
     {
       "kind": "javascript-module",
+      "path": "components/well/well.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ZnWell",
+          "slots": [
+            {
+              "description": "The default slot.",
+              "name": ""
+            },
+            {
+              "description": "Content displayed on the right hand side of the well.",
+              "name": "action"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "inline",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "inline",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pre",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders the default slot inside a `pre` element, preserving whitespace using a monospace font.",
+              "attribute": "pre",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "breakLong",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Breaks long unbroken words, so they wrap instead of forcing the well wider.",
+              "attribute": "break-long",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hasSlotController",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, '[default]', 'action')"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "icon"
+            },
+            {
+              "name": "inline",
+              "type": {
+                "text": "boolean"
+              },
+              "fieldName": "inline"
+            },
+            {
+              "name": "pre",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders the default slot inside a `pre` element, preserving whitespace using a monospace font.",
+              "fieldName": "pre"
+            },
+            {
+              "name": "break-long",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Breaks long unbroken words, so they wrap instead of forcing the well wider.",
+              "fieldName": "breakLong"
+            }
+          ],
+          "superclass": {
+            "name": "ZincElement",
+            "module": "/src/internal/zinc-element"
+          },
+          "summary": "Wells display informational content in a subtle, contained box.",
+          "tagNameWithoutPrefix": "well",
+          "tagName": "zn-well",
+          "customElement": true,
+          "jsDoc": "/**\n * @summary Wells display informational content in a subtle, contained box.\n * @documentation https://zinc.style/components/well\n * @status experimental\n * @since 1.0\n *\n * @slot - The default slot.\n * @slot action - Content displayed on the right hand side of the well.\n */",
+          "documentation": "https://zinc.style/components/well",
+          "status": "experimental",
+          "since": "1.0"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "ZnWell",
+            "module": "components/well/well.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "components/vertical-stepper/vertical-stepper.js",
       "declarations": [
         {
@@ -66223,135 +66418,12 @@
           }
         }
       ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "components/well/well.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "",
-          "name": "ZnWell",
-          "slots": [
-            {
-              "description": "The default slot.",
-              "name": ""
-            },
-            {
-              "description": "Content displayed on the right hand side of the well.",
-              "name": "action"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "icon",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "attribute": "icon"
-            },
-            {
-              "kind": "field",
-              "name": "inline",
-              "type": {
-                "text": "boolean"
-              },
-              "attribute": "inline",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "pre",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Renders the default slot inside a `pre` element, preserving whitespace using a monospace font.",
-              "attribute": "pre",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "breakLong",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Breaks long unbroken words, so they wrap instead of forcing the well wider.",
-              "attribute": "break-long",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "hasSlotController",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new HasSlotController(this, '[default]', 'action')"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "icon",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "fieldName": "icon"
-            },
-            {
-              "name": "inline",
-              "type": {
-                "text": "boolean"
-              },
-              "fieldName": "inline"
-            },
-            {
-              "name": "pre",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Renders the default slot inside a `pre` element, preserving whitespace using a monospace font.",
-              "fieldName": "pre"
-            },
-            {
-              "name": "break-long",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Breaks long unbroken words, so they wrap instead of forcing the well wider.",
-              "fieldName": "breakLong"
-            }
-          ],
-          "superclass": {
-            "name": "ZincElement",
-            "module": "/src/internal/zinc-element"
-          },
-          "summary": "Wells display informational content in a subtle, contained box.",
-          "tagNameWithoutPrefix": "well",
-          "tagName": "zn-well",
-          "customElement": true,
-          "jsDoc": "/**\n * @summary Wells display informational content in a subtle, contained box.\n * @documentation https://zinc.style/components/well\n * @status experimental\n * @since 1.0\n *\n * @slot - The default slot.\n * @slot action - Content displayed on the right hand side of the well.\n */",
-          "documentation": "https://zinc.style/components/well",
-          "status": "experimental",
-          "since": "1.0"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "ZnWell",
-            "module": "components/well/well.js"
-          }
-        }
-      ]
     }
   ],
   "package": {
     "name": "@kubex/zinc",
     "description": "A collection of web components for building web applications based off of @shoelace-style/Shoelace",
-    "version": "2.0.63",
+    "version": "2.0.64",
     "author": "",
     "license": "MIT"
   }

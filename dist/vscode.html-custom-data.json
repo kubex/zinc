@@ -14,6 +14,17 @@
       ]
     },
     {
+      "name": "zn-action-bar",
+      "description": "Action bars put menus on the left and action buttons on the right.\n---\n",
+      "attributes": [],
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://zinc.style/components/action-bar"
+        }
+      ]
+    },
+    {
       "name": "zn-alert",
       "description": "Alerts display important messages inline or as toast notifications.\n---\n\n\n### **Slots:**\n - _default_ - The default slot.",
       "attributes": [
@@ -57,17 +68,6 @@
         {
           "name": "Documentation",
           "url": "https://zinc.style/components/alert"
-        }
-      ]
-    },
-    {
-      "name": "zn-action-bar",
-      "description": "Action bars put menus on the left and action buttons on the right.\n---\n",
-      "attributes": [],
-      "references": [
-        {
-          "name": "Documentation",
-          "url": "https://zinc.style/components/action-bar"
         }
       ]
     },
@@ -670,40 +670,6 @@
       ]
     },
     {
-      "name": "zn-chart-switcher",
-      "description": "Shows one chart at a time from a set, picked by metric and by what the metric is broken down by, or the\nchart's data as a table.\n---\n\n\n### **Slots:**\n - _default_ - The charts. Each sets a `metric`, plus `by` when its metric is offered with more than one breakdown.\n\n### **CSS Parts:**\n - **base** - The panel holding the controls and charts.",
-      "attributes": [
-        { "name": "caption", "values": [] },
-        {
-          "name": "description",
-          "description": "Muted text beside the caption, such as the period the charts cover.",
-          "values": []
-        },
-        {
-          "name": "metric",
-          "description": "The metric shown, and the default before a stored choice exists. Falls back to the first chart's metric.",
-          "values": []
-        },
-        {
-          "name": "by",
-          "description": "The breakdown shown, kept across metrics that offer it. Falls back to the metric's first breakdown.",
-          "values": []
-        },
-        {
-          "name": "store-key",
-          "description": "Remembers the chosen metric and breakdown under this key, so they survive the switcher being re-rendered.",
-          "values": []
-        },
-        { "name": "local-storage", "values": [] }
-      ],
-      "references": [
-        {
-          "name": "Documentation",
-          "url": "https://zinc.style/components/chart-switcher"
-        }
-      ]
-    },
-    {
       "name": "zn-chart",
       "description": "\n---\n\n\n### **Methods:**\n - **resetZoom()** - Shows the whole data set again after a drag has narrowed it.",
       "attributes": [
@@ -784,6 +750,40 @@
         {
           "name": "Documentation",
           "url": "https://zinc.style/components/chart"
+        }
+      ]
+    },
+    {
+      "name": "zn-chart-switcher",
+      "description": "Shows one chart at a time from a set, picked by metric and by what the metric is broken down by, or the\nchart's data as a table.\n---\n\n\n### **Slots:**\n - _default_ - The charts. Each sets a `metric`, plus `by` when its metric is offered with more than one breakdown.\n\n### **CSS Parts:**\n - **base** - The panel holding the controls and charts.",
+      "attributes": [
+        { "name": "caption", "values": [] },
+        {
+          "name": "description",
+          "description": "Muted text beside the caption, such as the period the charts cover.",
+          "values": []
+        },
+        {
+          "name": "metric",
+          "description": "The metric shown, and the default before a stored choice exists. Falls back to the first chart's metric.",
+          "values": []
+        },
+        {
+          "name": "by",
+          "description": "The breakdown shown, kept across metrics that offer it. Falls back to the metric's first breakdown.",
+          "values": []
+        },
+        {
+          "name": "store-key",
+          "description": "Remembers the chosen metric and breakdown under this key, so they survive the switcher being re-rendered.",
+          "values": []
+        },
+        { "name": "local-storage", "values": [] }
+      ],
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://zinc.style/components/chart-switcher"
         }
       ]
     },
@@ -2385,8 +2385,15 @@
     },
     {
       "name": "zn-filter-container",
-      "description": "Filter containers show a search input that hides children whose `data-filter` does not match.\n---\n\n\n### **Slots:**\n - _default_ - The default slot.",
-      "attributes": [{ "name": "attr", "values": [] }],
+      "description": "Filter containers show a search input that hides children whose `data-filter` does not match.\n---\n\n\n### **Slots:**\n - _default_ - The default slot.\n\n### **CSS Properties:**\n - **--zn-filter-container-sticky-top** - How far below the top of the scroll container a `sticky` filter pins. Defaults to 0. _(default: undefined)_\n- **--zn-filter-container-sticky-inset** - The gap above a `sticky` filter, which its band covers so the input does not shift as it sticks. Defaults to the enclosing zn-sp's padding. _(default: undefined)_\n\n### **CSS Parts:**\n - **bar** - The band holding the filter input, which is what sticks when `sticky` is set.",
+      "attributes": [
+        { "name": "attr", "values": [] },
+        {
+          "name": "sticky",
+          "description": "Pins the filter input to the top of the scroll container while the items scroll beneath it.",
+          "values": []
+        }
+      ],
       "references": [
         {
           "name": "Documentation",
@@ -5146,7 +5153,7 @@
         },
         {
           "name": "max-options-visible",
-          "description": "The maximum number of selected options to show when `multiple` is true. After the maximum, \"+n\" will be shown to\nindicate the number of additional items that are selected. Set to 0 to remove the limit.",
+          "description": "The maximum number of selected options to show when `multiple` is true. After the maximum, \"+n\" will be shown to\nindicate the number of additional items that are selected. Set to 0 to remove the limit. While closed, tags that\ndon't fit on one row also fold into \"+n\".",
           "values": []
         },
         {
@@ -6966,6 +6973,27 @@
       ]
     },
     {
+      "name": "zn-well",
+      "description": "Wells display informational content in a subtle, contained box.\n---\n\n\n### **Slots:**\n - _default_ - The default slot.\n- **action** - Content displayed on the right hand side of the well.",
+      "attributes": [
+        { "name": "icon", "values": [] },
+        { "name": "inline", "values": [] },
+        {
+          "name": "pre",
+          "description": "Renders the default slot inside a `pre` element, preserving whitespace using a monospace font.",
+          "values": []
+        },
+        {
+          "name": "break-long",
+          "description": "Breaks long unbroken words, so they wrap instead of forcing the well wider.",
+          "values": []
+        }
+      ],
+      "references": [
+        { "name": "Documentation", "url": "https://zinc.style/components/well" }
+      ]
+    },
+    {
       "name": "zn-vertical-stepper",
       "description": "Vertical steppers display a sequence of steps in a vertical layout with descriptions and optional icons.\n---\n\n\n### **Slots:**\n - _default_ - Content below the caption and description, such as metadata or chips. Sub-steps wrapped in one element here render in a panel.\n- **icon** - Optional slot for adding an icon or indicator before the step content.\n- **suffix** - Inline content after the caption and description, such as status chips.\n- **actions** - Controls aligned to the end of the step.\n\n### **CSS Parts:**\n - **vs** - The main container for the vertical stepper.\n- **vs__left** - The left section containing the icon and connecting line.\n- **vs__icon** - The icon container.\n- **vs__line** - The vertical connecting line between steps.\n- **vs__right** - The right section containing caption and description text.\n- **vs__caption** - The caption/title text element.\n- **vs__description** - The description text element.\n- **vs__content** - The container for the default slot.\n- **vs__actions** - The container for the actions slot.",
       "attributes": [
@@ -7025,27 +7053,6 @@
           "name": "Documentation",
           "url": "https://zinc.style/components/vertical-stepper"
         }
-      ]
-    },
-    {
-      "name": "zn-well",
-      "description": "Wells display informational content in a subtle, contained box.\n---\n\n\n### **Slots:**\n - _default_ - The default slot.\n- **action** - Content displayed on the right hand side of the well.",
-      "attributes": [
-        { "name": "icon", "values": [] },
-        { "name": "inline", "values": [] },
-        {
-          "name": "pre",
-          "description": "Renders the default slot inside a `pre` element, preserving whitespace using a monospace font.",
-          "values": []
-        },
-        {
-          "name": "break-long",
-          "description": "Breaks long unbroken words, so they wrap instead of forcing the well wider.",
-          "values": []
-        }
-      ],
-      "references": [
-        { "name": "Documentation", "url": "https://zinc.style/components/well" }
       ]
     }
   ]

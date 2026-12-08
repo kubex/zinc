@@ -3367,6 +3367,7 @@ declare module "components/select/select.component" {
         displayInput: HTMLInputElement;
         valueInput: HTMLInputElement;
         listbox: HTMLSlotElement;
+        tagsContainer: HTMLElement;
         prefixSlot: HTMLSlotElement;
         private hasFocus;
         displayLabel: string;
@@ -3374,6 +3375,10 @@ declare module "components/select/select.component" {
         selectedOptions: ZnOption[];
         private valueHasChanged;
         private checkboxPrefix;
+        /** How many tags fit on the closed select's single row; the rest fold into the "+n" chip. */
+        private _fittingTags;
+        private _fitRun;
+        private readonly _resizeObserver;
         /** @internal - current search/filter text when search is enabled (lowercased for matching) */
         private _searchQuery;
         /** @internal - raw display value of the search input (preserves case for the input field). Reactive so the
@@ -3438,7 +3443,8 @@ declare module "components/select/select.component" {
         maxOptions: number;
         /**
          * The maximum number of selected options to show when `multiple` is true. After the maximum, "+n" will be shown to
-         * indicate the number of additional items that are selected. Set to 0 to remove the limit.
+         * indicate the number of additional items that are selected. Set to 0 to remove the limit. While closed, tags that
+         * don't fit on one row also fold into "+n".
          */
         maxOptionsVisible: number;
         /** Disables the select control. */
@@ -3626,6 +3632,8 @@ declare module "components/select/select.component" {
         private _renderSelectedRemoteItems;
         private handleInvalid;
         protected updated(_changedProperties: PropertyValues): void;
+        /** Shows every tag, then drops one at a time until the closed row no longer overflows. */
+        private fitTags;
         protected firstUpdated(_changedProperties: PropertyValues): void;
         handleDisabledChange(): void;
         handleSrcChange(): void;
@@ -11121,10 +11129,19 @@ declare module "components/filter-container/filter-container.component" {
      * @since 1.0
      *
      * @slot - The default slot.
+     *
+     * @csspart bar - The band holding the filter input, which is what sticks when `sticky` is set.
+     *
+     * @cssproperty --zn-filter-container-sticky-top - How far below the top of the scroll container a `sticky` filter
+     * pins. Defaults to 0.
+     * @cssproperty --zn-filter-container-sticky-inset - The gap above a `sticky` filter, which its band covers so the input
+     * does not shift as it sticks. Defaults to the enclosing zn-sp's padding.
      */
     export default class ZnFilterContainer extends ZincElement {
         static styles: CSSResultGroup;
         attr: string;
+        /** Pins the filter input to the top of the scroll container while the items scroll beneath it. */
+        sticky: boolean;
         private _filterFrame;
         handleSearchChange(event: Event): void;
         disconnectedCallback(): void;

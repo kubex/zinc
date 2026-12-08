@@ -71,9 +71,10 @@ describe('<zn-toggle>', () => {
   });
 
   it('keeps a right-hand label beside the switch', async () => {
-    const el = await fixture<HTMLElement>(html`<zn-toggle label="Short" label-position="right"></zn-toggle>`);
-    const label = el.shadowRoot!.querySelector('label')!;
-    expect(getComputedStyle(label).justifyContent).to.equal('flex-end');
+    const el = await fixture<HTMLElement>(html`<zn-toggle label="Short" label-position="right" style="width: 400px"></zn-toggle>`);
+    const toggle = el.shadowRoot!.querySelector('.switch__input-wrapper')!.getBoundingClientRect();
+    const text = el.shadowRoot!.querySelector('.switch__label-wrapper')!.getBoundingClientRect();
+    expect(text.left - toggle.right).to.be.within(0, 8);
   });
 
   it('makes the whole menu row the toggle, label first and switch at the end', async () => {

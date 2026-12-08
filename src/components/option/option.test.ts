@@ -9,7 +9,7 @@ describe('<zn-option>', () => {
     expect(el).to.exist;
   });
 
-  it('prioritises the hover/current highlight over the selected background', async () => {
+  it('keeps the selected fill through hover and keyboard focus', async () => {
     // Inject the palette so the computed colors resolve deterministically in the test environment.
     const el = await fixture<ZnOption>(html`
       <zn-option
@@ -22,19 +22,25 @@ describe('<zn-option>', () => {
     await el.updateComplete;
 
     const base = el.shadowRoot!.querySelector<HTMLElement>('.option')!;
-
-    // Selected only → the selected background
     expect(getComputedStyle(base).backgroundColor).to.equal('rgb(40, 50, 60)');
 
-    // Keyboard-current + selected → the highlight must win over selected
     el.current = true;
     await el.updateComplete;
-    expect(getComputedStyle(base).backgroundColor, 'current should win over selected').to.equal('rgb(10, 20, 30)');
+    expect(getComputedStyle(base).backgroundColor, 'current').to.equal('rgb(40, 50, 60)');
 
-    // Mouse-hover + selected → the highlight must win over selected
     el.current = false;
     el.hasHover = true;
     await el.updateComplete;
-    expect(getComputedStyle(base).backgroundColor, 'hover should win over selected').to.equal('rgb(10, 20, 30)');
+    expect(getComputedStyle(base).backgroundColor, 'hover').to.equal('rgb(40, 50, 60)');
+  });
+
+  it('highlights an unselected option on hover', async () => {
+    const el = await fixture<ZnOption>(html`
+      <zn-option value="a" style="--zn-color-primary-100: rgb(10, 20, 30);">A</zn-option>
+    `);
+    el.hasHover = true;
+    await el.updateComplete;
+    const base = el.shadowRoot!.querySelector<HTMLElement>('.option')!;
+    expect(getComputedStyle(base).backgroundColor).to.equal('rgb(10, 20, 30)');
   });
 });

@@ -3,3 +3,52 @@
 :host {
   display: block;
 }
+
+.filter-container__bar {
+  margin-bottom: var(--zn-spacing-small);
+
+  zn-input {
+    display: block;
+  }
+}
+
+// Its own stacking context lifts the bar above the panels it filters but keeps the whole container below a sticky
+// page header, whose bottom edge can overlap the scroll container.
+:host([sticky]) {
+  position: relative;
+  z-index: 0;
+}
+
+:host([sticky]) .filter-container__bar {
+  --filter-container-background: var(--zn-page-content-background, var(--zn-body));
+  position: sticky;
+  top: var(--zn-filter-container-sticky-top, 0);
+  // Above zn-panel's own z-index of 1, which would otherwise paint the panels it filters over it
+  z-index: 2;
+  // The band reaches up over the gap above the input so it already rests on the sticky line and never shifts
+  --filter-container-inset: var(--zn-filter-container-sticky-inset, var(--zn-sp-padding, 0px));
+  margin-top: calc(-1 * var(--filter-container-inset));
+  padding-top: var(--filter-container-inset);
+  background-color: rgb(var(--filter-container-background));
+
+  // A scroll container's padding sits above the sticky line, so the band reaches up to cover it
+  &::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 100%;
+    height: var(--zn-spacing-small);
+    background-color: rgb(var(--filter-container-background));
+  }
+
+  // Items fade out as they scroll under the bar rather than meeting a hard edge
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    height: var(--zn-spacing-small);
+    background: linear-gradient(rgb(var(--filter-container-background)), rgba(var(--filter-container-background), 0));
+    pointer-events: none;
+  }
+}

@@ -11,11 +11,21 @@ import styles from './filter-container.scss';
  * @since 1.0
  *
  * @slot - The default slot.
+ *
+ * @csspart bar - The band holding the filter input, which is what sticks when `sticky` is set.
+ *
+ * @cssproperty --zn-filter-container-sticky-top - How far below the top of the scroll container a `sticky` filter
+ * pins. Defaults to 0.
+ * @cssproperty --zn-filter-container-sticky-inset - The gap above a `sticky` filter, which its band covers so the input
+ * does not shift as it sticks. Defaults to the enclosing zn-sp's padding.
  */
 export default class ZnFilterContainer extends ZincElement {
   static styles: CSSResultGroup = unsafeCSS(styles);
 
   @property() attr = 'filter';
+
+  /** Pins the filter input to the top of the scroll container while the items scroll beneath it. */
+  @property({type: Boolean, reflect: true}) sticky = false;
 
   private _filterFrame = 0;
 
@@ -70,10 +80,11 @@ export default class ZnFilterContainer extends ZincElement {
 
   render() {
     return html`
-      <zn-input placeholder="Filter" clearable type="search" @zn-input=${this.handleSearchChange}
-                style="margin-bottom: var(--zn-spacing-small)">
-        <zn-icon src="search" slot="prefix"></zn-icon>
-      </zn-input>
+      <div class="filter-container__bar" part="bar">
+        <zn-input placeholder="Filter" clearable type="search" @zn-input=${this.handleSearchChange}>
+          <zn-icon src="search@lu" slot="prefix"></zn-icon>
+        </zn-input>
+      </div>
       <slot></slot> `;
   }
 }

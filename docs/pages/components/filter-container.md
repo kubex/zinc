@@ -161,6 +161,27 @@ Use a custom attribute name for filtering by setting the `attr` property.
 </zn-filter-container>
 ```
 
+### Sticky Filter
+
+Add `sticky` to keep the input in view while a long list scrolls beneath it. It pins to the top of the nearest
+scroll container; set `--zn-filter-container-sticky-top` to pin it lower.
+
+```html:preview
+<div style="height: 200px; overflow: auto;">
+  <zn-filter-container sticky>
+    <zn-sp flush>
+      <zn-checkbox data-filter="charge.amount">charge.amount</zn-checkbox>
+      <zn-checkbox data-filter="charge.country">charge.country</zn-checkbox>
+      <zn-checkbox data-filter="charge.currency">charge.currency</zn-checkbox>
+      <zn-checkbox data-filter="charge.environment">charge.environment</zn-checkbox>
+      <zn-checkbox data-filter="charge.id">charge.id</zn-checkbox>
+      <zn-checkbox data-filter="method.type">method.type</zn-checkbox>
+      <zn-checkbox data-filter="transaction.type">transaction.type</zn-checkbox>
+    </zn-sp>
+  </zn-filter-container>
+</div>
+```
+
 ### Product Catalog
 
 Filter products with multiple data points in the filter attribute.

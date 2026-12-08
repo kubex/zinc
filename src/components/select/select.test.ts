@@ -284,6 +284,28 @@ describe('<zn-select>', () => {
       expect(cb.scrollHeight).to.equal(cb.clientHeight);
     });
 
+    it('keeps closed tags to one row, folding the rest into "+n", and shows them all when opened', async () => {
+      const el = await fixture<ZnSelect>(html`
+        <zn-select multiple max-options-visible="0" style="width: 240px;">
+          <zn-option value="a" selected>Urgent</zn-option>
+          <zn-option value="b" selected>Backend</zn-option>
+          <zn-option value="c" selected>Frontend</zn-option>
+          <zn-option value="d" selected>stetset</zn-option>
+        </zn-select>
+      `);
+      await waitUntil(() => el.shadowRoot!.querySelector('.select__tags > zn-chip'));
+      const tags = el.shadowRoot!.querySelector<HTMLElement>('.select__tags')!;
+      const removable = () => tags.querySelectorAll(':scope > div > zn-chip').length;
+
+      expect(tags.scrollWidth).to.equal(tags.clientWidth);
+      expect(removable()).to.be.within(1, 3);
+      expect(tags.querySelector(':scope > zn-chip')!.textContent!.trim()).to.equal(`+${4 - removable()}`);
+
+      await el.show();
+      await el.updateComplete;
+      expect(removable()).to.equal(4);
+    });
+
     it('shows a pointer cursor on a tag remove icon (even in search mode)', async () => {
       // In search/free-text mode the combobox uses cursor:text, which the chips would otherwise inherit.
       const el = await fixture<ZnSelect>(html`

@@ -159,6 +159,17 @@
   display: flex;
 }
 
+// Closed, the tags keep to one row so the field stays input height.
+.select--multiple:not(.select--open) .select__tags {
+  flex-wrap: nowrap;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.select__tags > * {
+  flex-shrink: 0;
+}
+
 .select__tags zn-chip {
   --zn-chip-border-radius: var(--zn-select-tag-border-radius);
   --zn-chip-height: var(--zn-select-tag-height);

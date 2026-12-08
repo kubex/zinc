@@ -2041,6 +2041,7 @@ export default class ZnRemarkdEditor extends ZincElement implements ZincFormCont
 
   render() {
     const editable = !this.disabled && !this.readonly;
+    const showPlaceholder = this.blocks.length === 0 && this.editingIndex === null;
     return html`
       <div part="base"
            class=${classMap({
@@ -2120,14 +2121,14 @@ export default class ZnRemarkdEditor extends ZincElement implements ZincFormCont
             <div class="remarkd-editor__add"
                  role=${ifDefined(this.editable ? 'button' : undefined)}
                  tabindex=${ifDefined(this.editable ? '0' : undefined)}
-                 aria-label=${ifDefined(this.editable ? 'Add block' : undefined)}
+                 aria-label=${ifDefined(this.editable && !showPlaceholder ? 'Add block' : undefined)}
                  @click=${() => this.insertDraftBlock(this.blocks.length)}
                  @keydown=${(e: KeyboardEvent) => {
                    if (e.key !== 'Enter' && e.key !== ' ') return;
                    e.preventDefault();
                    this.insertDraftBlock(this.blocks.length);
                  }}>
-              ${this.blocks.length === 0 && this.editingIndex === null ? this.placeholder : ''}
+              ${showPlaceholder ? this.placeholder : ''}
             </div>`}
         </div>
         ${this.hasSlashMenu ? html`

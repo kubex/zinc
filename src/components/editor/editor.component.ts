@@ -119,6 +119,9 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
   @query('.editor__bubble')
   private bubble: ZnPopup | null;
 
+  @query('.editor__prompt-popup')
+  private promptPopup: ZnPopup;
+
   @query('.editor__prompt-url')
   private promptInput: ZnInput;
 
@@ -783,6 +786,10 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
       if (this.promptText) this.promptText.value = this._promptOriginalText;
       this.promptInput.value = typeof href === 'string' ? href : '';
       this.promptInput.focus();
+      // The popup stays hidden until it is first placed, and a hidden field can't take focus
+      if (!this.promptInput.matches(':focus-within')) {
+        this.promptPopup.addEventListener('zn-reposition', () => this.promptInput.focus(), {once: true});
+      }
     });
   }
 

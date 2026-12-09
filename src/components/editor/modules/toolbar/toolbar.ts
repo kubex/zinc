@@ -137,7 +137,7 @@ class Toolbar {
 
   private _openPicker(name: string, anchor?: Element) {
     const picker = this._host.getModule<PickerModule>(name);
-    if (picker) this._host.openPicker(picker.element, anchor);
+    if (picker) this._host.openPicker(picker, anchor);
   }
 
   // With no selection, removes the whole link under the cursor

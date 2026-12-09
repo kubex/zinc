@@ -35,7 +35,7 @@ import Toolbar from "./modules/toolbar/toolbar";
 import ZincElement from '../../internal/zinc-element';
 import ZnInput from '../input';
 import ZnTextarea from "../textarea";
-import type {EditorHost} from './modules/host';
+import type {EditorHost, PickerModule} from './modules/host';
 import type {Extension} from '../../internal/rich-text/extension';
 import type {OnEvent} from "../../utilities/on";
 import type {TextRange} from '../../internal/rich-text/rich-editor';
@@ -433,7 +433,7 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
       editor: this._editor,
       container: this.editor,
       getModule: <T, >(name: string) => this._module<T>(name),
-      openPicker: (element, anchor) => this._openPicker(element, anchor),
+      openPicker: (picker, anchor) => this._openPicker(picker, anchor),
       closePicker: () => this._closePicker(),
     };
     const config = this._featureConfig();
@@ -729,10 +729,12 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
     toolbar?.setTools(toolsFor(this._featureConfig(), this._customTools()));
   }
 
-  private _openPicker(element: HTMLElement, anchor?: Element) {
+  private _openPicker(picker: PickerModule, anchor?: Element) {
+    const {element} = picker;
     const body = this.picker.querySelector('.editor__picker-body')!;
     if (this.picker.active && element.parentElement === body && !element.hidden) {
       this._closePicker();
+      this._editor.focus();
       return;
     }
     const range = this._editor.getSelection(true)!;
@@ -742,6 +744,7 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
     if (element.parentElement !== body) body.append(element);
     for (const child of Array.from(body.children)) (child as HTMLElement).hidden = child !== element;
     this.picker.active = true;
+    this._focusWhenShown(this.picker, () => picker.focus());
     document.addEventListener('pointerdown', this._closePickerOutside, true);
     document.addEventListener('keydown', this._closePickerOnEscape, true);
   }
@@ -794,12 +797,14 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
     this.updateComplete.then(() => {
       if (this.promptText) this.promptText.value = this._promptOriginalText;
       this.promptInput.value = typeof href === 'string' ? href : '';
-      this.promptInput.focus();
-      // The popup stays hidden until it is first placed, and a hidden field can't take focus
-      if (!this.promptInput.matches(':focus-within')) {
-        this.promptPopup.addEventListener('zn-reposition', () => this.promptInput.focus(), {once: true});
-      }
+      this._focusWhenShown(this.promptPopup, () => this.promptInput.focus());
     });
+  }
+
+  // A popup stays hidden until it is first placed, and a hidden field can't take focus
+  private _focusWhenShown(popup: ZnPopup, focus: () => void) {
+    focus();
+    if (!popup.matches(':focus-within')) popup.addEventListener('zn-reposition', focus, {once: true});
   }
 
   // Clicking a link opens it for editing; a drag that only ends on one is a selection

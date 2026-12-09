@@ -55,6 +55,11 @@ class Emoji implements PickerModule {
     });
   }
 
+  // Its arrow keys and Enter work from the search field
+  focus() {
+    this.element.querySelector('em-emoji-picker')?.shadowRoot?.querySelector('input')?.focus();
+  }
+
   private onEmojiSelect(emoji: EmojiResult | null) {
     const text: string = (emoji?.native) ?? (emoji?.skins?.[0]?.native) ?? '';
     if (!text) return;

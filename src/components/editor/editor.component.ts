@@ -731,7 +731,10 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
     const range = this._editor.getSelection(true)!;
     const caret = {getBoundingClientRect: () => this._editor.getBounds(range.index), contextElement: this.content};
     this.picker.anchor = anchor ?? caret;
-    this.picker.querySelector('.editor__picker-body')!.replaceChildren(element);
+    const body = this.picker.querySelector('.editor__picker-body')!;
+    // emoji-mart draws no emoji again once moved, so each picker stays put and only the open one shows
+    if (element.parentElement !== body) body.append(element);
+    for (const child of Array.from(body.children)) (child as HTMLElement).hidden = child !== element;
     this.picker.active = true;
     document.addEventListener('pointerdown', this._closePickerOutside, true);
     document.addEventListener('keydown', this._closePickerOnEscape, true);

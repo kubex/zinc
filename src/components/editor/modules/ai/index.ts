@@ -91,13 +91,13 @@ class EditorAI {
 
   private _createTooltipComponent() {
     const tpl = html`
-      <zn-ai-tooltip></zn-ai-tooltip>`;
+      <zn-ai-tooltip popover="manual"></zn-ai-tooltip>`;
     return litToHTML<AITooltipComponent>(tpl);
   }
 
   private _createPanelComponent() {
     const tpl = html`
-      <zn-ai-panel></zn-ai-panel>`;
+      <zn-ai-panel popover="manual"></zn-ai-panel>`;
     return litToHTML<AIPanelComponent>(tpl);
   }
 
@@ -145,7 +145,7 @@ class EditorAI {
     this._positionComponent();
   }
 
-  private _onDocumentClick(e: MouseEvent) {
+  private _onDocumentClick = (e: MouseEvent) => {
     const path = e.composedPath ? e.composedPath() : [e.target as Node];
     const isInsideComponent = path.includes(this._component) || path.includes(this._component.shadowRoot!);
     const isInsideEditor = this._editor.root.contains(path[0] as Node);
@@ -170,7 +170,7 @@ class EditorAI {
     if (!isInsideComponent && !isInsideEditor && !isInsideAIPanel) {
       this.resetComponent();
     }
-  }
+  };
 
   private _updateFromEditor(range: TextRange | null) {
     // Update if component isn't AI panel
@@ -242,14 +242,17 @@ class EditorAI {
   private _show() {
     if (!this._component.open) {
       this._component.show();
-      this._container.ownerDocument.addEventListener('click', (e: MouseEvent) => this._onDocumentClick(e));
+      // The top layer keeps it above a modal the editor sits in
+      this._component.showPopover();
+      this._container.ownerDocument.addEventListener('click', this._onDocumentClick);
       this._container.ownerDocument.addEventListener('keydown', this._onEscapeKey);
     }
   }
 
   private _hide() {
     this._component.hide();
-    this._container.ownerDocument.removeEventListener('click', (e: MouseEvent) => this._onDocumentClick(e));
+    if (this._component.matches(':popover-open')) this._component.hidePopover();
+    this._container.ownerDocument.removeEventListener('click', this._onDocumentClick);
     this._container.ownerDocument.removeEventListener('keydown', this._onEscapeKey);
   }
 

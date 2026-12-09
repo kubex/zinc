@@ -73,7 +73,10 @@ describe('<zn-form-actions>', () => {
     const actions = form.querySelector('zn-form-actions')!;
     const input = form.querySelector('input')!;
     const visible = async () => {
-      await Promise.all(actions.getAnimations().map(animation => animation.finished));
+      // A transition that a newer one replaces is cancelled, rejecting its `finished`
+      for (let running = actions.getAnimations(); running.length; running = actions.getAnimations()) {
+        await Promise.allSettled(running.map(animation => animation.finished));
+      }
       return getComputedStyle(actions).display !== 'none';
     };
     const type = (value: string) => {

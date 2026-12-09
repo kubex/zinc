@@ -31,6 +31,8 @@ class EditorAI {
   private _initComponent() {
     this._component = this._createTooltipComponent()!;
     this._component.addEventListener('click', (e: Event) => this._replaceTooltip(e));
+    // Taking focus would clear the selection, which removes the tooltip before the click lands
+    this._component.addEventListener('mousedown', (e: Event) => e.preventDefault());
     this._container.ownerDocument.body.appendChild(this._component);
   }
 

@@ -118,7 +118,9 @@ class Toolbar {
     for (const node of e.composedPath()) {
       if (node === e.currentTarget) return;
       if (node instanceof HTMLElement && node.hasAttribute('data-format')) {
-        this.callFormat(node.getAttribute('data-format')!, node.getAttribute('data-format-type') ?? undefined, node);
+        // A menu item has no box once its menu closes, so a picker it opens anchors to the menu's button
+        const anchor = node.closest('zn-dropdown')?.querySelector<HTMLElement>(':scope > [slot="trigger"]') ?? node;
+        this.callFormat(node.getAttribute('data-format')!, node.getAttribute('data-format-type') ?? undefined, anchor);
         return;
       }
     }

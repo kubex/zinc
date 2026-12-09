@@ -443,8 +443,8 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
     const toolbar = new Toolbar(host, {config});
     toolbar.setTools(toolsFor(config, this._customTools()));
     this._attachToolbars(toolbar);
-    toolbar.addHandler('link', () => this._openPrompt('link'));
-    toolbar.addHandler('video', () => this._openPrompt('video'));
+    toolbar.addHandler('link', () => this._togglePrompt('link'));
+    toolbar.addHandler('video', () => this._togglePrompt('video'));
     this._modules.set('toolbar', toolbar);
     this._modules.set('contextMenu', new ContextMenu(host));
 
@@ -730,10 +730,14 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
   }
 
   private _openPicker(element: HTMLElement, anchor?: Element) {
+    const body = this.picker.querySelector('.editor__picker-body')!;
+    if (this.picker.active && element.parentElement === body && !element.hidden) {
+      this._closePicker();
+      return;
+    }
     const range = this._editor.getSelection(true)!;
     const caret = {getBoundingClientRect: () => this._editor.getBounds(range.index), contextElement: this.content};
     this.picker.anchor = anchor ?? caret;
-    const body = this.picker.querySelector('.editor__picker-body')!;
     // emoji-mart draws no emoji again once moved, so each picker stays put and only the open one shows
     if (element.parentElement !== body) body.append(element);
     for (const child of Array.from(body.children)) (child as HTMLElement).hidden = child !== element;
@@ -771,6 +775,11 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
       return range ? this._editor.getBounds(range.index, range.length) : new DOMRect();
     },
   };
+
+  private _togglePrompt(kind: PromptKind) {
+    if (this._prompt === kind) this._closePrompt();
+    else this._openPrompt(kind);
+  }
 
   private _openPrompt(kind: PromptKind) {
     const range = this._editor.getSelection(true)!;

@@ -531,7 +531,8 @@ describe('RichEditor', () => {
     it('replaces everything after select all', async () => {
       const editor = setup('<h1>a</h1><ul><li>b</li></ul><p>c</p>');
       focusAt(editor, 0);
-      await sendKeys({press: mod('a')});
+      // Playwright's WebKit claims a Mac user agent on Linux, where Meta+A selects nothing
+      document.getSelection()!.selectAllChildren(editor.root);
       await sendKeys({type: 'z'});
       expect(editor.getHTML()).to.equal('<h1>z</h1>');
     });

@@ -158,7 +158,6 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
 
   @state() private _sourceMode = false;
   @state() private _prompt: PromptKind | null = null;
-  @state() private _promptPosition = {top: 0, left: 0};
   @state() private _promptHasLink = false;
   @state() private _formatOpen = false;
 
@@ -762,6 +761,14 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
     this._editor.focus();
   };
 
+  // Fixed to the viewport, so a narrow editor or a clipping panel can't cut it off
+  private readonly _promptAnchor: {getBoundingClientRect: () => DOMRect; contextElement?: Element} = {
+    getBoundingClientRect: () => {
+      const range = this._promptRange;
+      return range ? this._editor.getBounds(range.index, range.length) : new DOMRect();
+    },
+  };
+
   private _openPrompt(kind: PromptKind) {
     const range = this._editor.getSelection(true)!;
     const linkRange = kind === 'link' && range.length === 0 ? this._editor.getFormatExtent(range.index, 'link') : null;
@@ -770,9 +777,7 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
     this._promptHasLink = typeof href === 'string';
     this._promptOriginalText = kind === 'link' ? this._editor.getText(this._promptRange.index, this._promptRange.length) : '';
 
-    const box = this.editor.getBoundingClientRect();
-    const bounds = this._editor.getBounds(this._promptRange.index, this._promptRange.length);
-    this._promptPosition = {top: bounds.bottom - box.top + 6, left: Math.max(0, bounds.left - box.left)};
+    this._promptAnchor.contextElement = this.content;
     this._prompt = kind;
     this.updateComplete.then(() => {
       if (this.promptText) this.promptText.value = this._promptOriginalText;
@@ -978,30 +983,38 @@ export default class ZnEditor extends ZincElement implements ZincFormControl {
         ${this.prefix ? html`<span class="editor__prefix">${this.prefix}</span>` : ''}
         <div id="editor" x-editor-id="${this.id}" ?hidden=${this._sourceMode || this.documentMode}>
           <div class="editor__content" part="content"></div>
-          <div class="editor__prompt"
-               role="dialog"
-               aria-label=${this._prompt === 'video' ? 'Video' : 'Link'}
-               style="top: ${this._promptPosition.top}px; left: ${this._promptPosition.left}px"
-               ?hidden=${!this._prompt}
-               @keydown=${{handleEvent: (e: KeyboardEvent) => this._handlePromptKeydown(e), capture: true}}
-               @mousedown=${this._handlePromptMouseDown}
-               @focusout=${this._handlePromptFocusOut}>
-            ${this._prompt === 'link' ? html`
-              <zn-input class="editor__prompt-text"
+          <zn-popup class="editor__prompt-popup"
+                    placement="bottom-start"
+                    distance="6"
+                    .anchor=${this._promptAnchor}
+                    ?active=${!!this._prompt}
+                    flip
+                    shift
+                    shift-padding="8">
+            <div class="editor__prompt"
+                 role="dialog"
+                 aria-label=${this._prompt === 'video' ? 'Video' : 'Link'}
+                 ?hidden=${!this._prompt}
+                 @keydown=${{handleEvent: (e: KeyboardEvent) => this._handlePromptKeydown(e), capture: true}}
+                 @mousedown=${this._handlePromptMouseDown}
+                 @focusout=${this._handlePromptFocusOut}>
+              ${this._prompt === 'link' ? html`
+                <zn-input class="editor__prompt-text"
+                          size="small"
+                          label="Text"
+                          placeholder="Text to show"></zn-input>` : ''}
+              <zn-input class="editor__prompt-url"
                         size="small"
-                        label="Text"
-                        placeholder="Text to show"></zn-input>` : ''}
-            <zn-input class="editor__prompt-url"
-                      size="small"
-                      type="url"
-                      label=${this._prompt === 'video' ? 'Video' : 'Link'}
-                      placeholder=${this._prompt === 'video' ? 'Paste a YouTube or Vimeo link' : 'https://'}></zn-input>
-            <div class="editor__prompt-actions">
-              ${this._prompt === 'link' && this._promptHasLink ? html`
-                <zn-button size="small" color="transparent" @click=${this._removeLink}>Remove</zn-button>` : ''}
-              <zn-button size="small" @click=${this._applyPrompt}>Save</zn-button>
+                        type="url"
+                        label=${this._prompt === 'video' ? 'Video' : 'Link'}
+                        placeholder=${this._prompt === 'video' ? 'Paste a YouTube or Vimeo link' : 'https://'}></zn-input>
+              <div class="editor__prompt-actions">
+                ${this._prompt === 'link' && this._promptHasLink ? html`
+                  <zn-button size="small" color="transparent" @click=${this._removeLink}>Remove</zn-button>` : ''}
+                <zn-button size="small" @click=${this._applyPrompt}>Save</zn-button>
+              </div>
             </div>
-          </div>
+          </zn-popup>
         </div>
         ${this.documentMode ? html`
           <iframe class="editor__document" sandbox="allow-same-origin" title="${this.placeholder}"

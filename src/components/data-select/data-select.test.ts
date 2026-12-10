@@ -7,4 +7,12 @@ describe('<zn-data-select>', () => {
 
     expect(el).to.exist;
   });
+
+  it('keeps the menu padding around its options', async () => {
+    const el = await fixture(html`
+      <zn-data-select provider="country" style="--zn-menu-padding: 4px"></zn-data-select>`);
+    const listbox = el.shadowRoot!.querySelector('zn-select')!.shadowRoot!.querySelector('.select__listbox')!;
+
+    expect(getComputedStyle(listbox).paddingBlockStart).to.equal('4px');
+  });
 });

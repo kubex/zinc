@@ -172,6 +172,7 @@
 }
 
 .calendar__canvas {
+  position: relative;
   display: grid;
   grid-column: span var(--columns);
   grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
@@ -183,6 +184,37 @@
   display: grid;
   grid-auto-rows: var(--slot-height);
   border-left: 1px solid var(--grid-line-color);
+}
+
+// Time readout on the gutter line where the slot under the pointer starts, matching the hour labels.
+.calendar__cursor {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--slot-height) / -2);
+  left: calc(-1 * var(--gutter-width));
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: var(--gutter-width);
+  height: var(--slot-height);
+  padding-right: var(--zn-spacing-2x-small);
+  box-sizing: border-box;
+  pointer-events: none;
+
+  &[hidden] {
+    display: none;
+  }
+
+  span {
+    padding: 0 var(--zn-spacing-2x-small);
+    border-radius: var(--zn-border-radius);
+    background-color: rgb(var(--zn-primary));
+    color: var(--zn-color-neutral-0);
+    font-size: var(--zn-font-size-x-small);
+    font-weight: var(--zn-font-weight-semibold, 600);
+    font-variant-numeric: tabular-nums;
+    line-height: calc(var(--slot-height) - 2px);
+  }
 }
 
 // Solid hairlines: labelled hour lines in the border grey, fainter lines at each slot a drag snaps to.
@@ -249,6 +281,31 @@
   color: rgb(var(--zn-text));
 }
 
+// Marks the slot a click or drag would start from, including over open blocks.
+@media (hover: hover) and (pointer: fine) {
+  .schedule-builder:not(.schedule-builder--readonly):not(.schedule-builder--disabled) .calendar__slot:hover {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      background-color: rgba(var(--zn-primary), 0.08);
+      pointer-events: none;
+    }
+  }
+
+  .schedule-builder:not(.schedule-builder--readonly):not(.schedule-builder--disabled) .calendar__slot--reduced:hover::after {
+    inset: 0 3px;
+  }
+
+  .schedule-builder:not(.schedule-builder--readonly):not(.schedule-builder--disabled) .calendar__slot--open:hover::after {
+    inset: 0 3px;
+    background-color: rgb(255 255 255 / 45%);
+  }
+}
+
 .schedule-builder:not(.schedule-builder--readonly):not(.schedule-builder--disabled) .calendar__canvas {
   cursor: crosshair;
 }
@@ -263,7 +320,7 @@
 }
 
 .summary__title {
-  margin: 0 0 var(--zn-spacing-small);
+  margin: 0 0 var(--zn-spacing-x-small);
   color: rgb(var(--zn-text));
   font-size: var(--zn-font-size-small);
   font-weight: var(--zn-font-weight-semibold, 600);
@@ -275,20 +332,42 @@
 
 .summary__row {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--zn-spacing-x-small);
-  padding: var(--zn-spacing-small) 0;
-  border-bottom: 1px solid var(--zn-color-neutral-100);
+  column-gap: var(--zn-spacing-small);
+  padding: var(--zn-spacing-x-small) 0;
+
+  & + & {
+    border-top: 1px solid var(--zn-color-neutral-100);
+  }
 
   dt {
+    min-width: 0;
     color: var(--zn-color-neutral-600);
   }
 
   dd {
+    flex: none;
     margin: 0;
     font-variant-numeric: tabular-nums;
-    text-align: right;
+    white-space: nowrap;
+  }
+}
+
+.summary__row .summary__ranges {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  gap: 0 var(--zn-spacing-x-small);
+  margin-top: var(--zn-spacing-2x-small);
+  color: var(--zn-color-neutral-500);
+  font-size: var(--zn-font-size-x-small);
+  line-height: 1.5;
+  white-space: normal;
+
+  span {
+    white-space: nowrap;
   }
 }
 
@@ -297,7 +376,11 @@
 }
 
 .summary__row--total {
-  border-bottom: none;
+  margin-top: var(--zn-spacing-2x-small);
+
+  .summary__row + & {
+    border-top-color: var(--zn-color-neutral-200);
+  }
 
   dt,
   dd {

@@ -98,6 +98,10 @@ function parseTime(value: unknown): number | null {
   return total > MINUTES_IN_DAY ? null : total;
 }
 
+function formatHours(minutes: number): string {
+  return String(Number((minutes / 60).toFixed(2)));
+}
+
 function formatMinutes(minutes: number): string {
   const clamped = Math.min(Math.max(Math.round(minutes), 0), MINUTES_IN_DAY);
   const hours = Math.floor(clamped / 60);
@@ -558,6 +562,7 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
   private readonly internals: ElementInternals | null;
 
   @query('.schedule-builder__canvas') private canvas: HTMLElement;
+  @query('.calendar__cursor') private cursor: HTMLElement;
 
   @state() private _days: ScheduleDayMap = emptyDays();
   @state() private _exceptions: ScheduleException[] = [];
@@ -1042,6 +1047,23 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
     return spansCover(reductions, minute) ? 'reduced' : 'open';
   }
 
+  private _handleCanvasPointerLeave = () => {
+    if (this.cursor && !this._dragAnchor) this.cursor.hidden = true;
+  };
+
+  // Positioned directly rather than through state so tracking the pointer doesn't re-render the grid.
+  private _moveCursor(event: PointerEvent) {
+    if (!this.cursor || !this._isEditable || event.pointerType === 'touch') return;
+
+    const position = this._pointerPosition(event);
+    if (!position) return;
+
+    const slotHeight = this.canvas.getBoundingClientRect().height / this._slotCount;
+    this.cursor.style.transform = `translateY(${position.row * slotHeight}px)`;
+    this.cursor.firstElementChild!.textContent = this._formatTime(formatMinutes(this._startMinute + position.row * this._interval));
+    this.cursor.hidden = false;
+  }
+
   private _pointerPosition(event: PointerEvent): { col: number; row: number } | null {
     if (!this.canvas) return null;
 
@@ -1099,6 +1121,7 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
   };
 
   private _handleCanvasPointerMove = (event: PointerEvent) => {
+    this._moveCursor(event);
     if (!this._dragAnchor || event.pointerId !== this._dragPointerId) return;
 
     const position = this._pointerPosition(event);
@@ -1121,6 +1144,10 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
       this.canvas.releasePointerCapture(event.pointerId);
     }
 
+    const rect = this.canvas.getBoundingClientRect();
+    const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+    if (!inside) this._handleCanvasPointerLeave();
+
     this._commitShownDays(painted);
   };
 
@@ -1128,6 +1155,7 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
     this._dragAnchor = null;
     this._dragPointerId = null;
     this._dragPreview = null;
+    this._handleCanvasPointerLeave();
   };
 
   private _handleViewChange(event: Event) {
@@ -1355,8 +1383,10 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
                  @pointerdown=${this._handleCanvasPointerDown}
                  @pointermove=${this._handleCanvasPointerMove}
                  @pointerup=${this._handleCanvasPointerUp}
-                 @pointercancel=${this._handleCanvasPointerCancel}>
+                 @pointercancel=${this._handleCanvasPointerCancel}
+                 @pointerleave=${this._handleCanvasPointerLeave}>
               ${this._orderedDays.map(day => this._renderCalendarColumn(day, openSpans, reductionSpans))}
+              <div class="calendar__cursor" hidden><span></span></div>
             </div>
           </div>
         </div>
@@ -1391,7 +1421,7 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
   }
 
   private _renderSummary(days: ScheduleDayMap) {
-    const total = DAY_KEYS.reduce((sum, day) => sum + totalMinutes(days[day]), 0) / 60;
+    const total = DAY_KEYS.reduce((sum, day) => sum + totalMinutes(days[day]), 0);
 
     return html`
       <aside class="summary" part="summary">
@@ -1400,11 +1430,17 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
           ${this._orderedDays.map(day => html`
             <div class="summary__row">
               <dt>${DAY_LABELS[day].long}</dt>
-              <dd class=${classMap({'summary__closed': days[day].length === 0})}>${this._summariseDay(day, days)}</dd>
+              <dd class=${classMap({'summary__closed': days[day].length === 0})}>
+                ${days[day].length ? `${formatHours(totalMinutes(days[day]))} h` : this.closedLabel}
+              </dd>
+              ${days[day].length ? html`
+                <dd class="summary__ranges">
+                  ${days[day].map(range => html`<span>${this._formatRange(range)}</span>`)}
+                </dd>` : nothing}
             </div>`)}
           <div class="summary__row summary__row--total">
             <dt>Total</dt>
-            <dd>${Number(total.toFixed(2))} h</dd>
+            <dd>${formatHours(total)} h</dd>
           </div>
         </dl>
       </aside>

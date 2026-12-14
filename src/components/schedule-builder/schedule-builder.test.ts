@@ -320,6 +320,26 @@ describe('<zn-schedule-builder>', () => {
     });
   });
 
+  it('should remove a range from its chip in the list view', async () => {
+    const el: ZnScheduleBuilder = await fixture(html`
+      <zn-schedule-builder view="form" value='{"mon":["00:00-01:00","09:00-17:00"]}'></zn-schedule-builder>`);
+
+    const removes = el.shadowRoot!.querySelectorAll<HTMLButtonElement>('.list__row[data-day="mon"] .list__chip-remove');
+    expect(removes).to.have.lengthOf(2);
+
+    removes[0].click();
+    await el.updateComplete;
+
+    expect(el.getDay('mon')).to.deep.equal([{start: '09:00', end: '17:00'}]);
+  });
+
+  it('should not offer to remove ranges when read-only', async () => {
+    const el: ZnScheduleBuilder = await fixture(html`
+      <zn-schedule-builder view="form" readonly value='{"mon":["09:00-17:00"]}'></zn-schedule-builder>`);
+
+    expect(el.shadowRoot!.querySelector('.list__chip-remove')).to.be.null;
+  });
+
   it('should be invalid when required and empty', async () => {
     const el: ZnScheduleBuilder = await fixture(html`
       <zn-schedule-builder required></zn-schedule-builder>`);

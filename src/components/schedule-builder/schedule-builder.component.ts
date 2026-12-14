@@ -11,6 +11,8 @@ import ZincElement from '../../internal/zinc-element';
 import ZnIcon from '../icon';
 import ZnInput from '../input';
 import ZnOption from '../option';
+import ZnRadio from '../radio';
+import ZnRadioGroup from '../radio-group';
 import ZnSelect from '../select';
 import type {ZincFormControl} from '../../internal/zinc-element';
 
@@ -542,6 +544,8 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
     'zn-icon': ZnIcon,
     'zn-input': ZnInput,
     'zn-option': ZnOption,
+    'zn-radio': ZnRadio,
+    'zn-radio-group': ZnRadioGroup,
     'zn-select': ZnSelect,
   };
 
@@ -1126,7 +1130,10 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
     this._dragPreview = null;
   };
 
-  private _handleViewToggle(view: ScheduleView) {
+  private _handleViewChange(event: Event) {
+    // The toggle is a view control, so its own change event must not read as a schedule change.
+    event.stopPropagation();
+    const view = (event.target as ZnRadioGroup).value as ScheduleView;
     if (this.view === view) return;
     this._editing = null;
     this.view = view;
@@ -1171,7 +1178,7 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
   private async _focusRangeChip(day: ScheduleDay, index: number) {
     await this.updateComplete;
     const row = this.shadowRoot?.querySelector(`.list__row[data-day="${day}"]`);
-    const chips = row?.querySelectorAll<HTMLElement>('.list__chip') ?? [];
+    const chips = row?.querySelectorAll<HTMLElement>('.list__chip-edit') ?? [];
     (chips[Math.min(index, chips.length - 1)] ?? row?.querySelector<HTMLElement>('.list__add'))?.focus();
   }
 
@@ -1243,28 +1250,15 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
 
         ${showToggle
           ? html`
-            <div class="view-toggle" role="group" aria-label="Schedule view">
-              <button type="button"
-                      class="${classMap({
-                        'view-toggle__button': true,
-                        'view-toggle__button--active': this.view === 'calendar'
-                      })}"
-                      aria-pressed="${this.view === 'calendar'}"
-                      title="Calendar view"
-                      @click="${() => this._handleViewToggle('calendar')}">
-                <zn-icon src="calendar_view_week" size="16"></zn-icon>
-              </button>
-              <button type="button"
-                      class="${classMap({
-                        'view-toggle__button': true,
-                        'view-toggle__button--active': this.view === 'form'
-                      })}"
-                      aria-pressed="${this.view === 'form'}"
-                      title="Form view"
-                      @click="${() => this._handleViewToggle('form')}">
-                <zn-icon src="format_list_bulleted" size="16"></zn-icon>
-              </button>
-            </div>`
+            <zn-radio-group class="view-toggle"
+                            aria-label="Schedule view"
+                            .value=${this.view}
+                            segmented
+                            @zn-change=${this._handleViewChange}
+                            @zn-input=${(event: Event) => event.stopPropagation()}>
+              <zn-radio value="calendar"><zn-icon src="calendar-days@lu" size="14"></zn-icon>Week</zn-radio>
+              <zn-radio value="form"><zn-icon src="list@lu" size="14"></zn-icon>List</zn-radio>
+            </zn-radio-group>`
           : nothing}
       </div>
     `;
@@ -1444,7 +1438,7 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
         ${this._isEditable
           ? html`
             <button type="button" class="list__add" @click=${() => this._handleAddRange(day)}>
-              <zn-icon src="add" size="16"></zn-icon>
+              <zn-icon src="plus@lu" size="16"></zn-icon>
               Add range
             </button>`
           : nothing}
@@ -1453,15 +1447,28 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
   }
 
   private _renderRangeChip(day: ScheduleDay, index: number, range: ScheduleRange, reduced: boolean) {
+    const label = this._formatRange(range);
+
     return html`
-      <button type="button"
-              class=${classMap({list__chip: true, 'list__chip--reduced': reduced})}
-              ?disabled=${!this._isEditable}
-              @click=${() => {
-                if (this._isEditable) void this._openEditor(day, index);
-              }}>
-        ${this._formatRange(range)}
-      </button>`;
+      <span class=${classMap({list__chip: true, 'list__chip--reduced': reduced})}>
+        <button type="button"
+                class="list__chip-edit"
+                ?disabled=${!this._isEditable}
+                @click=${() => {
+                  if (this._isEditable) void this._openEditor(day, index);
+                }}>
+          ${label}
+        </button>
+        ${this._isEditable
+          ? html`
+            <button type="button"
+                    class="list__chip-remove"
+                    aria-label="Remove ${DAY_LABELS[day].long} ${label}"
+                    @click=${() => this._handleRemoveRange(day, index)}>
+              <zn-icon src="x@lu" size="14"></zn-icon>
+            </button>`
+          : nothing}
+      </span>`;
   }
 
   private _renderRangeEditor(day: ScheduleDay, index: number, range: ScheduleRange) {
@@ -1495,8 +1502,9 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
         <button type="button"
                 class="list__remove"
                 title="Remove range"
+                @mousedown=${(event: MouseEvent) => event.preventDefault()}
                 @click=${() => this._handleRemoveRange(day, index)}>
-          <zn-icon src="close" size="14"></zn-icon>
+          <zn-icon src="x@lu" size="16"></zn-icon>
         </button>
       </div>`;
   }

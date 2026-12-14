@@ -230,7 +230,9 @@ describe('<zn-schedule-builder>', () => {
     const optionValues = (el: ZnScheduleBuilder) =>
       [...(el.shadowRoot?.querySelectorAll('zn-option') ?? [])].map(option => option.getAttribute('value') ?? '');
 
-    it('should expand the named timezone sets', async () => {
+    it('should expand the named timezone sets', async function () {
+      // Rendering every IANA zone as an option is slow on CI runners.
+      this.timeout(10_000);
       const offsets: ZnScheduleBuilder = await fixture(html`
         <zn-schedule-builder show-timezone timezones="offsets"></zn-schedule-builder>`);
       const common: ZnScheduleBuilder = await fixture(html`
@@ -318,6 +320,26 @@ describe('<zn-schedule-builder>', () => {
       expect(changed).to.be.false;
       expect(el.value).to.equal(before);
     });
+  });
+
+  it('should remove a range from its chip in the list view', async () => {
+    const el: ZnScheduleBuilder = await fixture(html`
+      <zn-schedule-builder view="form" value='{"mon":["00:00-01:00","09:00-17:00"]}'></zn-schedule-builder>`);
+
+    const removes = el.shadowRoot!.querySelectorAll<HTMLButtonElement>('.list__row[data-day="mon"] .list__chip-remove');
+    expect(removes).to.have.lengthOf(2);
+
+    removes[0].click();
+    await el.updateComplete;
+
+    expect(el.getDay('mon')).to.deep.equal([{start: '09:00', end: '17:00'}]);
+  });
+
+  it('should not offer to remove ranges when read-only', async () => {
+    const el: ZnScheduleBuilder = await fixture(html`
+      <zn-schedule-builder view="form" readonly value='{"mon":["09:00-17:00"]}'></zn-schedule-builder>`);
+
+    expect(el.shadowRoot!.querySelector('.list__chip-remove')).to.be.null;
   });
 
   it('should be invalid when required and empty', async () => {

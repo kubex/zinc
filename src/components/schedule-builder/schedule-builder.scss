@@ -30,7 +30,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: var(--zn-spacing-small);
-  margin-bottom: var(--zn-spacing-x-small);
+  margin-bottom: var(--zn-spacing-medium);
 }
 
 .schedule-builder__hint {
@@ -55,15 +55,16 @@
   align-items: center;
   gap: var(--zn-spacing-2x-small);
   color: var(--zn-color-neutral-600);
-  font-size: var(--zn-font-size-x-small);
+  font-size: var(--zn-font-size-small);
   white-space: nowrap;
 }
 
+// A pill, so the key doesn't read as a row of checkboxes
 .legend__swatch {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 8px;
   border: 1px solid var(--grid-line-color);
-  border-radius: var(--zn-border-radius-small);
+  border-radius: 999px;
   background-color: var(--closed-color);
 }
 
@@ -78,44 +79,14 @@
   max-width: 100%;
 }
 
-.view-toggle {
-  display: inline-flex;
-  overflow: hidden;
-  border: 1px solid var(--grid-line-color);
-  border-radius: var(--zn-border-radius);
+// Segments match the small timezone picker beside them; the group's track adds 3px either side
+.view-toggle zn-radio::part(base) {
+  min-height: calc(var(--zn-input-height-small) - 6px);
 }
 
-.view-toggle__button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 10px;
-  border: none;
-  background: none;
-  color: var(--zn-color-neutral-500);
-  cursor: pointer;
-
-  &:not(:first-child) {
-    border-left: 1px solid var(--grid-line-color);
-  }
-
-  &:hover {
-    background-color: var(--zn-color-neutral-100);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--zn-focus-ring-color);
-    outline-offset: -2px;
-  }
-}
-
-.view-toggle__button--active {
-  background-color: var(--zn-color-primary-100);
-  color: var(--zn-color-primary-700);
-
-  &:hover {
-    background-color: var(--zn-color-primary-100);
-  }
+.view-toggle zn-icon {
+  margin-inline-end: var(--zn-spacing-2x-small);
+  vertical-align: -2px;
 }
 
 /**************************************************************
@@ -125,7 +96,7 @@
 .schedule-builder__calendar {
   display: flex;
   align-items: flex-start;
-  gap: var(--zn-spacing-medium);
+  gap: var(--zn-spacing-large);
 }
 
 .calendar {
@@ -152,7 +123,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: var(--zn-spacing-x-small);
+  padding: var(--zn-spacing-x-small) var(--zn-spacing-small);
   border-left: 1px solid var(--grid-line-color);
   overflow: hidden;
 }
@@ -164,7 +135,7 @@
 
 .calendar__head-hours {
   color: var(--zn-color-neutral-500);
-  font-size: var(--zn-font-size-x-small);
+  font-size: var(--zn-font-size-small);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -195,12 +166,13 @@
   right: var(--zn-spacing-x-small);
   transform: translateY(-50%);
   color: var(--zn-color-neutral-500);
-  font-size: var(--zn-font-size-x-small);
+  font-size: var(--zn-font-size-small);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .calendar__canvas {
+  position: relative;
   display: grid;
   grid-column: span var(--columns);
   grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
@@ -214,23 +186,124 @@
   border-left: 1px solid var(--grid-line-color);
 }
 
+// Time readout on the gutter line where the slot under the pointer starts, matching the hour labels.
+.calendar__cursor {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--slot-height) / -2);
+  left: calc(-1 * var(--gutter-width));
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: var(--gutter-width);
+  height: var(--slot-height);
+  padding-right: var(--zn-spacing-2x-small);
+  box-sizing: border-box;
+  pointer-events: none;
+
+  &[hidden] {
+    display: none;
+  }
+
+  span {
+    padding: 0 var(--zn-spacing-2x-small);
+    border-radius: var(--zn-border-radius);
+    background-color: rgb(var(--zn-primary));
+    color: var(--zn-color-neutral-0);
+    font-size: var(--zn-font-size-x-small);
+    font-weight: var(--zn-font-weight-semibold, 600);
+    font-variant-numeric: tabular-nums;
+    line-height: calc(var(--slot-height) - 2px);
+  }
+}
+
+// Solid hairlines: labelled hour lines in the border grey, fainter lines at each slot a drag snaps to.
+// None inside open hours, so a span reads as one block.
 .calendar__slot {
-  border-bottom: 1px dotted rgba(var(--zn-border-color), 0.6);
+  border-top: 1px solid var(--zn-color-neutral-50);
   background-color: var(--closed-color);
 }
 
 .calendar__slot--hour {
-  border-top: 1px solid rgba(var(--zn-border-color), 0.6);
+  border-top-color: var(--zn-color-neutral-200);
 }
 
-.calendar__slot--open {
-  background-color: var(--open-color);
-  border-bottom-color: rgba(255, 255, 255, 0.25);
-}
-
+// Blocks are inset from the column edges and rounded at each run's ends so neighbouring days read as separate spans.
+.calendar__slot--open,
 .calendar__slot--reduced {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px 3px 0;
+  }
+}
+
+.calendar__slot--open::before {
+  background-color: var(--open-color);
+}
+
+.calendar__slot--reduced::before {
   background-color: var(--reduced-color);
-  border-bottom-color: rgba(255, 255, 255, 0.4);
+}
+
+.calendar__slot--start::before {
+  top: 1px;
+  border-top-left-radius: var(--zn-border-radius);
+  border-top-right-radius: var(--zn-border-radius);
+}
+
+.calendar__slot--end::before {
+  bottom: 2px;
+  border-bottom-left-radius: var(--zn-border-radius);
+  border-bottom-right-radius: var(--zn-border-radius);
+}
+
+.calendar__label {
+  position: absolute;
+  z-index: 1;
+  top: 3px;
+  left: calc(3px + var(--zn-spacing-x-small));
+  right: 3px;
+  overflow: hidden;
+  color: var(--zn-color-neutral-0);
+  font-size: var(--zn-font-size-x-small);
+  font-weight: var(--zn-font-weight-semibold, 600);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.calendar__slot--reduced .calendar__label {
+  color: rgb(var(--zn-text));
+}
+
+// Marks the slot a click or drag would start from, including over open blocks.
+@media (hover: hover) and (pointer: fine) {
+  .schedule-builder:not(.schedule-builder--readonly):not(.schedule-builder--disabled) .calendar__slot:hover {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      background-color: rgba(var(--zn-primary), 0.08);
+      pointer-events: none;
+    }
+  }
+
+  .schedule-builder:not(.schedule-builder--readonly):not(.schedule-builder--disabled) .calendar__slot--reduced:hover::after {
+    inset: 0 3px;
+  }
+
+  .schedule-builder:not(.schedule-builder--readonly):not(.schedule-builder--disabled) .calendar__slot--open:hover::after {
+    inset: 0 3px;
+    background-color: rgb(255 255 255 / 45%);
+  }
 }
 
 .schedule-builder:not(.schedule-builder--readonly):not(.schedule-builder--disabled) .calendar__canvas {
@@ -248,11 +321,9 @@
 
 .summary__title {
   margin: 0 0 var(--zn-spacing-x-small);
-  color: var(--zn-color-neutral-500);
-  font-size: var(--zn-font-size-x-small);
+  color: rgb(var(--zn-text));
+  font-size: var(--zn-font-size-small);
   font-weight: var(--zn-font-weight-semibold, 600);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .summary__list {
@@ -261,20 +332,42 @@
 
 .summary__row {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--zn-spacing-x-small);
+  column-gap: var(--zn-spacing-small);
   padding: var(--zn-spacing-x-small) 0;
-  border-bottom: 1px solid var(--grid-line-color);
+
+  & + & {
+    border-top: 1px solid var(--zn-color-neutral-100);
+  }
 
   dt {
-    font-weight: var(--zn-font-weight-semibold, 600);
+    min-width: 0;
+    color: var(--zn-color-neutral-600);
   }
 
   dd {
+    flex: none;
     margin: 0;
     font-variant-numeric: tabular-nums;
-    text-align: right;
+    white-space: nowrap;
+  }
+}
+
+.summary__row .summary__ranges {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  gap: 0 var(--zn-spacing-x-small);
+  margin-top: var(--zn-spacing-2x-small);
+  color: var(--zn-color-neutral-500);
+  font-size: var(--zn-font-size-x-small);
+  line-height: 1.5;
+  white-space: normal;
+
+  span {
+    white-space: nowrap;
   }
 }
 
@@ -283,9 +376,15 @@
 }
 
 .summary__row--total {
-  border-bottom: none;
+  margin-top: var(--zn-spacing-2x-small);
 
+  .summary__row + & {
+    border-top-color: var(--zn-color-neutral-200);
+  }
+
+  dt,
   dd {
+    color: rgb(var(--zn-text));
     font-weight: var(--zn-font-weight-semibold, 600);
   }
 }
@@ -304,7 +403,7 @@
   grid-template-columns: 56px minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--zn-spacing-x-small);
-  padding: var(--zn-spacing-x-small) var(--zn-spacing-2x-small);
+  padding: var(--zn-spacing-small) var(--zn-spacing-2x-small);
   border-bottom: 1px solid var(--grid-line-color);
 }
 
@@ -335,40 +434,60 @@
 
 .list__note {
   color: var(--zn-color-neutral-500);
-  font-size: var(--zn-font-size-x-small);
+  font-size: var(--zn-font-size-small);
 }
 
 .list__chip {
-  padding: 6px 10px;
-  border: none;
+  display: inline-flex;
+  align-items: stretch;
+  overflow: hidden;
   border-radius: var(--zn-border-radius);
   background-color: var(--zn-color-primary-100);
   color: var(--zn-color-primary-700);
+}
+
+.list__chip-edit,
+.list__chip-remove {
+  border: none;
+  background: none;
+  color: inherit;
   font-family: inherit;
   font-size: var(--zn-font-size-small);
-  font-variant-numeric: tabular-nums;
   cursor: pointer;
 
   &:hover:not([disabled]) {
     background-color: var(--zn-color-primary-200);
   }
 
-  &[disabled] {
-    cursor: default;
-  }
-
   &:focus-visible {
     outline: 2px solid var(--zn-focus-ring-color);
-    outline-offset: 1px;
+    outline-offset: -2px;
   }
+}
+
+.list__chip-edit {
+  padding: 6px 4px 6px 10px;
+  font-variant-numeric: tabular-nums;
+
+  &[disabled] {
+    padding-right: 10px;
+    cursor: default;
+  }
+}
+
+.list__chip-remove {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px 0 4px;
 }
 
 .list__chip--reduced {
   background-color: var(--zn-color-warning-50);
   color: var(--zn-color-warning-600);
 
-  &:hover:not([disabled]) {
-    background-color: var(--zn-color-warning-50);
+  .list__chip-edit:hover:not([disabled]),
+  .list__chip-remove:hover {
+    background-color: color-mix(in srgb, var(--zn-color-warning-400) 20%, transparent);
   }
 }
 
@@ -379,7 +498,7 @@
 }
 
 .list__editor zn-input {
-  width: 130px;
+  width: 150px;
 }
 
 .list__editor-separator {
@@ -407,16 +526,14 @@
   display: inline-flex;
   align-items: center;
   gap: var(--zn-spacing-2x-small);
-  padding: 4px var(--zn-spacing-x-small);
+  padding: 6px var(--zn-spacing-small);
   border: none;
   border-radius: var(--zn-border-radius);
   background: none;
   color: rgb(var(--zn-text));
   font-family: inherit;
-  font-size: var(--zn-font-size-x-small);
+  font-size: var(--zn-font-size-small);
   font-weight: var(--zn-font-weight-semibold, 600);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
 

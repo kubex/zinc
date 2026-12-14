@@ -73,7 +73,7 @@ describe('<zn-form-actions>', () => {
     const actions = form.querySelector('zn-form-actions')!;
     const input = form.querySelector('input')!;
     const visible = async () => {
-      await Promise.all(actions.getAnimations().map(animation => animation.finished));
+      await Promise.all(actions.getAnimations().map(animation => animation.finished.catch(() => undefined)));
       return getComputedStyle(actions).display !== 'none';
     };
     const type = (value: string) => {

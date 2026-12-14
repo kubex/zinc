@@ -196,14 +196,57 @@
   border-top-color: var(--zn-color-neutral-200);
 }
 
-.calendar__slot--open {
-  border-top-color: transparent;
+// Blocks are inset from the column edges and rounded at each run's ends so neighbouring days read as separate spans.
+.calendar__slot--open,
+.calendar__slot--reduced {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px 3px 0;
+  }
+}
+
+.calendar__slot--open::before {
   background-color: var(--open-color);
 }
 
-.calendar__slot--reduced {
-  border-top-color: transparent;
+.calendar__slot--reduced::before {
   background-color: var(--reduced-color);
+}
+
+.calendar__slot--start::before {
+  top: 1px;
+  border-top-left-radius: var(--zn-border-radius);
+  border-top-right-radius: var(--zn-border-radius);
+}
+
+.calendar__slot--end::before {
+  bottom: 2px;
+  border-bottom-left-radius: var(--zn-border-radius);
+  border-bottom-right-radius: var(--zn-border-radius);
+}
+
+.calendar__label {
+  position: absolute;
+  z-index: 1;
+  top: 3px;
+  left: calc(3px + var(--zn-spacing-x-small));
+  right: 3px;
+  overflow: hidden;
+  color: var(--zn-color-neutral-0);
+  font-size: var(--zn-font-size-x-small);
+  font-weight: var(--zn-font-weight-semibold, 600);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.calendar__slot--reduced .calendar__label {
+  color: rgb(var(--zn-text));
 }
 
 .schedule-builder:not(.schedule-builder--readonly):not(.schedule-builder--disabled) .calendar__canvas {

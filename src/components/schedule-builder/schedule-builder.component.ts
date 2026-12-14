@@ -1367,18 +1367,24 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
   }
 
   private _renderCalendarColumn(day: ScheduleDay, openSpans: WeekSpan[], reductionSpans: WeekSpan[]) {
-    const slots = [];
+    const states = Array.from({length: this._slotCount}, (_, index) => this._slotState(day, index, openSpans, reductionSpans));
+    const slots = states.map((slotState, index) => {
+      const isStart = slotState !== 'closed' && states[index - 1] !== slotState;
+      const isEnd = slotState !== 'closed' && states[index + 1] !== slotState;
+      let end = index;
+      if (isStart) while (states[end + 1] === slotState) end++;
+      const showLabel = isStart && end > index;
 
-    for (let index = 0; index < this._slotCount; index++) {
-      const slotState = this._slotState(day, index, openSpans, reductionSpans);
-      slots.push(html`
+      return html`
         <div class=${classMap({
           'calendar__slot': true,
           'calendar__slot--open': slotState === 'open',
           'calendar__slot--reduced': slotState === 'reduced',
-          'calendar__slot--hour': index % this._slotsPerHour === 0
-        })}></div>`);
-    }
+          'calendar__slot--hour': index % this._slotsPerHour === 0,
+          'calendar__slot--start': isStart,
+          'calendar__slot--end': isEnd
+        })}>${showLabel ? html`<span class="calendar__label">${this._formatTime(formatMinutes(this._startMinute + index * this._interval))}–${this._formatTime(formatMinutes(this._startMinute + (end + 1) * this._interval))}</span>` : nothing}</div>`;
+    });
 
     return html`
       <div class="calendar__col">${slots}</div>`;

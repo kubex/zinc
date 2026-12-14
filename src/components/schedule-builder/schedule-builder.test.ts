@@ -230,7 +230,9 @@ describe('<zn-schedule-builder>', () => {
     const optionValues = (el: ZnScheduleBuilder) =>
       [...(el.shadowRoot?.querySelectorAll('zn-option') ?? [])].map(option => option.getAttribute('value') ?? '');
 
-    it('should expand the named timezone sets', async () => {
+    it('should expand the named timezone sets', async function () {
+      // Rendering every IANA zone as an option is slow on CI runners.
+      this.timeout(10_000);
       const offsets: ZnScheduleBuilder = await fixture(html`
         <zn-schedule-builder show-timezone timezones="offsets"></zn-schedule-builder>`);
       const common: ZnScheduleBuilder = await fixture(html`

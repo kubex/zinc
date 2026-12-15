@@ -237,9 +237,9 @@ export default class ZnRadioGroup extends ZincElement implements ZincFormControl
     const radios = this.getAllRadios().filter(radio => !radio.disabled);
     const checkedRadio = radios.find(radio => radio.checked) ?? radios[0];
     const isSelectKey = event.key === ' ' || event.key === 'Enter';
-    // Each radio is its own tab stop, so Space/Enter select the focused radio rather than the checked one.
+    // Keys act from the focused radio, which is the checked one unless nothing is checked yet.
     const focusedRadio = (event.target as HTMLElement).closest<ZnRadio>('zn-radio');
-    const fromRadio = isSelectKey && focusedRadio && radios.includes(focusedRadio) ? focusedRadio : checkedRadio;
+    const fromRadio = focusedRadio && radios.includes(focusedRadio) ? focusedRadio : checkedRadio;
     const incr = isSelectKey ? 0 : ['ArrowUp', 'ArrowLeft'].includes(event.key) ? -1 : 1;
     let index = radios.indexOf(fromRadio) + incr;
 
@@ -301,6 +301,14 @@ export default class ZnRadioGroup extends ZincElement implements ZincFormControl
     );
     this.syncScale();
     this.syncSegment();
+    this.syncTabStops();
+  }
+
+  /** Keeps one Tab stop for the group, on the checked radio or else the first enabled one; arrows move between them. */
+  private syncTabStops() {
+    const radios = this.getAllRadios();
+    const stop = radios.find(radio => radio.checked && !radio.disabled) ?? radios.find(radio => !radio.disabled);
+    radios.forEach(radio => (radio.tabbable = radio === stop));
   }
 
   private syncScale() {
@@ -330,6 +338,7 @@ export default class ZnRadioGroup extends ZincElement implements ZincFormControl
     radios.forEach(radio => (radio.checked = radio.value === this.value));
     this.syncScale();
     this.syncSegment();
+    this.syncTabStops();
     this.formControlController.setValidity(this.validity?.valid);
   }
 

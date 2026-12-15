@@ -135,6 +135,9 @@ export default class ZnRadio extends ZincElement implements ZincFormControl {
   /** Draws the radio as a menu row, ticked at the end when checked. Set by a radio group with `menu`. */
   @property({type: Boolean, reflect: true}) menu = false;
 
+  /** Whether Tab stops on the radio. A radio group keeps only one of its radios tabbable. */
+  @property({type: Boolean, attribute: false}) tabbable = true;
+
   /** The default value of the form control. Primarily used for resetting the form control. */
   @defaultValue('checked') defaultChecked = false;
 
@@ -355,6 +358,7 @@ export default class ZnRadio extends ZincElement implements ZincFormControl {
             .disabled=${this.disabled}
             .required=${this.required}
             aria-checked=${this.checked ? 'true' : 'false'}
+            tabindex=${this.tabbable ? '0' : '-1'}
             aria-describedby=${hasDescription ? 'description' : ''}
             @click=${this.handleClick}
             @input=${this.handleInput}

@@ -24,6 +24,27 @@ describe('<zn-radio-group>', () => {
     });
   });
 
+  it('keeps a single tab stop on the checked radio, or the first one when none is checked', async () => {
+    const el = await fixture<HTMLElement & { value: string }>(html`
+      <zn-radio-group>
+        <zn-radio value="one">One</zn-radio>
+        <zn-radio value="two">Two</zn-radio>
+        <zn-radio value="three">Three</zn-radio>
+      </zn-radio-group>
+    `);
+    const radios = [...el.querySelectorAll<HTMLElement & { updateComplete: Promise<boolean> }>('zn-radio')];
+    const stops = async () => {
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      await Promise.all(radios.map(radio => radio.updateComplete));
+      return radios.map(radio => radio.shadowRoot!.querySelector('input')!.tabIndex);
+    };
+
+    expect(await stops()).to.deep.equal([0, -1, -1]);
+
+    el.value = 'three';
+    expect(await stops()).to.deep.equal([-1, -1, 0]);
+  });
+
   it('selects the next radio and emits zn-change on arrow key', async () => {
     const el = await fixture<HTMLElement & { value: string }>(html`
       <zn-radio-group value="one">

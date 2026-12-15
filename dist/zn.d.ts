@@ -14976,14 +14976,8 @@ declare module "components/theme-editor/index" {
         }
     }
 }
-declare module "components/schedule-builder/schedule-builder.component" {
-    import { type CSSResultGroup } from 'lit';
-    import ZincElement from "internal/zinc-element";
-    import ZnIcon from "components/icon/index";
-    import ZnInput from "components/input/index";
-    import ZnOption from "components/option/index";
-    import ZnSelect from "components/select/index";
-    import type { ZincFormControl } from "internal/zinc-element";
+declare module "components/schedule-builder/schedule" {
+    /** Pure schedule model shared by the schedule builder and timeline. */
     /** The seven weekday keys used throughout the schedule. */
     export type ScheduleDay = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
     /** A single opening period within a day. Times are `HH:MM` in the schedule's own timezone. */
@@ -15019,12 +15013,123 @@ declare module "components/schedule-builder/schedule-builder.component" {
         days: ScheduleDayMap;
         exceptions: ScheduleException[];
     }
-    export type ScheduleView = 'calendar' | 'form';
+    export const DAY_KEYS: ScheduleDay[];
+    export const DAY_LABELS: Record<ScheduleDay, {
+        short: string;
+        long: string;
+    }>;
+    export const MINUTES_IN_DAY: number;
+    export function emptyDays(): ScheduleDayMap;
+    /** Parses `HH:MM`, `H:MM` or `HH:MM:SS` into minutes past midnight. `24:00` is accepted as end of day. */
+    export function parseTime(value: unknown): number | null;
+    export function formatHours(minutes: number): string;
+    /** A length of time as hours and minutes, such as `7h 30m` or `4h`. */
+    export function formatDuration(minutes: number): string;
+    export function formatMinutes(minutes: number): string;
+    /** Sorts, drops zero-length/invalid periods and merges overlapping or touching ones. */
+    export function normaliseRanges(ranges: ScheduleRange[]): ScheduleRange[];
+    /** Accepts `{start, end}` objects as well as the `"08:00-18:00"` shorthand. */
+    export function coerceRanges(input: unknown): ScheduleRange[];
+    export function unionSpan(ranges: ScheduleRange[], start: number, end: number): ScheduleRange[];
+    export function subtractSpan(ranges: ScheduleRange[], start: number, end: number): ScheduleRange[];
+    export function totalMinutes(ranges: ScheduleRange[]): number;
+    export function parseDate(value: string | undefined): Date | null;
+    export function exceptionStart(exception: ScheduleException): Date | null;
+    export function exceptionEnd(exception: ScheduleException): Date | null;
+    /**
+     * The weekdays an exception changes. The builder edits a repeating weekly pattern, so only
+     * exceptions that describe a change to that pattern are drawn against it: ones that name their
+     * `days`, and ones whose date window is at least a full week. A one-off date is a single occurrence,
+     * not a pattern, so it rides along in the value but is never painted onto the week.
+     */
+    export function exceptionWeekdays(exception: ScheduleException): ScheduleDay[];
+    /**
+     * The hours an exception leaves open. `null` means the exception carries no hours of its own and is
+     * purely informational, so the weekly pattern stands.
+     */
+    export function exceptionRanges(exception: ScheduleException): ScheduleRange[] | null;
+    /**
+     * A half-open `[start, end)` span of week minutes, where 0 is Monday 00:00 and 10080 is the end of
+     * Sunday. Timezone conversion is a rotation of the whole week, so spans — not per-day ranges — are
+     * the representation everything is converted in.
+     */
+    export type WeekSpan = [number, number];
+    export const WEEK_MINUTES: number;
+    export function normaliseSpans(spans: WeekSpan[]): WeekSpan[];
+    export function daysToSpans(days: ScheduleDayMap): WeekSpan[];
+    export function spansToDays(spans: WeekSpan[]): ScheduleDayMap;
+    /** Rotates spans around the week, splitting any that wrap past Sunday midnight. */
+    export function shiftSpans(spans: WeekSpan[], delta: number): WeekSpan[];
+    export function shiftDays(days: ScheduleDayMap, delta: number): ScheduleDayMap;
+    export function subtractSpans(spans: WeekSpan[], remove: WeekSpan[]): WeekSpan[];
+    export function spansCover(spans: WeekSpan[], minute: number): boolean;
+    /**
+     * The offset of a timezone from UTC in minutes at a given moment, positive east of Greenwich.
+     * Returns 0 for an empty or unrecognised zone so a typo degrades to "no conversion".
+     */
+    export function timezoneOffset(timeZone: string, reference: Date): number;
+    export function formatOffset(minutes: number): string;
+    /** A zone offered by the picker, optionally under a friendlier name than its IANA one. */
+    export interface TimezoneOption {
+        zone: string;
+        label?: string;
+    }
+    /** `Europe/London (UTC+01:00)`, or just `UTC` for the zone that needs no explaining. */
+    export function formatZone(option: TimezoneOption, reference: Date): string;
+    export function localTimezone(): string;
+    /** Reads a JSON string, a full `ScheduleValue` or a bare day map; `null` when the JSON doesn't parse. */
+    export function parseSchedule(input: unknown): ScheduleValue | null;
+    /** The week spans the exceptions take away from the weekly pattern, in the schedule's own timezone. */
+    export function exceptionReductions(exceptions: ScheduleException[]): WeekSpan[];
+    /** The parts of `spans` that fall on one weekday, as minutes past that day's midnight. */
+    export function daySpans(spans: WeekSpan[], day: ScheduleDay): WeekSpan[];
+    /** The weekday and minute it is now in a timezone; the viewer's own when `timeZone` is empty. */
+    export function nowInZone(timeZone: string, now?: Date): {
+        day: ScheduleDay;
+        minute: number;
+    };
+}
+declare module "components/schedule-timeline/timeline" {
+    import type { WeekSpan } from "components/schedule-builder/schedule";
+    /** The minutes of the day a timeline draws, `[start, end)`. */
+    export type TimelineWindow = [number, number];
+    /** Hour marks for the axis: every 1, 2, 3, 4 or 6 hours, whichever keeps it to nine labels or fewer. */
+    export function timelineTicks([start, end]: TimelineWindow): number[];
+    export function renderTimelineAxis(window: TimelineWindow, format: (minute: number) => string): import("lit-html").TemplateResult<1>;
+    /**
+     * The inside of one day's track: grid lines, a bar per open span and a hatched overlay where an
+     * exception takes hours away. Spans are minutes past that day's midnight.
+     */
+    export function renderTimelineTrack(window: TimelineWindow, open: WeekSpan[], reduced: WeekSpan[], options?: {
+        selected?: number;
+        now?: number | null;
+        reducedLabel?: string;
+        /** Labels each open bar with its start and end. */
+        format?: (minute: number) => string;
+    }): import("lit-html").TemplateResult<1>;
+}
+declare module "components/schedule-builder/schedule-builder.component" {
+    import { type CSSResultGroup, type TemplateResult } from 'lit';
+    import ZincElement from "internal/zinc-element";
+    import ZnIcon from "components/icon/index";
+    import ZnDropdown from "components/dropdown/index";
+    import ZnInput from "components/input/index";
+    import ZnMenu from "components/menu/index";
+    import ZnMenuItem from "components/menu-item/index";
+    import ZnOption from "components/option/index";
+    import ZnPopup from "components/popup/index";
+    import ZnRadio from "components/radio/index";
+    import ZnRadioGroup from "components/radio-group/index";
+    import ZnSelect from "components/select/index";
+    import type { ZincFormControl } from "internal/zinc-element";
+    import type { ScheduleDay, ScheduleDayMap, ScheduleException, ScheduleRange, ScheduleValue } from "components/schedule-builder/schedule";
+    export type { ScheduleDay, ScheduleDayMap, ScheduleException, ScheduleRange, ScheduleValue } from "components/schedule-builder/schedule";
+    export type ScheduleView = 'calendar' | 'form' | 'timeline';
     /** The named sets accepted by `timezones`, alongside explicit IANA names. */
     export type ScheduleTimezoneSet = 'en' | 'offsets' | 'common' | 'all';
     /**
-     * @summary Builds a weekly opening-hours schedule as a drag-to-paint calendar or a compact list of
-     * time ranges, and posts the result as JSON.
+     * @summary Builds a weekly opening-hours schedule as a drag-to-paint calendar, a compact list of
+     * time ranges or a timeline of a bar per day, and posts the result as JSON.
      * @documentation https://zinc.style/components/schedule-builder
      * @status experimental
      * @since 1.0
@@ -15044,6 +15149,7 @@ declare module "components/schedule-builder/schedule-builder.component" {
      * @csspart toolbar - The row above the builder holding the hint, legend and view toggle.
      * @csspart calendar - The calendar view wrapper.
      * @csspart list - The form (list) view wrapper.
+     * @csspart timeline - The timeline view wrapper.
      * @csspart summary - The summary panel beside the calendar.
      *
      * @cssproperty --slot-height - The height of a single time slot in the calendar. Defaults to `18px`.
@@ -15055,9 +15161,15 @@ declare module "components/schedule-builder/schedule-builder.component" {
         static styles: CSSResultGroup;
         static formAssociated: boolean;
         static dependencies: {
+            'zn-dropdown': typeof ZnDropdown;
             'zn-icon': typeof ZnIcon;
             'zn-input': typeof ZnInput;
+            'zn-menu': typeof ZnMenu;
+            'zn-menu-item': typeof ZnMenuItem;
             'zn-option': typeof ZnOption;
+            'zn-popup': typeof ZnPopup;
+            'zn-radio': typeof ZnRadio;
+            'zn-radio-group': typeof ZnRadioGroup;
             'zn-select': typeof ZnSelect;
         };
         private readonly formControlController;
@@ -15065,10 +15177,13 @@ declare module "components/schedule-builder/schedule-builder.component" {
         private readonly localize;
         private readonly internals;
         private canvas;
+        private cursor;
         private _days;
         private _exceptions;
         private _dragPreview;
         private _editing;
+        private _focusPopup;
+        private readonly _selectedBarAnchor;
         private _dragMode;
         private _dragAnchor;
         private _dragPointerId;
@@ -15217,18 +15332,24 @@ declare module "components/schedule-builder/schedule-builder.component" {
         /** The week minute a calendar cell sits on, measured from Monday 00:00. */
         private _slotMinute;
         private _slotState;
+        private _handleCanvasPointerLeave;
+        private _moveCursor;
         private _pointerPosition;
         /** Paints the rectangle between the drag anchor and the cursor onto a copy of the shown schedule. */
         private _buildDragPreview;
         private _handleCanvasPointerDown;
         private _handleCanvasPointerMove;
+        /** In the timeline a press on a bar may be a click that opens it, so it only paints once the pointer moves off. */
+        private _dragPreviewAt;
         private _handleCanvasPointerUp;
         private _handleCanvasPointerCancel;
-        private _handleViewToggle;
+        private _handleViewChange;
         /** Picks a sensible slot for a newly added range: the first hour-wide gap in the day. */
         private _nextFreeRange;
         private _handleAddRange;
         private _openEditor;
+        private _focusEditorInput;
+        private _handlePopupReposition;
         /** Focuses a day's range chip, clamped to the chips there are; the day's "Add range" button when it has none. */
         private _focusRangeChip;
         private _handleRemoveRange;
@@ -15243,13 +15364,19 @@ declare module "components/schedule-builder/schedule-builder.component" {
         private _renderCalendar;
         private _renderCalendarColumn;
         private _renderSummary;
+        private _renderTimeline;
+        private _renderTimelineTotal;
+        private _handleCopyRange;
+        /** The range editor, anchored under the selected bar. */
+        private _renderTimelinePopup;
         private _renderList;
         private _renderListRow;
         private _renderRangeChip;
         private _renderRangeEditor;
         /** The exception annotation shown against a day in the form view. */
         private _dayNote;
-        render(): import("lit-html").TemplateResult<1>;
+        updated(): void;
+        render(): TemplateResult<1>;
     }
 }
 declare module "components/schedule-builder/index" {
@@ -15259,6 +15386,71 @@ declare module "components/schedule-builder/index" {
     global {
         interface HTMLElementTagNameMap {
             'zn-schedule-builder': ZnScheduleBuilder;
+        }
+    }
+}
+declare module "components/schedule-timeline/schedule-timeline.component" {
+    import { type CSSResultGroup } from 'lit';
+    import ZincElement from "internal/zinc-element";
+    import type { ScheduleDay, ScheduleValue } from "components/schedule-builder/schedule";
+    /**
+     * @summary Shows a weekly schedule read-only, as one horizontal bar of open hours per day.
+     * @documentation https://zinc.style/components/schedule-timeline
+     * @status experimental
+     * @since 1.0
+     *
+     * @csspart base - The component's base wrapper.
+     *
+     * @cssproperty --open-color - The fill used for open hours.
+     * @cssproperty --reduced-color - The fill used for hours an exception removes.
+     */
+    export default class ZnScheduleTimeline extends ZincElement {
+        static styles: CSSResultGroup;
+        /** The schedule as JSON, in the same shape `zn-schedule-builder` posts. */
+        value: string;
+        /** The first hour drawn. */
+        startHour: number;
+        /** The last hour drawn. */
+        endHour: number;
+        /** The weekday the week starts on. */
+        weekStart: ScheduleDay;
+        /** Shows a single day instead of the week: a weekday key, or `today` in the display timezone. */
+        day: ScheduleDay | 'today' | '';
+        /** Displays times as 12 or 24 hour. */
+        timeFormat: '12' | '24';
+        /**
+         * The IANA timezone the hours are shown in, or `auto` for the viewer's own. Defaults to the
+         * schedule's own timezone.
+         */
+        displayTimezone: string;
+        /** The word shown against days with no hours. */
+        closedLabel: string;
+        /** Marks the current time on today's row. */
+        showNow: boolean;
+        /** Hides the ranges written out beside each bar. */
+        hideSummary: boolean;
+        private _schedule;
+        private _clock;
+        /** The schedule as a plain object. Assigning to it replaces the value. */
+        get schedule(): ScheduleValue;
+        set schedule(schedule: ScheduleValue);
+        handleValueChange(): void;
+        handleShowNowChange(): void;
+        connectedCallback(): void;
+        disconnectedCallback(): void;
+        private get _displayZone();
+        private get _window();
+        private _formatTime;
+        render(): import("lit-html").TemplateResult<1>;
+    }
+}
+declare module "components/schedule-timeline/index" {
+    import ZnScheduleTimeline from "components/schedule-timeline/schedule-timeline.component";
+    export * from "components/schedule-timeline/schedule-timeline.component";
+    export default ZnScheduleTimeline;
+    global {
+        interface HTMLElementTagNameMap {
+            'zn-schedule-timeline': ZnScheduleTimeline;
         }
     }
 }
@@ -16502,6 +16694,7 @@ declare module "zinc" {
     export { default as SlashMenu } from "components/slash-menu/index";
     export { default as SlashItem } from "components/slash-item/index";
     export { default as ScheduleBuilder } from "components/schedule-builder/index";
+    export { default as ScheduleTimeline } from "components/schedule-timeline/index";
     export { default as Thumbnail } from "components/thumbnail/index";
     export { default as ThumbnailGroup } from "components/thumbnail-group/index";
     export { default as Background } from "components/background/index";

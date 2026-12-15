@@ -48935,6 +48935,10 @@
               "name": "list"
             },
             {
+              "description": "The timeline view wrapper.",
+              "name": "timeline"
+            },
+            {
               "description": "The summary panel beside the calendar.",
               "name": "summary"
             }
@@ -48966,7 +48970,7 @@
                 "text": "object"
               },
               "static": true,
-              "default": "{ 'zn-icon': ZnIcon, 'zn-input': ZnInput, 'zn-option': ZnOption, 'zn-select': ZnSelect, }"
+              "default": "{ 'zn-dropdown': ZnDropdown, 'zn-icon': ZnIcon, 'zn-input': ZnInput, 'zn-menu': ZnMenu, 'zn-menu-item': ZnMenuItem, 'zn-option': ZnOption, 'zn-popup': ZnPopup, 'zn-radio': ZnRadio, 'zn-radio-group': ZnRadioGroup, 'zn-select': ZnSelect, }"
             },
             {
               "kind": "field",
@@ -49008,6 +49012,14 @@
             },
             {
               "kind": "field",
+              "name": "cursor",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
               "name": "_days",
               "type": {
                 "text": "ScheduleDayMap"
@@ -49040,6 +49052,25 @@
               },
               "privacy": "private",
               "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "_focusPopup",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "_selectedBarAnchor",
+              "type": {
+                "text": "VirtualElement"
+              },
+              "privacy": "private",
+              "readonly": true,
+              "default": "{ getBoundingClientRect: () => this.shadowRoot?.querySelector('.timeline__bar--selected')?.getBoundingClientRect() ?? new DOMRect() }"
             },
             {
               "kind": "field",
@@ -49872,6 +49903,24 @@
               ]
             },
             {
+              "kind": "field",
+              "name": "_handleCanvasPointerLeave",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "_moveCursor",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                }
+              ]
+            },
+            {
               "kind": "method",
               "name": "_pointerPosition",
               "privacy": "private",
@@ -49919,6 +49968,20 @@
               "privacy": "private"
             },
             {
+              "kind": "method",
+              "name": "_dragPreviewAt",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "position",
+                  "type": {
+                    "text": "{ col: number; row: number }"
+                  }
+                }
+              ],
+              "description": "In the timeline a press on a bar may be a click that opens it, so it only paints once the pointer moves off."
+            },
+            {
               "kind": "field",
               "name": "_handleCanvasPointerUp",
               "privacy": "private"
@@ -49930,13 +49993,13 @@
             },
             {
               "kind": "method",
-              "name": "_handleViewToggle",
+              "name": "_handleViewChange",
               "privacy": "private",
               "parameters": [
                 {
-                  "name": "view",
+                  "name": "event",
                   "type": {
-                    "text": "ScheduleView"
+                    "text": "Event"
                   }
                 }
               ]
@@ -49991,6 +50054,16 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "_focusEditorInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "_handlePopupReposition",
+              "privacy": "private"
             },
             {
               "kind": "method",
@@ -50166,6 +50239,87 @@
             },
             {
               "kind": "method",
+              "name": "_renderTimeline",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "_renderTimelineTotal",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "day",
+                  "type": {
+                    "text": "ScheduleDay"
+                  }
+                },
+                {
+                  "name": "days",
+                  "type": {
+                    "text": "ScheduleDayMap"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_handleCopyRange",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "day",
+                  "type": {
+                    "text": "ScheduleDay"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "group",
+                  "type": {
+                    "text": "CopyGroup"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_renderTimelinePopup",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "day",
+                  "type": {
+                    "text": "ScheduleDay"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "range",
+                  "type": {
+                    "text": "ScheduleRange"
+                  }
+                }
+              ],
+              "description": "The range editor, anchored under the selected bar."
+            },
+            {
+              "kind": "method",
               "name": "_renderList",
               "privacy": "private"
             },
@@ -50240,6 +50394,13 @@
                   "name": "range",
                   "type": {
                     "text": "ScheduleRange"
+                  }
+                },
+                {
+                  "name": "actions",
+                  "optional": true,
+                  "type": {
+                    "text": "TemplateResult"
                   }
                 }
               ]
@@ -50481,11 +50642,11 @@
             "name": "ZincElement",
             "module": "/src/internal/zinc-element"
           },
-          "summary": "Builds a weekly opening-hours schedule as a drag-to-paint calendar or a compact list of\ntime ranges, and posts the result as JSON.",
+          "summary": "Builds a weekly opening-hours schedule as a drag-to-paint calendar, a compact list of\ntime ranges or a timeline of a bar per day, and posts the result as JSON.",
           "tagNameWithoutPrefix": "schedule-builder",
           "tagName": "zn-schedule-builder",
           "customElement": true,
-          "jsDoc": "/**\n * @summary Builds a weekly opening-hours schedule as a drag-to-paint calendar or a compact list of\n * time ranges, and posts the result as JSON.\n * @documentation https://zinc.style/components/schedule-builder\n * @status experimental\n * @since 1.0\n *\n * @dependency zn-icon\n * @dependency zn-input\n * @dependency zn-option\n * @dependency zn-select\n *\n * @event zn-change - Emitted when the schedule changes.\n *\n * @slot label - The schedule's label. Alternatively, use the `label` attribute.\n * @slot help-text - Text that describes how to use the schedule. Alternatively, use the `help-text` attribute.\n *\n * @csspart form-control - The form control that wraps the builder, label and help text.\n * @csspart base - The component's base wrapper.\n * @csspart toolbar - The row above the builder holding the hint, legend and view toggle.\n * @csspart calendar - The calendar view wrapper.\n * @csspart list - The form (list) view wrapper.\n * @csspart summary - The summary panel beside the calendar.\n *\n * @cssproperty --slot-height - The height of a single time slot in the calendar. Defaults to `18px`.\n * @cssproperty --gutter-width - The width of the calendar's time gutter. Defaults to `64px`.\n * @cssproperty --open-color - The fill used for open hours.\n * @cssproperty --reduced-color - The fill used for hours an exception removes.\n */",
+          "jsDoc": "/**\n * @summary Builds a weekly opening-hours schedule as a drag-to-paint calendar, a compact list of\n * time ranges or a timeline of a bar per day, and posts the result as JSON.\n * @documentation https://zinc.style/components/schedule-builder\n * @status experimental\n * @since 1.0\n *\n * @dependency zn-icon\n * @dependency zn-input\n * @dependency zn-option\n * @dependency zn-select\n *\n * @event zn-change - Emitted when the schedule changes.\n *\n * @slot label - The schedule's label. Alternatively, use the `label` attribute.\n * @slot help-text - Text that describes how to use the schedule. Alternatively, use the `help-text` attribute.\n *\n * @csspart form-control - The form control that wraps the builder, label and help text.\n * @csspart base - The component's base wrapper.\n * @csspart toolbar - The row above the builder holding the hint, legend and view toggle.\n * @csspart calendar - The calendar view wrapper.\n * @csspart list - The form (list) view wrapper.\n * @csspart timeline - The timeline view wrapper.\n * @csspart summary - The summary panel beside the calendar.\n *\n * @cssproperty --slot-height - The height of a single time slot in the calendar. Defaults to `18px`.\n * @cssproperty --gutter-width - The width of the calendar's time gutter. Defaults to `64px`.\n * @cssproperty --open-color - The fill used for open hours.\n * @cssproperty --reduced-color - The fill used for hours an exception removes.\n */",
           "documentation": "https://zinc.style/components/schedule-builder",
           "status": "experimental",
           "since": "1.0",
@@ -50500,10 +50661,362 @@
       "exports": [
         {
           "kind": "js",
+          "name": "ScheduleDay",
+          "declaration": {
+            "name": "ScheduleDay",
+            "module": "./schedule"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ScheduleDayMap",
+          "declaration": {
+            "name": "ScheduleDayMap",
+            "module": "./schedule"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ScheduleException",
+          "declaration": {
+            "name": "ScheduleException",
+            "module": "./schedule"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ScheduleRange",
+          "declaration": {
+            "name": "ScheduleRange",
+            "module": "./schedule"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ScheduleValue",
+          "declaration": {
+            "name": "ScheduleValue",
+            "module": "./schedule"
+          }
+        },
+        {
+          "kind": "js",
           "name": "default",
           "declaration": {
             "name": "ZnScheduleBuilder",
             "module": "components/schedule-builder/schedule-builder.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/schedule-timeline/schedule-timeline.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ZnScheduleTimeline",
+          "cssProperties": [
+            {
+              "description": "The fill used for open hours.",
+              "name": "--open-color"
+            },
+            {
+              "description": "The fill used for hours an exception removes.",
+              "name": "--reduced-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The component's base wrapper.",
+              "name": "base"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The schedule as JSON, in the same shape `zn-schedule-builder` posts.",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "startHour",
+              "type": {
+                "text": "number"
+              },
+              "default": "6",
+              "description": "The first hour drawn.",
+              "attribute": "start-hour"
+            },
+            {
+              "kind": "field",
+              "name": "endHour",
+              "type": {
+                "text": "number"
+              },
+              "default": "22",
+              "description": "The last hour drawn.",
+              "attribute": "end-hour"
+            },
+            {
+              "kind": "field",
+              "name": "weekStart",
+              "type": {
+                "text": "ScheduleDay"
+              },
+              "default": "'mon'",
+              "description": "The weekday the week starts on.",
+              "attribute": "week-start"
+            },
+            {
+              "kind": "field",
+              "name": "day",
+              "type": {
+                "text": "ScheduleDay | 'today' | ''"
+              },
+              "default": "''",
+              "description": "Shows a single day instead of the week: a weekday key, or `today` in the display timezone.",
+              "attribute": "day"
+            },
+            {
+              "kind": "field",
+              "name": "timeFormat",
+              "type": {
+                "text": "'12' | '24'"
+              },
+              "default": "'24'",
+              "description": "Displays times as 12 or 24 hour.",
+              "attribute": "time-format"
+            },
+            {
+              "kind": "field",
+              "name": "displayTimezone",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The IANA timezone the hours are shown in, or `auto` for the viewer's own. Defaults to the\nschedule's own timezone.",
+              "attribute": "display-timezone"
+            },
+            {
+              "kind": "field",
+              "name": "closedLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Closed'",
+              "description": "The word shown against days with no hours.",
+              "attribute": "closed-label"
+            },
+            {
+              "kind": "field",
+              "name": "showNow",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Marks the current time on today's row.",
+              "attribute": "show-now"
+            },
+            {
+              "kind": "field",
+              "name": "hideSummary",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the ranges written out beside each bar.",
+              "attribute": "hide-summary"
+            },
+            {
+              "kind": "field",
+              "name": "_schedule",
+              "type": {
+                "text": "ScheduleValue"
+              },
+              "privacy": "private",
+              "default": "{days: emptyDays(), exceptions: []}"
+            },
+            {
+              "kind": "field",
+              "name": "_clock",
+              "type": {
+                "text": "ReturnType<typeof setInterval> | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "schedule",
+              "type": {
+                "text": "ScheduleValue"
+              },
+              "description": "The schedule as a plain object. Assigning to it replaces the value."
+            },
+            {
+              "kind": "method",
+              "name": "handleValueChange"
+            },
+            {
+              "kind": "method",
+              "name": "handleShowNowChange"
+            },
+            {
+              "kind": "field",
+              "name": "_displayZone",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "_window",
+              "type": {
+                "text": "TimelineWindow"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_formatTime",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "minutes",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The schedule as JSON, in the same shape `zn-schedule-builder` posts.",
+              "fieldName": "value"
+            },
+            {
+              "name": "start-hour",
+              "type": {
+                "text": "number"
+              },
+              "default": "6",
+              "description": "The first hour drawn.",
+              "fieldName": "startHour"
+            },
+            {
+              "name": "end-hour",
+              "type": {
+                "text": "number"
+              },
+              "default": "22",
+              "description": "The last hour drawn.",
+              "fieldName": "endHour"
+            },
+            {
+              "name": "week-start",
+              "type": {
+                "text": "ScheduleDay"
+              },
+              "default": "'mon'",
+              "description": "The weekday the week starts on.",
+              "fieldName": "weekStart"
+            },
+            {
+              "name": "day",
+              "type": {
+                "text": "ScheduleDay | 'today' | ''"
+              },
+              "default": "''",
+              "description": "Shows a single day instead of the week: a weekday key, or `today` in the display timezone.",
+              "fieldName": "day"
+            },
+            {
+              "name": "time-format",
+              "type": {
+                "text": "'12' | '24'"
+              },
+              "default": "'24'",
+              "description": "Displays times as 12 or 24 hour.",
+              "fieldName": "timeFormat"
+            },
+            {
+              "name": "display-timezone",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The IANA timezone the hours are shown in, or `auto` for the viewer's own. Defaults to the\nschedule's own timezone.",
+              "fieldName": "displayTimezone"
+            },
+            {
+              "name": "closed-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Closed'",
+              "description": "The word shown against days with no hours.",
+              "fieldName": "closedLabel"
+            },
+            {
+              "name": "show-now",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Marks the current time on today's row.",
+              "fieldName": "showNow"
+            },
+            {
+              "name": "hide-summary",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the ranges written out beside each bar.",
+              "fieldName": "hideSummary"
+            }
+          ],
+          "superclass": {
+            "name": "ZincElement",
+            "module": "/src/internal/zinc-element"
+          },
+          "summary": "Shows a weekly schedule read-only, as one horizontal bar of open hours per day.",
+          "tagNameWithoutPrefix": "schedule-timeline",
+          "tagName": "zn-schedule-timeline",
+          "customElement": true,
+          "jsDoc": "/**\n * @summary Shows a weekly schedule read-only, as one horizontal bar of open hours per day.\n * @documentation https://zinc.style/components/schedule-timeline\n * @status experimental\n * @since 1.0\n *\n * @csspart base - The component's base wrapper.\n *\n * @cssproperty --open-color - The fill used for open hours.\n * @cssproperty --reduced-color - The fill used for hours an exception removes.\n */",
+          "documentation": "https://zinc.style/components/schedule-timeline",
+          "status": "experimental",
+          "since": "1.0"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "ZnScheduleTimeline",
+            "module": "components/schedule-timeline/schedule-timeline.js"
           }
         }
       ]
@@ -53577,6 +54090,258 @@
     },
     {
       "kind": "javascript-module",
+      "path": "components/slideout/slideout.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ZnSlideout",
+          "cssProperties": [
+            {
+              "description": "The preferred width of the slideout. Note the slideout will shrink to accommodate smaller screens.",
+              "name": "--width"
+            },
+            {
+              "description": "The amount of padding to use for the header.",
+              "name": "--header-spacing"
+            },
+            {
+              "description": "The amount of padding to use for the body.",
+              "name": "--body-spacing"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The component's base wrapper.",
+              "name": "base"
+            },
+            {
+              "description": "The slideout's header. This element wraps the title and header actions.",
+              "name": "header"
+            },
+            {
+              "description": "The slideout's close button.",
+              "name": "close-button"
+            },
+            {
+              "description": "The close buttons exported `base` part.",
+              "name": "close-button__base"
+            },
+            {
+              "description": "The slideout's body.",
+              "name": "body"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The default slot.",
+              "name": ""
+            },
+            {
+              "description": "The slideout's label. Alternatively you can use the `label` attribute.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "dependencies",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ 'zn-button': ZnButton }"
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "closeWatcher",
+              "type": {
+                "text": "CloseWatcher | null"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "slideout",
+              "type": {
+                "text": "HTMLDialogElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "panel",
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "overlay",
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Indicated whether of not the slideout is open. You can toggle this attribute to show and hide the slideout, or you can\nuse the `show()` and `hide()` methods and this attribute will reflect the slideout's state.",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The slideout's label as displayed in the header. You should always include a relevant label even when using\n`no-header`, as it is required for proper accessibility. If you need to display HTML, use the `label` slot instead.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "trigger",
+              "type": {
+                "text": "string"
+              },
+              "description": "The slideout's trigger element. This is used to open the slideout when clicked. If you do not provide a trigger, you\nwill need to manually open the slideout using the `show()` method.",
+              "attribute": "trigger",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "requestClose",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "source",
+                  "type": {
+                    "text": "'close-button' | 'keyboard' | 'overlay'"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleCancel",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handleNativeClose",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "addOpenListeners",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "removeOpenListeners",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "description": "Shows the slideout."
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "description": "Hides the slideout."
+            },
+            {
+              "kind": "field",
+              "name": "closeClickHandler",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted when the slideout is opens.",
+              "name": "zn-show"
+            },
+            {
+              "description": "Emitted when the slideout is closed.",
+              "name": "zn-close"
+            },
+            {
+              "type": {
+                "text": "{ source: 'close-button' | 'keyboard' | 'overlay' }"
+              },
+              "description": "Emitted when the user attempts to close the slideout by clicking the close button, clicking the overlay, or pressing escape. Calling `event.preventDefault()` will keep the slideout open. Avoid using this unless closing the slideout will result in destructive behavior such as data loss.",
+              "name": "zn-request-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Indicated whether of not the slideout is open. You can toggle this attribute to show and hide the slideout, or you can\nuse the `show()` and `hide()` methods and this attribute will reflect the slideout's state.",
+              "fieldName": "open"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The slideout's label as displayed in the header. You should always include a relevant label even when using\n`no-header`, as it is required for proper accessibility. If you need to display HTML, use the `label` slot instead.",
+              "fieldName": "label"
+            },
+            {
+              "name": "trigger",
+              "type": {
+                "text": "string"
+              },
+              "description": "The slideout's trigger element. This is used to open the slideout when clicked. If you do not provide a trigger, you\nwill need to manually open the slideout using the `show()` method.",
+              "fieldName": "trigger"
+            }
+          ],
+          "superclass": {
+            "name": "ZincElement",
+            "module": "/src/internal/zinc-element"
+          },
+          "summary": "Slideouts slide in from the side of the screen to show extra content without leaving the page.",
+          "tagNameWithoutPrefix": "slideout",
+          "tagName": "zn-slideout",
+          "customElement": true,
+          "jsDoc": "/**\n * @summary Slideouts slide in from the side of the screen to show extra content without leaving the page.\n * @documentation https://zinc.style/components/slideout\n * @status experimental\n * @since 1.0\n *\n * @dependency zn-button\n *\n * @event zn-show - Emitted when the slideout is opens.\n * @event zn-close - Emitted when the slideout is closed.\n * @event {{ source: 'close-button' | 'keyboard' | 'overlay' }} zn-request-close - Emitted when the user attempts to\n * close the slideout by clicking the close button, clicking the overlay, or pressing escape. Calling\n * `event.preventDefault()` will keep the slideout open. Avoid using this unless closing the slideout will result in\n * destructive behavior such as data loss.\n *\n * @slot - The default slot.\n * @slot label - The slideout's label. Alternatively you can use the `label` attribute.\n *\n * @csspart base - The component's base wrapper.\n * @csspart header - The slideout's header. This element wraps the title and header actions.\n * @csspart close-button - The slideout's close button.\n * @csspart close-button__base - The close buttons exported `base` part.\n * @csspart body - The slideout's body.\n *\n * @cssproperty --width - The preferred width of the slideout. Note the slideout will shrink to accommodate smaller screens.\n * @cssproperty --header-spacing - The amount of padding to use for the header.\n * @cssproperty --body-spacing - The amount of padding to use for the body.\n */",
+          "documentation": "https://zinc.style/components/slideout",
+          "status": "experimental",
+          "since": "1.0",
+          "dependencies": [
+            "zn-button"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "ZnSlideout",
+            "module": "components/slideout/slideout.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "components/slash-menu/slash-menu.js",
       "declarations": [
         {
@@ -54206,258 +54971,6 @@
           "declaration": {
             "name": "ZnSlashMenu",
             "module": "components/slash-menu/slash-menu.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "components/slideout/slideout.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "",
-          "name": "ZnSlideout",
-          "cssProperties": [
-            {
-              "description": "The preferred width of the slideout. Note the slideout will shrink to accommodate smaller screens.",
-              "name": "--width"
-            },
-            {
-              "description": "The amount of padding to use for the header.",
-              "name": "--header-spacing"
-            },
-            {
-              "description": "The amount of padding to use for the body.",
-              "name": "--body-spacing"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The component's base wrapper.",
-              "name": "base"
-            },
-            {
-              "description": "The slideout's header. This element wraps the title and header actions.",
-              "name": "header"
-            },
-            {
-              "description": "The slideout's close button.",
-              "name": "close-button"
-            },
-            {
-              "description": "The close buttons exported `base` part.",
-              "name": "close-button__base"
-            },
-            {
-              "description": "The slideout's body.",
-              "name": "body"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The default slot.",
-              "name": ""
-            },
-            {
-              "description": "The slideout's label. Alternatively you can use the `label` attribute.",
-              "name": "label"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "dependencies",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ 'zn-button': ZnButton }"
-            },
-            {
-              "kind": "field",
-              "name": "localize",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new LocalizeController(this)"
-            },
-            {
-              "kind": "field",
-              "name": "closeWatcher",
-              "type": {
-                "text": "CloseWatcher | null"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "slideout",
-              "type": {
-                "text": "HTMLDialogElement"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "panel",
-              "type": {
-                "text": "HTMLElement"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "overlay",
-              "type": {
-                "text": "HTMLElement"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "open",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Indicated whether of not the slideout is open. You can toggle this attribute to show and hide the slideout, or you can\nuse the `show()` and `hide()` methods and this attribute will reflect the slideout's state.",
-              "attribute": "open",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "The slideout's label as displayed in the header. You should always include a relevant label even when using\n`no-header`, as it is required for proper accessibility. If you need to display HTML, use the `label` slot instead.",
-              "attribute": "label",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "trigger",
-              "type": {
-                "text": "string"
-              },
-              "description": "The slideout's trigger element. This is used to open the slideout when clicked. If you do not provide a trigger, you\nwill need to manually open the slideout using the `show()` method.",
-              "attribute": "trigger",
-              "reflects": true
-            },
-            {
-              "kind": "method",
-              "name": "requestClose",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "source",
-                  "type": {
-                    "text": "'close-button' | 'keyboard' | 'overlay'"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "handleCancel",
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "handleNativeClose",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "addOpenListeners",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "removeOpenListeners",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "show",
-              "description": "Shows the slideout."
-            },
-            {
-              "kind": "method",
-              "name": "hide",
-              "description": "Hides the slideout."
-            },
-            {
-              "kind": "field",
-              "name": "closeClickHandler",
-              "privacy": "private"
-            }
-          ],
-          "events": [
-            {
-              "description": "Emitted when the slideout is opens.",
-              "name": "zn-show"
-            },
-            {
-              "description": "Emitted when the slideout is closed.",
-              "name": "zn-close"
-            },
-            {
-              "type": {
-                "text": "{ source: 'close-button' | 'keyboard' | 'overlay' }"
-              },
-              "description": "Emitted when the user attempts to close the slideout by clicking the close button, clicking the overlay, or pressing escape. Calling `event.preventDefault()` will keep the slideout open. Avoid using this unless closing the slideout will result in destructive behavior such as data loss.",
-              "name": "zn-request-close"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "open",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Indicated whether of not the slideout is open. You can toggle this attribute to show and hide the slideout, or you can\nuse the `show()` and `hide()` methods and this attribute will reflect the slideout's state.",
-              "fieldName": "open"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "The slideout's label as displayed in the header. You should always include a relevant label even when using\n`no-header`, as it is required for proper accessibility. If you need to display HTML, use the `label` slot instead.",
-              "fieldName": "label"
-            },
-            {
-              "name": "trigger",
-              "type": {
-                "text": "string"
-              },
-              "description": "The slideout's trigger element. This is used to open the slideout when clicked. If you do not provide a trigger, you\nwill need to manually open the slideout using the `show()` method.",
-              "fieldName": "trigger"
-            }
-          ],
-          "superclass": {
-            "name": "ZincElement",
-            "module": "/src/internal/zinc-element"
-          },
-          "summary": "Slideouts slide in from the side of the screen to show extra content without leaving the page.",
-          "tagNameWithoutPrefix": "slideout",
-          "tagName": "zn-slideout",
-          "customElement": true,
-          "jsDoc": "/**\n * @summary Slideouts slide in from the side of the screen to show extra content without leaving the page.\n * @documentation https://zinc.style/components/slideout\n * @status experimental\n * @since 1.0\n *\n * @dependency zn-button\n *\n * @event zn-show - Emitted when the slideout is opens.\n * @event zn-close - Emitted when the slideout is closed.\n * @event {{ source: 'close-button' | 'keyboard' | 'overlay' }} zn-request-close - Emitted when the user attempts to\n * close the slideout by clicking the close button, clicking the overlay, or pressing escape. Calling\n * `event.preventDefault()` will keep the slideout open. Avoid using this unless closing the slideout will result in\n * destructive behavior such as data loss.\n *\n * @slot - The default slot.\n * @slot label - The slideout's label. Alternatively you can use the `label` attribute.\n *\n * @csspart base - The component's base wrapper.\n * @csspart header - The slideout's header. This element wraps the title and header actions.\n * @csspart close-button - The slideout's close button.\n * @csspart close-button__base - The close buttons exported `base` part.\n * @csspart body - The slideout's body.\n *\n * @cssproperty --width - The preferred width of the slideout. Note the slideout will shrink to accommodate smaller screens.\n * @cssproperty --header-spacing - The amount of padding to use for the header.\n * @cssproperty --body-spacing - The amount of padding to use for the body.\n */",
-          "documentation": "https://zinc.style/components/slideout",
-          "status": "experimental",
-          "since": "1.0",
-          "dependencies": [
-            "zn-button"
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "ZnSlideout",
-            "module": "components/slideout/slideout.js"
           }
         }
       ]
@@ -66423,7 +66936,7 @@
   "package": {
     "name": "@kubex/zinc",
     "description": "A collection of web components for building web applications based off of @shoelace-style/Shoelace",
-    "version": "2.0.65",
+    "version": "2.0.66",
     "author": "",
     "license": "MIT"
   }

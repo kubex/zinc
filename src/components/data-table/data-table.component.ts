@@ -2241,7 +2241,7 @@ export default class ZnDataTable extends ZincElement {
       <td class="table__cell table__cell--actions">
         <zn-dropdown placement="bottom-end">
           <zn-button slot="trigger"
-                     icon-button="small"
+                     icon-button="x-small"
                      icon="ellipsis@lu"
                      plain
                      aria-label="Row actions">

@@ -1592,7 +1592,7 @@ export default class ZnDataTable extends ZincElement {
                    aria-label="Selection actions"
                    ?disabled="${disabled}">
         </zn-button>
-        <zn-menu variant="shell">
+        <zn-menu>
           ${items.map((item: HTMLElement) => {
             const trigger = this.actionTrigger(item);
             const icon = trigger?.getAttribute('icon') || item.getAttribute('icon');
@@ -2237,6 +2237,9 @@ export default class ZnDataTable extends ZincElement {
       return nothing;
     }
 
+    const isDestructive = (action: ActionConfig) => [action.color, action.confirmType].some(v => v === 'error' || v === 'danger');
+    const firstDestructive = row.actions.findIndex(isDestructive);
+
     return html`
       <td class="table__cell table__cell--actions">
         <zn-dropdown placement="bottom-end">
@@ -2246,11 +2249,14 @@ export default class ZnDataTable extends ZincElement {
                      plain
                      aria-label="Row actions">
           </zn-button>
-          <zn-menu variant="shell">
-            ${row.actions?.map((action: ActionConfig) => {
+          <zn-menu>
+            ${row.actions?.map((action: ActionConfig, index: number) => {
+              // Destructive actions sit in their own group, below a divider
+              const divider = index > 0 && index === firstDestructive ? html`<hr>` : nothing;
               if (action.confirmContent) {
                 const triggerId = 'confirm-action-' + Math.random().toString(36).substring(2, 15);
                 return html`
+                  ${divider}
                   <zn-confirm trigger="${triggerId}"
                               type="${ifDefined(action.confirmType)}"
                               caption="${action.confirmTitle}"
@@ -2266,6 +2272,7 @@ export default class ZnDataTable extends ZincElement {
                   </zn-menu-item>`;
               } else {
                 return html`
+                  ${divider}
                   <zn-menu-item value="${action.text}"
                                 href="${action.uri}"
                                 gaid="${ifDefined(action.gaid || nothing)}"

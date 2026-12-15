@@ -1229,13 +1229,16 @@ export default class ZnDataTable extends ZincElement {
                 <th colspan="${colCount}" scope="colgroup">${group.label}</th>
               </tr>` : nothing}
             ${group.rows.map((row: Row) => html`
-              <tr class="table__row--data" data-row-id="${row.id}">
+              <tr class="${classMap({
+                'table__row--data': true,
+                'table__row--expanded': this._expandedRows.has(row.id),
+              })}" data-row-id="${row.id}">
                 ${showCheckboxes ? this.renderRowCheckbox(row) : nothing}
                 ${anyHidden ? this.renderExpanderCell(row) : nothing}
                 ${(visibleRowCells.get(row.id) || row.cells).map((value: Cell, index: number) => this.renderCellBody(index, value, row))}
                 ${this.rowHasActions ? this.renderActions(row) : nothing}
               </tr>
-              ${this._expandedRows.has(row.id) ? this.renderDetailsRow(row, colCount) : nothing}
+              ${this._expandedRows.has(row.id) ? this.renderDetailsRow(row, colCount, (showCheckboxes ? 1 : 0) + 1) : nothing}
             `)}
           `)}
           </tbody>
@@ -1961,28 +1964,29 @@ export default class ZnDataTable extends ZincElement {
       <td class="table__cell table__cell--expander"></td>`;
 
     const expanded = this._expandedRows.has(row.id);
-    const icon = expanded ? 'chevron_down@lu' : 'chevron_right@lu';
 
     return html`
       <td class="table__cell table__cell--expander">
         <zn-button
-          icon-button="small"
+          class="${classMap({'table__expander': true, 'table__expander--open': expanded})}"
+          icon-button="x-small"
           plain
-          icon="${icon}"
-          icon-size="20"
+          icon="chevron_right@lu"
           aria-label="${expanded ? 'Collapse row' : 'Expand row'}"
           @click="${(e: Event) => this.toggleRowExpansion(e, row)}">
         </zn-button>
       </td>`;
   }
 
-  private renderDetailsRow(row: Row, colSpan: number) {
+  // leadingCols are the checkbox and expander columns, left empty so the details line up with the row's first cell
+  private renderDetailsRow(row: Row, colSpan: number, leadingCols: number) {
     const hiddenCells = this._hiddenCells.get(row.id) || [];
     if (hiddenCells.length === 0) return html``;
 
     return html`
       <tr class="table__row--details" data-details="true">
-        <td colspan="${colSpan}">
+        <td colspan="${leadingCols}"></td>
+        <td colspan="${colSpan - leadingCols}">
           <div class="table__details">
             ${hiddenCells.map((cell: Cell) => {
               const header = Object.values(this.headers).find((h: HeaderConfig) => h.key === cell.column);

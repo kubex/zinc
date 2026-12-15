@@ -41,8 +41,15 @@ table {
     padding-block: var(--zn-table-multiline-padding-block, 10px);
   }
 
+  // The expanded row and its details read as one block, on the table header's surface
+  tbody tr.table__row--expanded td,
   tbody tr.table__row--details td {
-    background-color: rgb(var(--zn-shadow));
+    background-color: rgb(var(--zn-table-header-background-color));
+  }
+
+  tbody tr.table__row--details td {
+    border-top: none !important;
+    padding-top: 0;
   }
 
   thead {
@@ -230,6 +237,18 @@ table {
     &--expander {
       width: 28px;
       min-width: 28px;
+    }
+  }
+
+  &__expander {
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+
+    &--open {
+      transform: rotate(90deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 

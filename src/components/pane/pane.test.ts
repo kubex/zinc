@@ -58,11 +58,11 @@ describe('<zn-pane>', () => {
     await frames();
     expect(scroller.offsetWidth - scroller.clientWidth).to.equal(0);
     expect(thumb.hidden).to.be.false;
-    expect(thumb.style.height).to.equal('25px');
+    expect(thumb.style.height).to.equal('24.5px');
 
     scroller.scrollTop = 300;
     scroller.dispatchEvent(new Event('scroll'));
     await frames();
-    expect(Math.round(thumb.getBoundingClientRect().top - scroller.getBoundingClientRect().top)).to.equal(75);
+    expect(Math.round(thumb.getBoundingClientRect().top - scroller.getBoundingClientRect().top)).to.equal(74);
   });
 });

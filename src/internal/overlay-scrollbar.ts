@@ -5,8 +5,9 @@ const GAP = 2;
 
 type Axis = 'x' | 'y';
 
-// A fractional scroll position can pass the integer max, and a thumb pushed past its track overflows the
-// containing block, which flickers that block's own scrollbars on and off as the thumb is re-placed
+// A thumb reaching past the scroller overflows its containing block, whose native scrollbars then flicker on and
+// off as the thumb is re-placed. Sizes round (fractional zoom or layout) and scroll positions can pass their integer
+// max, so each track stops GAP short of the far edge, and thumbs never outgrow it.
 const progress = (scroll: number, max: number) => Math.min(1, Math.max(0, scroll / max));
 
 /**
@@ -145,15 +146,15 @@ export class OverlayScrollbarController implements ReactiveController {
     const top = (box.top - origin.top) / scale + scroller.clientTop;
 
     if (!thumbY.hidden) {
-      const track = clientHeight - (thumbX.hidden ? 0 : thumbX.offsetHeight + GAP);
-      const size = Math.max(MIN_THUMB, track * clientHeight / scrollHeight);
+      const track = Math.max(0, clientHeight - GAP - (thumbX.hidden ? 0 : thumbX.offsetHeight + GAP));
+      const size = Math.min(track, Math.max(MIN_THUMB, track * clientHeight / scrollHeight));
       const travel = progress(scrollTop, scrollHeight - clientHeight) * (track - size);
       thumbY.style.height = `${size}px`;
       thumbY.style.transform = `translate(${left + clientWidth - thumbY.offsetWidth - GAP}px, ${top + travel}px)`;
     }
     if (!thumbX.hidden) {
-      const track = clientWidth - (thumbY.hidden ? 0 : thumbY.offsetWidth + GAP);
-      const size = Math.max(MIN_THUMB, track * clientWidth / scrollWidth);
+      const track = Math.max(0, clientWidth - GAP - (thumbY.hidden ? 0 : thumbY.offsetWidth + GAP));
+      const size = Math.min(track, Math.max(MIN_THUMB, track * clientWidth / scrollWidth));
       const travel = progress(Math.abs(scrollLeft), scrollWidth - clientWidth) * (track - size);
       thumbX.style.width = `${size}px`;
       thumbX.style.transform = `translate(${left + travel}px, ${top + clientHeight - thumbX.offsetHeight - GAP}px)`;

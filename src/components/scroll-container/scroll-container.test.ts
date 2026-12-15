@@ -50,13 +50,13 @@ describe('<zn-scroll-container>', () => {
 
     expect(scroller.offsetWidth - scroller.clientWidth).to.equal(0);
     expect(thumb.hidden).to.be.false;
-    expect(thumb.style.height).to.equal('25px');
+    expect(thumb.style.height).to.equal('24.5px');
 
     scroller.scrollTop = 300;
     scroller.dispatchEvent(new Event('scroll'));
     await new Promise(requestAnimationFrame);
     await new Promise(requestAnimationFrame);
-    expect(Math.round(thumb.getBoundingClientRect().top - scroller.getBoundingClientRect().top)).to.equal(75);
+    expect(Math.round(thumb.getBoundingClientRect().top - scroller.getBoundingClientRect().top)).to.equal(74);
   });
 
   it('draws a horizontal thumb along the bottom for content that scrolls sideways', async () => {
@@ -74,8 +74,30 @@ describe('<zn-scroll-container>', () => {
     expect(scroller.offsetHeight - scroller.clientHeight).to.equal(0);
     expect(thumbY.hidden).to.be.true;
     expect(thumbX.hidden).to.be.false;
-    expect(thumbX.style.width).to.equal('50px');
+    expect(thumbX.style.width).to.equal('49.5px');
     const bottomGap = scroller.getBoundingClientRect().bottom - thumbX.getBoundingClientRect().bottom;
     expect(Math.round(bottomGap)).to.equal(2);
+  });
+
+  it('keeps thumbs scrolled to the end inside a fractionally sized scroller', async () => {
+    const el = await fixture<HTMLElement>(html`
+      <zn-scroll-container style="height: 100.6px; width: 200.6px">
+        <div style="width: 800px; height: 400px; flex-shrink: 0">Tall and wide</div>
+      </zn-scroll-container>
+    `);
+    const scroller = el.shadowRoot!.querySelector<HTMLElement>('.scroll-container')!;
+    scroller.scrollTop = scroller.scrollHeight;
+    scroller.scrollLeft = scroller.scrollWidth;
+    scroller.dispatchEvent(new Event('scroll'));
+    await new Promise(requestAnimationFrame);
+    await new Promise(requestAnimationFrame);
+
+    const box = scroller.getBoundingClientRect();
+    for (const thumb of el.shadowRoot!.querySelectorAll<HTMLElement>('.zn-overlay-scrollbar')) {
+      const rect = thumb.getBoundingClientRect();
+      expect(thumb.hidden).to.be.false;
+      expect(rect.bottom).to.be.at.most(box.bottom);
+      expect(rect.right).to.be.at.most(box.right);
+    }
   });
 });

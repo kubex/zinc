@@ -1,424 +1,74 @@
 import {classMap} from 'lit/directives/class-map.js';
-import {type CSSResultGroup, html, nothing, unsafeCSS} from 'lit';
+import {type CSSResultGroup, html, nothing, type TemplateResult, unsafeCSS} from 'lit';
 import {defaultValue} from '../../internal/default-value';
 import {FormControlController, validValidityState} from '../../internal/form';
 import {HasSlotController} from '../../internal/slot';
 import {LocalizeController} from '../../utilities/localize';
 import {property, query, state} from 'lit/decorators.js';
+import {renderTimelineAxis, renderTimelineTrack} from '../schedule-timeline/timeline';
 import {styleMap} from 'lit/directives/style-map.js';
 import {watch} from '../../internal/watch';
 import ZincElement from '../../internal/zinc-element';
 import ZnIcon from '../icon';
+import ZnDropdown from '../dropdown';
 import ZnInput from '../input';
+import ZnMenu from '../menu';
+import ZnMenuItem from '../menu-item';
 import ZnOption from '../option';
+import ZnPopup from '../popup';
 import ZnRadio from '../radio';
 import ZnRadioGroup from '../radio-group';
 import ZnSelect from '../select';
+import type {VirtualElement} from '../popup/popup.component';
 import type {ZincFormControl} from '../../internal/zinc-element';
 
 import formControlStyles from '../../form-control.scss';
 import styles from './schedule-builder.scss';
+import timelineStyles from '../schedule-timeline/timeline.scss';
 
-/** The seven weekday keys used throughout the schedule. */
-export type ScheduleDay = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
+import {
+  coerceRanges,
+  DAY_KEYS,
+  DAY_LABELS,
+  daySpans,
+  daysToSpans,
+  emptyDays,
+  exceptionRanges,
+  exceptionReductions,
+  exceptionWeekdays,
+  formatDuration,
+  formatHours,
+  formatMinutes,
+  formatZone,
+  localTimezone,
+  MINUTES_IN_DAY,
+  normaliseRanges,
+  parseDate,
+  parseSchedule,
+  parseTime,
+  shiftDays,
+  shiftSpans,
+  spansCover,
+  subtractSpan,
+  subtractSpans,
+  timezoneOffset,
+  totalMinutes,
+  unionSpan,
+} from './schedule';
+import type {ScheduleDay, ScheduleDayMap, ScheduleException, ScheduleRange, ScheduleValue, TimezoneOption, WeekSpan} from './schedule';
 
-/** A single opening period within a day. Times are `HH:MM` in the schedule's own timezone. */
-export interface ScheduleRange {
-  start: string;
-  end: string;
-}
+export type {ScheduleDay, ScheduleDayMap, ScheduleException, ScheduleRange, ScheduleValue} from './schedule';
 
-/**
- * A dated deviation from the weekly pattern. Exceptions are never edited by the builder, they only
- * annotate it — the surrounding application owns them.
- */
-export interface ScheduleException {
-  id?: string;
-  /** Human readable name, e.g. `Christmas Eve — early close`. */
-  label?: string;
-  /** A single calendar date (`YYYY-MM-DD`). */
-  date?: string;
-  /** Inclusive start of a multi-day exception (`YYYY-MM-DD`). */
-  from?: string;
-  /** Inclusive end of a multi-day exception (`YYYY-MM-DD`). */
-  to?: string;
-  /** Weekdays the exception applies to. Defaults to every weekday inside the date window. */
-  days?: ScheduleDay[];
-  /** When true the affected days close outright and `ranges` is ignored. */
-  closed?: boolean;
-  /** Replacement opening hours for the affected days. */
-  ranges?: ScheduleRange[];
-}
+export type ScheduleView = 'calendar' | 'form' | 'timeline';
 
-export type ScheduleDayMap = Record<ScheduleDay, ScheduleRange[]>;
+type CopyGroup = 'weekdays' | 'weekend' | 'all';
 
-/** The shape serialised into the form value. */
-export interface ScheduleValue {
-  timezone?: string;
-  days: ScheduleDayMap;
-  exceptions: ScheduleException[];
-}
-
-export type ScheduleView = 'calendar' | 'form';
-
-const DAY_KEYS: ScheduleDay[] = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
-
-const DAY_LABELS: Record<ScheduleDay, { short: string; long: string }> = {
-  mon: {short: 'Mon', long: 'Monday'},
-  tue: {short: 'Tue', long: 'Tuesday'},
-  wed: {short: 'Wed', long: 'Wednesday'},
-  thu: {short: 'Thu', long: 'Thursday'},
-  fri: {short: 'Fri', long: 'Friday'},
-  sat: {short: 'Sat', long: 'Saturday'},
-  sun: {short: 'Sun', long: 'Sunday'}
+/** Where the timeline popup can copy a range to; the range's own day is always skipped. */
+const COPY_GROUPS: Record<CopyGroup, { label: string; days: ScheduleDay[] }> = {
+  weekdays: {label: 'Weekdays', days: ['mon', 'tue', 'wed', 'thu', 'fri']},
+  weekend: {label: 'Weekend', days: ['sat', 'sun']},
+  all: {label: 'Every day', days: DAY_KEYS}
 };
-
-const MINUTES_IN_DAY = 24 * 60;
-
-function emptyDays(): ScheduleDayMap {
-  return {mon: [], tue: [], wed: [], thu: [], fri: [], sat: [], sun: []};
-}
-
-/** Parses `HH:MM`, `H:MM` or `HH:MM:SS` into minutes past midnight. `24:00` is accepted as end of day. */
-function parseTime(value: unknown): number | null {
-  if (typeof value === 'number' && Number.isFinite(value)) {
-    return Math.min(Math.max(Math.round(value), 0), MINUTES_IN_DAY);
-  }
-
-  if (typeof value !== 'string') return null;
-
-  const match = /^(\d{1,2}):(\d{2})(?::\d{2})?$/.exec(value.trim());
-  if (!match) return null;
-
-  const hours = Number(match[1]);
-  const minutes = Number(match[2]);
-  if (hours > 24 || minutes > 59) return null;
-
-  const total = hours * 60 + minutes;
-  return total > MINUTES_IN_DAY ? null : total;
-}
-
-function formatHours(minutes: number): string {
-  return String(Number((minutes / 60).toFixed(2)));
-}
-
-function formatMinutes(minutes: number): string {
-  const clamped = Math.min(Math.max(Math.round(minutes), 0), MINUTES_IN_DAY);
-  const hours = Math.floor(clamped / 60);
-  const mins = clamped % 60;
-  return `${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
-}
-
-/** Sorts, drops zero-length/invalid periods and merges overlapping or touching ones. */
-function normaliseRanges(ranges: ScheduleRange[]): ScheduleRange[] {
-  const spans: [number, number][] = [];
-
-  ranges.forEach(range => {
-    const start = parseTime(range?.start);
-    const end = parseTime(range?.end);
-    if (start === null || end === null || end <= start) return;
-    spans.push([start, end]);
-  });
-
-  spans.sort((a, b) => a[0] - b[0]);
-
-  const merged: [number, number][] = [];
-  spans.forEach(span => {
-    const last = merged[merged.length - 1];
-    if (last && span[0] <= last[1]) {
-      last[1] = Math.max(last[1], span[1]);
-      return;
-    }
-    merged.push([span[0], span[1]]);
-  });
-
-  return merged.map(([start, end]) => ({start: formatMinutes(start), end: formatMinutes(end)}));
-}
-
-/** Accepts `{start, end}` objects as well as the `"08:00-18:00"` shorthand. */
-function coerceRanges(input: unknown): ScheduleRange[] {
-  if (!Array.isArray(input)) return [];
-
-  const ranges: ScheduleRange[] = [];
-  input.forEach(entry => {
-    if (typeof entry === 'string') {
-      const [start, end] = entry.split(/\s*[-–—]\s*/);
-      if (start && end) ranges.push({start, end});
-      return;
-    }
-
-    if (entry && typeof entry === 'object') {
-      const range = entry as Partial<ScheduleRange>;
-      if (range.start && range.end) ranges.push({start: String(range.start), end: String(range.end)});
-    }
-  });
-
-  return normaliseRanges(ranges);
-}
-
-function unionSpan(ranges: ScheduleRange[], start: number, end: number): ScheduleRange[] {
-  return normaliseRanges([...ranges, {start: formatMinutes(start), end: formatMinutes(end)}]);
-}
-
-function subtractSpan(ranges: ScheduleRange[], start: number, end: number): ScheduleRange[] {
-  const remaining: ScheduleRange[] = [];
-
-  ranges.forEach(range => {
-    const rangeStart = parseTime(range.start);
-    const rangeEnd = parseTime(range.end);
-    if (rangeStart === null || rangeEnd === null) return;
-
-    if (rangeEnd <= start || rangeStart >= end) {
-      remaining.push(range);
-      return;
-    }
-
-    if (rangeStart < start) remaining.push({start: formatMinutes(rangeStart), end: formatMinutes(start)});
-    if (rangeEnd > end) remaining.push({start: formatMinutes(end), end: formatMinutes(rangeEnd)});
-  });
-
-  return normaliseRanges(remaining);
-}
-
-function totalMinutes(ranges: ScheduleRange[]): number {
-  return ranges.reduce((total, range) => {
-    const start = parseTime(range.start);
-    const end = parseTime(range.end);
-    return start === null || end === null ? total : total + (end - start);
-  }, 0);
-}
-
-function parseDate(value: string | undefined): Date | null {
-  if (!value) return null;
-
-  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value.trim());
-  if (!match) return null;
-
-  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
-  return Number.isNaN(date.getTime()) ? null : date;
-}
-
-function exceptionStart(exception: ScheduleException): Date | null {
-  return parseDate(exception.date ?? exception.from);
-}
-
-function exceptionEnd(exception: ScheduleException): Date | null {
-  return parseDate(exception.to ?? exception.date ?? exception.from);
-}
-
-/**
- * The weekdays an exception changes. The builder edits a repeating weekly pattern, so only
- * exceptions that describe a change to that pattern are drawn against it: ones that name their
- * `days`, and ones whose date window is at least a full week. A one-off date is a single occurrence,
- * not a pattern, so it rides along in the value but is never painted onto the week.
- */
-function exceptionWeekdays(exception: ScheduleException): ScheduleDay[] {
-  if (exception.days?.length) {
-    return exception.days.filter(day => DAY_KEYS.includes(day));
-  }
-
-  const start = exceptionStart(exception);
-  const end = exceptionEnd(exception);
-  if (!start || !end) return [];
-
-  // Compared as UTC midnights so daylight saving shifts can't skew the day count.
-  const startDay = Date.UTC(start.getFullYear(), start.getMonth(), start.getDate());
-  const endDay = Date.UTC(end.getFullYear(), end.getMonth(), end.getDate());
-  const span = Math.round((endDay - startDay) / 86400000);
-
-  return span >= DAY_KEYS.length - 1 ? [...DAY_KEYS] : [];
-}
-
-/**
- * The hours an exception leaves open. `null` means the exception carries no hours of its own and is
- * purely informational, so the weekly pattern stands.
- */
-function exceptionRanges(exception: ScheduleException): ScheduleRange[] | null {
-  if (exception.closed) return [];
-  if (!exception.ranges) return null;
-  return coerceRanges(exception.ranges);
-}
-
-/**
- * A half-open `[start, end)` span of week minutes, where 0 is Monday 00:00 and 10080 is the end of
- * Sunday. Timezone conversion is a rotation of the whole week, so spans — not per-day ranges — are
- * the representation everything is converted in.
- */
-type WeekSpan = [number, number];
-
-const WEEK_MINUTES = 7 * MINUTES_IN_DAY;
-
-function normaliseSpans(spans: WeekSpan[]): WeekSpan[] {
-  const sorted = spans.filter(([start, end]) => end > start).sort((a, b) => a[0] - b[0]);
-  const merged: WeekSpan[] = [];
-
-  sorted.forEach(span => {
-    const last = merged[merged.length - 1];
-    if (last && span[0] <= last[1]) {
-      last[1] = Math.max(last[1], span[1]);
-      return;
-    }
-    merged.push([span[0], span[1]]);
-  });
-
-  return merged;
-}
-
-function daysToSpans(days: ScheduleDayMap): WeekSpan[] {
-  const spans: WeekSpan[] = [];
-
-  DAY_KEYS.forEach((day, index) => {
-    const offset = index * MINUTES_IN_DAY;
-
-    days[day].forEach(range => {
-      const start = parseTime(range.start);
-      const end = parseTime(range.end);
-      if (start === null || end === null || end <= start) return;
-      spans.push([offset + start, offset + end]);
-    });
-  });
-
-  return normaliseSpans(spans);
-}
-
-function spansToDays(spans: WeekSpan[]): ScheduleDayMap {
-  const days = emptyDays();
-
-  normaliseSpans(spans).forEach(([start, end]) => {
-    let cursor = start;
-
-    // A span can straddle midnight, so slice it at every day boundary it crosses.
-    while (cursor < end) {
-      const index = Math.min(Math.floor(cursor / MINUTES_IN_DAY), DAY_KEYS.length - 1);
-      const offset = index * MINUTES_IN_DAY;
-      const sliceEnd = Math.min(end, offset + MINUTES_IN_DAY);
-
-      days[DAY_KEYS[index]].push({
-        start: formatMinutes(cursor - offset),
-        end: formatMinutes(sliceEnd - offset)
-      });
-
-      cursor = sliceEnd;
-    }
-  });
-
-  DAY_KEYS.forEach(day => {
-    days[day] = normaliseRanges(days[day]);
-  });
-
-  return days;
-}
-
-/** Rotates spans around the week, splitting any that wrap past Sunday midnight. */
-function shiftSpans(spans: WeekSpan[], delta: number): WeekSpan[] {
-  if (!delta) return spans.map(span => [span[0], span[1]] as WeekSpan);
-
-  const shifted: WeekSpan[] = [];
-
-  spans.forEach(([start, end]) => {
-    const length = Math.min(end - start, WEEK_MINUTES);
-    const from = (((start + delta) % WEEK_MINUTES) + WEEK_MINUTES) % WEEK_MINUTES;
-    const to = from + length;
-
-    if (to <= WEEK_MINUTES) {
-      shifted.push([from, to]);
-      return;
-    }
-
-    shifted.push([from, WEEK_MINUTES]);
-    shifted.push([0, to - WEEK_MINUTES]);
-  });
-
-  return normaliseSpans(shifted);
-}
-
-function shiftDays(days: ScheduleDayMap, delta: number): ScheduleDayMap {
-  return delta ? spansToDays(shiftSpans(daysToSpans(days), delta)) : days;
-}
-
-function subtractSpans(spans: WeekSpan[], remove: WeekSpan[]): WeekSpan[] {
-  let remaining = normaliseSpans(spans);
-
-  normaliseSpans(remove).forEach(([start, end]) => {
-    const next: WeekSpan[] = [];
-
-    remaining.forEach(([spanStart, spanEnd]) => {
-      if (spanEnd <= start || spanStart >= end) {
-        next.push([spanStart, spanEnd]);
-        return;
-      }
-
-      if (spanStart < start) next.push([spanStart, start]);
-      if (spanEnd > end) next.push([end, spanEnd]);
-    });
-
-    remaining = next;
-  });
-
-  return remaining;
-}
-
-function spansCover(spans: WeekSpan[], minute: number): boolean {
-  return spans.some(([start, end]) => minute >= start && minute < end);
-}
-
-/**
- * The offset of a timezone from UTC in minutes at a given moment, positive east of Greenwich.
- * Returns 0 for an empty or unrecognised zone so a typo degrades to "no conversion".
- */
-function timezoneOffset(timeZone: string, reference: Date): number {
-  if (!timeZone) return 0;
-
-  try {
-    const parts = new Intl.DateTimeFormat('en-US', {
-      timeZone,
-      hour12: false,
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit'
-    }).formatToParts(reference);
-
-    const read = (type: Intl.DateTimeFormatPartTypes) => Number(parts.find(part => part.type === type)?.value);
-
-    // `hour12: false` reports midnight as hour 24 in some engines.
-    const hour = read('hour') % 24;
-    const asUtc = Date.UTC(read('year'), read('month') - 1, read('day'), hour, read('minute'), read('second'));
-
-    return Math.round((asUtc - reference.getTime()) / 60000);
-  } catch {
-    return 0;
-  }
-}
-
-function formatOffset(minutes: number): string {
-  const sign = minutes < 0 ? '-' : '+';
-  const absolute = Math.abs(minutes);
-  return `UTC${sign}${String(Math.floor(absolute / 60)).padStart(2, '0')}:${String(absolute % 60).padStart(2, '0')}`;
-}
-
-/** A zone offered by the picker, optionally under a friendlier name than its IANA one. */
-interface TimezoneOption {
-  zone: string;
-  label?: string;
-}
-
-/** `Europe/London (UTC+01:00)`, or just `UTC` for the zone that needs no explaining. */
-function formatZone(option: TimezoneOption, reference: Date): string {
-  if (!option.label && option.zone === 'UTC') return 'UTC';
-  const name = option.label ?? option.zone.replace(/_/g, ' ');
-  return `${name} (${formatOffset(timezoneOffset(option.zone, reference))})`;
-}
-
-function localTimezone(): string {
-  try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-  } catch {
-    return 'UTC';
-  }
-}
 
 /** The named sets accepted by `timezones`, alongside explicit IANA names. */
 export type ScheduleTimezoneSet = 'en' | 'offsets' | 'common' | 'all';
@@ -511,8 +161,8 @@ function resolveTimezoneSet(entry: string): TimezoneOption[] {
 type SlotState = 'closed' | 'open' | 'reduced';
 
 /**
- * @summary Builds a weekly opening-hours schedule as a drag-to-paint calendar or a compact list of
- * time ranges, and posts the result as JSON.
+ * @summary Builds a weekly opening-hours schedule as a drag-to-paint calendar, a compact list of
+ * time ranges or a timeline of a bar per day, and posts the result as JSON.
  * @documentation https://zinc.style/components/schedule-builder
  * @status experimental
  * @since 1.0
@@ -532,6 +182,7 @@ type SlotState = 'closed' | 'open' | 'reduced';
  * @csspart toolbar - The row above the builder holding the hint, legend and view toggle.
  * @csspart calendar - The calendar view wrapper.
  * @csspart list - The form (list) view wrapper.
+ * @csspart timeline - The timeline view wrapper.
  * @csspart summary - The summary panel beside the calendar.
  *
  * @cssproperty --slot-height - The height of a single time slot in the calendar. Defaults to `18px`.
@@ -540,14 +191,18 @@ type SlotState = 'closed' | 'open' | 'reduced';
  * @cssproperty --reduced-color - The fill used for hours an exception removes.
  */
 export default class ZnScheduleBuilder extends ZincElement implements ZincFormControl {
-  static styles: CSSResultGroup = [unsafeCSS(formControlStyles), unsafeCSS(styles)];
+  static styles: CSSResultGroup = [unsafeCSS(formControlStyles), unsafeCSS(timelineStyles), unsafeCSS(styles)];
 
   static formAssociated = true;
 
   static dependencies = {
+    'zn-dropdown': ZnDropdown,
     'zn-icon': ZnIcon,
     'zn-input': ZnInput,
+    'zn-menu': ZnMenu,
+    'zn-menu-item': ZnMenuItem,
     'zn-option': ZnOption,
+    'zn-popup': ZnPopup,
     'zn-radio': ZnRadio,
     'zn-radio-group': ZnRadioGroup,
     'zn-select': ZnSelect,
@@ -568,6 +223,14 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
   @state() private _exceptions: ScheduleException[] = [];
   @state() private _dragPreview: ScheduleDayMap | null = null;
   @state() private _editing: { day: ScheduleDay; index: number } | null = null;
+
+  private _focusPopup = false;
+
+  // Read lazily so the timeline popup follows the selected bar across re-renders.
+  private readonly _selectedBarAnchor: VirtualElement = {
+    getBoundingClientRect: () =>
+      this.shadowRoot?.querySelector('.timeline__bar--selected')?.getBoundingClientRect() ?? new DOMRect()
+  };
 
   private _dragMode: 'open' | 'close' = 'open';
   private _dragAnchor: { col: number; row: number } | null = null;
@@ -874,39 +537,12 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
 
   /** Accepts a JSON string, a full `ScheduleValue`, or a bare day map. */
   private _applySchedule(input: unknown) {
-    let parsed: unknown = input;
+    const parsed = parseSchedule(input);
+    // Keep whatever we already have rather than wiping a schedule over a typo.
+    if (!parsed) return;
 
-    if (typeof input === 'string') {
-      const trimmed = input.trim();
-      if (!trimmed) {
-        this._days = emptyDays();
-        this._exceptions = [];
-        return;
-      }
-
-      try {
-        parsed = JSON.parse(trimmed);
-      } catch {
-        // Keep whatever we already have rather than wiping a schedule over a typo.
-        return;
-      }
-    }
-
-    if (!parsed || typeof parsed !== 'object') {
-      this._days = emptyDays();
-      this._exceptions = [];
-      return;
-    }
-
-    const source = parsed as Partial<ScheduleValue> & Partial<ScheduleDayMap>;
-    const daySource = (source.days ?? source) as Partial<Record<ScheduleDay, unknown>>;
-    const days = emptyDays();
-
-    DAY_KEYS.forEach(day => {
-      days[day] = coerceRanges(daySource?.[day]);
-    });
-
-    const declared = typeof source.timezone === 'string' ? source.timezone : '';
+    const declared = parsed.timezone ?? '';
+    this._exceptions = parsed.exceptions;
 
     if (declared && !this.saveTimezone) {
       // Nothing was configured, so the incoming data decides which timezone we store in.
@@ -915,13 +551,11 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
       // The data is in a different timezone to the one we store in, so bring it across.
       const reference = this._reference;
       const delta = timezoneOffset(this.saveTimezone, reference) - timezoneOffset(declared, reference);
-      this._days = shiftDays(days, delta);
-      this._exceptions = Array.isArray(source.exceptions) ? source.exceptions : [];
+      this._days = shiftDays(parsed.days, delta);
       return;
     }
 
-    this._days = days;
-    this._exceptions = Array.isArray(source.exceptions) ? source.exceptions : [];
+    this._days = parsed.days;
   }
 
   private _syncFormValue() {
@@ -1012,26 +646,7 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
    * per-day ranges because a timezone rotation can move an exception's hours onto another weekday.
    */
   private get _shownReductionSpans(): WeekSpan[] {
-    const spans: WeekSpan[] = [];
-
-    this._exceptions.forEach(exception => {
-      const ranges = exceptionRanges(exception);
-      if (ranges === null) return;
-
-      exceptionWeekdays(exception).forEach(day => {
-        const offset = DAY_KEYS.indexOf(day) * MINUTES_IN_DAY;
-
-        // Whatever the exception doesn't leave open on that weekday is taken away.
-        spans.push(...subtractSpans([[offset, offset + MINUTES_IN_DAY]], ranges.reduce<WeekSpan[]>((open, range) => {
-          const start = parseTime(range.start);
-          const end = parseTime(range.end);
-          if (start !== null && end !== null) open.push([offset + start, offset + end]);
-          return open;
-        }, [])));
-      });
-    });
-
-    return shiftSpans(normaliseSpans(spans), this._offsetDelta);
+    return shiftSpans(exceptionReductions(this._exceptions), this._offsetDelta);
   }
 
   /** The week minute a calendar cell sits on, measured from Monday 00:00. */
@@ -1058,8 +673,10 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
     const position = this._pointerPosition(event);
     if (!position) return;
 
-    const slotHeight = this.canvas.getBoundingClientRect().height / this._slotCount;
-    this.cursor.style.transform = `translateY(${position.row * slotHeight}px)`;
+    const rect = this.canvas.getBoundingClientRect();
+    this.cursor.style.transform = this.view === 'timeline'
+      ? `translateX(${position.row * (rect.width / this._slotCount)}px)`
+      : `translateY(${position.row * (rect.height / this._slotCount)}px)`;
     this.cursor.firstElementChild!.textContent = this._formatTime(formatMinutes(this._startMinute + position.row * this._interval));
     this.cursor.hidden = false;
   }
@@ -1071,8 +688,12 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
     if (!rect.width || !rect.height) return null;
 
     const columns = this._orderedDays.length;
-    const col = Math.floor(((event.clientX - rect.left) / rect.width) * columns);
-    const row = Math.floor(((event.clientY - rect.top) / rect.height) * this._slotCount);
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+    // The timeline is the calendar transposed: days run down and time runs across.
+    const [dayFraction, timeFraction] = this.view === 'timeline' ? [y, x] : [x, y];
+    const col = Math.floor(dayFraction * columns);
+    const row = Math.floor(timeFraction * this._slotCount);
 
     return {
       col: Math.min(Math.max(col, 0), columns - 1),
@@ -1111,10 +732,12 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
 
     const day = this._orderedDays[position.col];
     const open = daysToSpans(this._storedAsShown);
+    // A drag reshapes the day, so an open editor's index would point at the wrong range.
+    this._editing = null;
     this._dragMode = spansCover(open, this._slotMinute(day, position.row)) ? 'close' : 'open';
     this._dragAnchor = position;
     this._dragPointerId = event.pointerId;
-    this._dragPreview = this._buildDragPreview(position);
+    this._dragPreview = this._dragPreviewAt(position);
 
     this.canvas.setPointerCapture(event.pointerId);
     event.preventDefault();
@@ -1127,13 +750,24 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
     const position = this._pointerPosition(event);
     if (!position) return;
 
-    this._dragPreview = this._buildDragPreview(position);
+    this._dragPreview = this._dragPreviewAt(position);
   };
+
+  /** In the timeline a press on a bar may be a click that opens it, so it only paints once the pointer moves off. */
+  private _dragPreviewAt(position: { col: number; row: number }) {
+    const anchor = this._dragAnchor!;
+    const onPressedSlot = position.col === anchor.col && position.row === anchor.row;
+    return this.view === 'timeline' && this._dragMode === 'close' && onPressedSlot
+      ? null
+      : this._buildDragPreview(position);
+  }
 
   private _handleCanvasPointerUp = (event: PointerEvent) => {
     if (!this._dragAnchor || event.pointerId !== this._dragPointerId) return;
 
     const position = this._pointerPosition(event) ?? this._dragAnchor;
+    const clickedOpen = this.view === 'timeline' && this._dragMode === 'close'
+      && position.col === this._dragAnchor.col && position.row === this._dragAnchor.row;
     const painted = this._buildDragPreview(position);
 
     this._dragAnchor = null;
@@ -1147,6 +781,18 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
     const rect = this.canvas.getBoundingClientRect();
     const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
     if (!inside) this._handleCanvasPointerLeave();
+
+    // In the timeline a click on a bar opens it for editing; only a drag paints.
+    if (clickedOpen) {
+      const day = this._orderedDays[position.col];
+      const minute = this._slotMinute(day, position.row) - DAY_KEYS.indexOf(day) * MINUTES_IN_DAY;
+      const index = this._storedAsShown[day].findIndex(range =>
+        (parseTime(range.start) ?? 0) <= minute && minute < (parseTime(range.end) ?? 0));
+      if (index > -1) {
+        void this._openEditor(day, index);
+        return;
+      }
+    }
 
     this._commitShownDays(painted);
   };
@@ -1198,8 +844,20 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
 
   private async _openEditor(day: ScheduleDay, index: number) {
     this._editing = {day, index};
+    // The timeline popup can't take focus until it has been shown, so it focuses itself on first reposition.
+    this._focusPopup = this.view === 'timeline';
     await this.updateComplete;
+    if (!this._focusPopup) this._focusEditorInput();
+  }
+
+  private _focusEditorInput() {
     this.shadowRoot?.querySelector<ZnInput>('.list__editor zn-input')?.focus();
+  }
+
+  private _handlePopupReposition() {
+    if (!this._focusPopup) return;
+    this._focusPopup = false;
+    this._focusEditorInput();
   }
 
   /** Focuses a day's range chip, clamped to the chips there are; the day's "Add range" button when it has none. */
@@ -1264,7 +922,11 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
           ? html`<p class="schedule-builder__hint">
             Drag across the grid to open hours; drag over open hours to close them.
           </p>`
-          : html`<span class="schedule-builder__hint"></span>`}
+          : this.view === 'timeline' && this._isEditable
+            ? html`<p class="schedule-builder__hint">
+              Drag across a day to open hours, or over open hours to close them. Click a bar to edit it.
+            </p>`
+            : html`<span class="schedule-builder__hint"></span>`}
 
         ${showLegend
           ? html`
@@ -1286,6 +948,7 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
                             @zn-input=${(event: Event) => event.stopPropagation()}>
               <zn-radio value="calendar"><zn-icon src="calendar-days@lu" size="14"></zn-icon>Week</zn-radio>
               <zn-radio value="form"><zn-icon src="list@lu" size="14"></zn-icon>List</zn-radio>
+              <zn-radio value="timeline"><zn-icon src="chart-gantt@lu" size="14"></zn-icon>Timeline</zn-radio>
             </zn-radio-group>`
           : nothing}
       </div>
@@ -1447,6 +1110,131 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
     `;
   }
 
+  private _renderTimeline() {
+    const days = this._shownDays;
+    const open = daysToSpans(days);
+    // The hours an exception removes, limited to hours that are open in the first place.
+    const reduced = subtractSpans(open, subtractSpans(open, this._shownReductionSpans));
+    const window: [number, number] = [this._startMinute, this._endMinute];
+    const format = (minute: number) => this._formatTime(formatMinutes(minute));
+    const editing = this._editing;
+
+    return html`
+      <div class="schedule-builder__timeline" part="timeline">
+        <div class="timeline">
+          ${renderTimelineAxis(window, format)}
+
+          ${this._orderedDays.map((day, index) => html`
+            <div class=${classMap({'timeline__label': true, 'timeline__label--closed': days[day].length === 0})}
+                 style=${styleMap({gridRow: String(index + 2)})}>
+              ${DAY_LABELS[day].short}
+            </div>
+            ${this._renderTimelineTotal(day, days, index)}`)}
+
+          <div class="schedule-builder__canvas timeline__tracks"
+               aria-hidden="true"
+               style=${styleMap({gridRow: `2 / span ${this._orderedDays.length}`})}
+               @pointerdown=${this._handleCanvasPointerDown}
+               @pointermove=${this._handleCanvasPointerMove}
+               @pointerup=${this._handleCanvasPointerUp}
+               @pointercancel=${this._handleCanvasPointerCancel}
+               @pointerleave=${this._handleCanvasPointerLeave}>
+            ${this._orderedDays.map(day => html`
+              <div class="timeline__row">
+                <div class="timeline__track">
+                  ${renderTimelineTrack(window, daySpans(open, day), daySpans(reduced, day), {
+                    selected: editing?.day === day ? editing.index : -1,
+                    reducedLabel: this._dayNote(day).text,
+                    format
+                  })}
+                </div>
+              </div>`)}
+            <div class="calendar__cursor timeline__cursor" hidden><span></span></div>
+          </div>
+
+          ${editing && days[editing.day][editing.index]
+            ? this._renderTimelinePopup(editing.day, editing.index, days[editing.day][editing.index])
+            : nothing}
+        </div>
+      </div>
+    `;
+  }
+
+  private _renderTimelineTotal(day: ScheduleDay, days: ScheduleDayMap, index: number) {
+    const note = this._dayNote(day).text;
+    const minutes = totalMinutes(days[day]);
+
+    return html`
+      <div class=${classMap({
+        'timeline__summary': true,
+        'timeline__summary--closed': !note && minutes === 0,
+        'timeline__summary--note': !!note
+      })}
+           style=${styleMap({gridRow: String(index + 2)})}>
+        ${note || (minutes ? formatDuration(minutes) : this.closedLabel)}
+      </div>`;
+  }
+
+  private _handleCopyRange(day: ScheduleDay, index: number, group: CopyGroup) {
+    if (!this._isEditable) return;
+
+    const shown = this._storedAsShown;
+    const range = shown[day][index];
+    const copied = {...shown};
+
+    for (const target of COPY_GROUPS[group].days.filter(target => target !== day)) {
+      copied[target] = normaliseRanges([...shown[target], range]);
+    }
+
+    this._editing = null;
+    this._commitShownDays(copied);
+  }
+
+  /** The range editor, anchored under the selected bar. */
+  private _renderTimelinePopup(day: ScheduleDay, index: number, range: ScheduleRange) {
+    return html`
+      <zn-popup .anchor=${this._selectedBarAnchor}
+                placement="bottom-start"
+                strategy="fixed"
+                distance="6"
+                shift-padding="8"
+                flip
+                shift
+                active
+                @zn-reposition=${this._handlePopupReposition}>
+        <div class="timeline-popup"
+             role="dialog"
+             aria-label="Edit ${DAY_LABELS[day].long} ${this._formatRange(range)}"
+             @keydown=${this._handleEditorKeyDown}
+             @focusout=${this._handleEditorFocusOut}>
+          ${this._renderRangeEditor(day, index, range, html`
+            <div class="timeline-popup__actions">
+              <button type="button"
+                      class="timeline-popup__remove"
+                      @mousedown=${(event: MouseEvent) => event.preventDefault()}
+                      @click=${() => this._handleRemoveRange(day, index)}>Remove</button>
+              <zn-dropdown placement="bottom-end">
+                <button type="button"
+                        slot="trigger"
+                        class="timeline-popup__copy"
+                        @mousedown=${(event: MouseEvent) => event.preventDefault()}>
+                  <zn-icon src="copy@lu" size="14"></zn-icon>
+                  Copy to
+                  <zn-icon src="chevron-down@lu" size="14"></zn-icon>
+                </button>
+                <zn-menu>
+                  ${(Object.keys(COPY_GROUPS) as CopyGroup[]).map(group => html`
+                    <zn-menu-item @click=${() => this._handleCopyRange(day, index, group)}>
+                      ${COPY_GROUPS[group].label}
+                    </zn-menu-item>`)}
+                </zn-menu>
+              </zn-dropdown>
+            </div>`)}
+        </div>
+      </zn-popup>`;
+  }
+
+
   private _renderList() {
     const days = this._shownDays;
 
@@ -1474,16 +1262,19 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
               : this._renderRangeChip(day, index, range, note.reduced))
             : html`<span class="list__closed">${this.closedLabel}</span>`}
 
+          ${this._isEditable
+            ? html`
+              <button type="button"
+                      class="list__add"
+                      aria-label="Add range to ${DAY_LABELS[day].long}"
+                      title="Add range"
+                      @click=${() => this._handleAddRange(day)}>
+                <zn-icon src="plus@lu" size="16"></zn-icon>
+              </button>`
+            : nothing}
+
           ${note.text ? html`<span class="list__note">${note.text}</span>` : nothing}
         </div>
-
-        ${this._isEditable
-          ? html`
-            <button type="button" class="list__add" @click=${() => this._handleAddRange(day)}>
-              <zn-icon src="plus@lu" size="16"></zn-icon>
-              Add range
-            </button>`
-          : nothing}
       </div>
     `;
   }
@@ -1513,13 +1304,15 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
       </span>`;
   }
 
-  private _renderRangeEditor(day: ScheduleDay, index: number, range: ScheduleRange) {
+  private _renderRangeEditor(day: ScheduleDay, index: number, range: ScheduleRange, actions?: TemplateResult) {
     const step = this._interval * 60;
+    // The timeline popup owns keyboard and focus handling for its own actions.
+    const standalone = !actions;
 
     return html`
       <div class="list__editor"
-           @keydown=${this._handleEditorKeyDown}
-           @focusout=${this._handleEditorFocusOut}>
+           @keydown=${standalone ? this._handleEditorKeyDown : nothing}
+           @focusout=${standalone ? this._handleEditorFocusOut : nothing}>
         <zn-input type="time"
                   size="small"
                   step=${step}
@@ -1541,14 +1334,16 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
                     event.stopPropagation();
                     this._handleRangeEdit(day, index, 'end', (event.target as ZnInput).value as string);
                   }}></zn-input>
-        <button type="button"
-                class="list__remove"
-                title="Remove range"
-                @mousedown=${(event: MouseEvent) => event.preventDefault()}
-                @click=${() => this._handleRemoveRange(day, index)}>
-          <zn-icon src="x@lu" size="16"></zn-icon>
-        </button>
-      </div>`;
+        ${actions ? nothing : html`
+          <button type="button"
+                  class="list__remove"
+                  title="Remove range"
+                  @mousedown=${(event: MouseEvent) => event.preventDefault()}
+                  @click=${() => this._handleRemoveRange(day, index)}>
+            <zn-icon src="x@lu" size="16"></zn-icon>
+          </button>`}
+      </div>
+      ${actions ?? nothing}`;
   }
 
   /** The exception annotation shown against a day in the form view. */
@@ -1566,6 +1361,10 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
     const label = exception.label ? ` — ${exception.label}` : '';
 
     return {text: `${verb}${when ? ` ${when}` : ''}${label}`, reduced: ranges.length > 0};
+  }
+
+  updated() {
+    if (this._editing) this.shadowRoot?.querySelector<ZnPopup>('zn-popup')?.reposition();
   }
 
   render() {
@@ -1592,10 +1391,13 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
                'schedule-builder--disabled': this.disabled,
                'schedule-builder--readonly': this.readonly,
                'schedule-builder--calendar': this.view === 'calendar',
-               'schedule-builder--form': this.view === 'form'
+               'schedule-builder--form': this.view === 'form',
+               'schedule-builder--timeline': this.view === 'timeline'
              })}>
           ${this._renderToolbar()}
-          ${this.view === 'calendar' ? this._renderCalendar() : this._renderList()}
+          ${this.view === 'calendar'
+            ? this._renderCalendar()
+            : this.view === 'timeline' ? this._renderTimeline() : this._renderList()}
         </div>
 
         <div part="form-control-help-text"

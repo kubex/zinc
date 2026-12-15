@@ -400,7 +400,7 @@
 
 .list__row {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) auto;
+  grid-template-columns: 56px minmax(0, 1fr);
   align-items: center;
   gap: var(--zn-spacing-x-small);
   padding: var(--zn-spacing-small) var(--zn-spacing-2x-small);
@@ -525,25 +525,33 @@
 .list__add {
   display: inline-flex;
   align-items: center;
-  gap: var(--zn-spacing-2x-small);
-  padding: 6px var(--zn-spacing-small);
-  border: none;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px dashed var(--zn-color-neutral-300);
   border-radius: var(--zn-border-radius);
   background: none;
-  color: rgb(var(--zn-text));
-  font-family: inherit;
-  font-size: var(--zn-font-size-small);
-  font-weight: var(--zn-font-weight-semibold, 600);
-  white-space: nowrap;
+  color: var(--zn-color-neutral-500);
   cursor: pointer;
+  transition: transform 120ms ease-out;
 
-  &:hover {
-    background-color: var(--zn-color-neutral-100);
+  &:active {
+    transform: scale(0.94);
   }
 
   &:focus-visible {
     outline: 2px solid var(--zn-focus-ring-color);
-    outline-offset: -2px;
+    outline-offset: 2px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .list__add:hover {
+    border-style: solid;
+    border-color: var(--zn-color-primary-300);
+    background-color: var(--zn-color-primary-50);
+    color: var(--zn-color-primary-700);
   }
 }
 
@@ -561,4 +569,119 @@
     max-width: none;
     width: 100%;
   }
+}
+
+/**************************************************************
+ * Timeline view
+ *************************************************************/
+
+.schedule-builder__timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zn-spacing-medium);
+}
+
+.schedule-builder__canvas.timeline__tracks {
+  touch-action: none;
+  user-select: none;
+}
+
+.schedule-builder:not(.schedule-builder--readonly):not(.schedule-builder--disabled) .timeline__tracks {
+  cursor: crosshair;
+}
+
+.timeline__cursor {
+  top: -20px;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: auto;
+  padding: 0;
+  align-items: flex-start;
+  justify-content: center;
+  border-left: 1px dashed rgb(var(--zn-primary));
+
+  span {
+    white-space: nowrap;
+  }
+}
+
+.schedule-builder__timeline .timeline {
+  --timeline-row-height: 50px;
+  --timeline-track-height: 36px;
+  --timeline-summary-width: 140px;
+}
+
+.schedule-builder__timeline .timeline__row {
+  box-sizing: border-box;
+}
+
+.schedule-builder__timeline .timeline__row:not(:last-child) {
+  border-bottom: 1px solid rgb(var(--zn-border-color));
+}
+
+.schedule-builder__timeline .timeline__bar:has(.timeline__bar-label) {
+  justify-content: center;
+}
+
+.schedule-builder__timeline .timeline__bar-label {
+  font-weight: var(--zn-font-weight-semibold, 600);
+  text-align: center;
+}
+
+.timeline__summary--note {
+  color: var(--zn-color-warning-600);
+}
+
+.timeline-popup {
+  width: 340px;
+  box-sizing: border-box;
+  padding: var(--zn-spacing-small);
+  display: flex;
+  flex-direction: column;
+  gap: var(--zn-spacing-x-small);
+  background-color: var(--zn-color-neutral-0);
+  border: 1px solid rgb(var(--zn-border-color));
+  border-radius: var(--zn-border-radius-large);
+  box-shadow: var(--zn-shadow-large, 0 8px 24px rgb(0 0 0 / 14%));
+
+  .list__editor zn-input {
+    width: 140px;
+  }
+}
+
+.timeline-popup__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.timeline-popup__remove,
+.timeline-popup__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--zn-spacing-2x-small);
+  padding: var(--zn-spacing-2x-small) var(--zn-spacing-x-small);
+  border: 0;
+  border-radius: var(--zn-border-radius);
+  background: none;
+  font: inherit;
+  font-weight: var(--zn-font-weight-medium, 500);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--zn-color-neutral-50);
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgb(var(--zn-primary));
+  }
+}
+
+.timeline-popup__remove {
+  color: var(--zn-color-danger-600);
+}
+
+.timeline-popup__copy {
+  color: rgb(var(--zn-primary));
 }

@@ -68,9 +68,10 @@ Both are normalised on the way in.
 
 ### Views
 
-The builder has two views. `calendar` is a drag-to-paint week grid; `form` is a compact list of time
-ranges that fits inside a normal settings form. Use the `view` attribute to choose the starting
-view, and `no-toggle` to remove the switcher and lock the component to one of them.
+The builder has three views. `calendar` is a drag-to-paint week grid; `form` is a compact list of time
+ranges that fits inside a normal settings form; `timeline` draws each day as one horizontal bar. Use
+the `view` attribute to choose the starting view, and `no-toggle` to remove the switcher and lock the
+component to one of them.
 
 ```html:preview
 <zn-schedule-builder
@@ -79,9 +80,21 @@ view, and `no-toggle` to remove the switcher and lock the component to one of th
 </zn-schedule-builder>
 ```
 
-In the form view, click a range to edit it, and use **Add range** to split a day into multiple
+In the form view, click a range to edit it, and use the **+** after a day's ranges to split it into multiple
 periods. In the calendar view, drag across the grid to open hours and drag over open hours to close
 them — a drag can span several days at once.
+
+The timeline view paints the same way as the calendar, turned on its side: drag across a day to open
+hours, or over open hours to close them. Click a bar to edit its times.
+
+```html:preview
+<zn-schedule-builder
+  view="timeline"
+  value='{"mon":["09:00-12:30","13:30-17:30"],"tue":["09:00-12:30","13:30-17:30"],"wed":["09:00-12:30","13:30-17:30"],"thu":["09:00-12:30","13:30-17:30"],"fri":["09:00-12:30","13:30-17:30"],"sat":["10:00-14:00"],"sun":[]}'>
+</zn-schedule-builder>
+```
+
+To show a schedule without editing it, use [Schedule Timeline](/components/schedule-timeline).
 
 ### Timezones
 

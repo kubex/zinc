@@ -1,5 +1,5 @@
 import '../../../dist/zn.min.js';
-import {expect, fixture, html} from '@open-wc/testing';
+import {expect, fixture, html, waitUntil} from '@open-wc/testing';
 import type {ScheduleValue} from './schedule-builder.component';
 import type ZnScheduleBuilder from './schedule-builder.component';
 
@@ -101,6 +101,76 @@ describe('<zn-schedule-builder>', () => {
 
     expect(el.shadowRoot?.querySelector('.calendar')).to.exist;
     expect(el.shadowRoot?.querySelectorAll('.calendar__col').length).to.equal(7);
+  });
+
+  it('should render a timeline row per day when view is timeline', async () => {
+    const el: ZnScheduleBuilder = await fixture(html`
+      <zn-schedule-builder view="timeline" value='{"mon":["09:00-12:30","13:30-17:30"]}'></zn-schedule-builder>`);
+
+    expect(el.shadowRoot?.querySelector('.calendar')).to.not.exist;
+    expect(el.shadowRoot?.querySelectorAll('.timeline__track').length).to.equal(7);
+    expect(el.shadowRoot?.querySelectorAll('.timeline__track')[0].querySelectorAll('.timeline__bar').length).to.equal(2);
+    expect(el.shadowRoot?.querySelector('.timeline__bar-label')?.textContent).to.equal('09:00 – 12:30');
+
+    const totals = el.shadowRoot!.querySelectorAll('.timeline__summary');
+    expect(totals[0].textContent!.trim()).to.equal('7h 30m');
+    expect(totals[1].textContent!.trim()).to.equal('Closed');
+  });
+
+  it('should copy a timeline range to the chosen days from its popup', async () => {
+    const el: ZnScheduleBuilder = await fixture(html`
+      <zn-schedule-builder view="timeline" value='{"mon":["09:00-12:30"],"sat":["10:00-11:00"]}'></zn-schedule-builder>`);
+
+    (el as unknown as { _openEditor: (day: string, index: number) => Promise<void> })._openEditor('mon', 0);
+    await el.updateComplete;
+
+    const items = el.shadowRoot!.querySelectorAll<HTMLElement>('.timeline-popup zn-menu-item');
+    expect(Array.from(items, item => item.textContent!.trim())).to.deep.equal(['Weekdays', 'Weekend', 'Every day']);
+    await waitUntil(() => items[1].getAttribute('role') === 'menuitem');
+    items[1].click();
+    await el.updateComplete;
+
+    const {days} = parseSchedule(el.value);
+    expect(days.sun).to.deep.equal([{start: '09:00', end: '12:30'}]);
+    expect(days.sat).to.deep.equal([{start: '09:00', end: '12:30'}]);
+    expect(days.fri).to.deep.equal([]);
+    expect(el.shadowRoot!.querySelector('.timeline-popup')).to.not.exist;
+  });
+
+  it('should focus the timeline popup so leaving it closes the editor', async () => {
+    const el: ZnScheduleBuilder = await fixture(html`
+      <zn-schedule-builder view="timeline" value='{"mon":["09:00-12:30"]}'></zn-schedule-builder>`);
+
+    void (el as unknown as { _openEditor: (day: string, index: number) => Promise<void> })._openEditor('mon', 0);
+    await waitUntil(() => el.shadowRoot!.activeElement?.tagName === 'ZN-INPUT', 'popup input never focused');
+
+    (document.activeElement as HTMLElement).blur();
+    await waitUntil(() => !el.shadowRoot!.querySelector('.timeline-popup'), 'popup stayed open');
+  });
+
+  it('should keep a pressed timeline bar until the pointer moves off it', async () => {
+    const el: ZnScheduleBuilder = await fixture(html`
+      <zn-schedule-builder view="timeline" style="width: 800px" value='{"mon":["09:00-17:00"]}'></zn-schedule-builder>`);
+
+    const canvas = el.shadowRoot!.querySelector<HTMLElement>('.timeline__tracks')!;
+    canvas.setPointerCapture = () => undefined;
+    const bar = el.shadowRoot!.querySelector('.timeline__bar')!.getBoundingClientRect();
+    canvas.dispatchEvent(new PointerEvent('pointerdown', {
+      bubbles: true, button: 0, pointerId: 1, clientX: bar.left + bar.width / 2, clientY: bar.top + bar.height / 2
+    }));
+    await el.updateComplete;
+
+    expect(el.shadowRoot!.querySelectorAll('.timeline__track')[0].querySelectorAll('.timeline__bar').length).to.equal(1);
+  });
+
+  it('should hide a timeline bar label that does not fit its bar', async () => {
+    const el: ZnScheduleBuilder = await fixture(html`
+      <zn-schedule-builder view="timeline" style="width: 800px"
+                           value='{"mon":["09:00-09:30","12:00-17:00"]}'></zn-schedule-builder>`);
+
+    const [short, long] = Array.from(el.shadowRoot!.querySelectorAll<HTMLElement>('.timeline__bar-label'));
+    expect(short.offsetTop).to.be.at.least(short.parentElement!.clientHeight);
+    expect(long.offsetTop).to.be.below(long.parentElement!.clientHeight);
   });
 
   it('should shade hours a weekday exception removes', async () => {

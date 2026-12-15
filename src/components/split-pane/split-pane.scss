@@ -80,6 +80,8 @@
       // Drawn only: the grab area beside it takes the pointer, so a pane scrollbar under the line stays clickable
       pointer-events: none;
       background-color: var(--resizer-line);
+      // Own layer, thickened by scale not width: Safari otherwise re-lays out the panes and repaints under the line
+      will-change: scale;
       // Size changes aren't transitioned: fractional in-between widths leave stale strips of the line painted
       transition: background-color var(--zn-transition-fast) var(--zn-ease-out);
     }
@@ -221,16 +223,18 @@
       inset-inline: 0 -5px;
     }
 
-    // Edges kept on whole pixels; half-pixel offsets leave parts of the line repainted at a different width
+    // Grows from the right edge so it stays on whole pixels; half-pixel offsets leave parts of the line repainted
     &:before {
       height: 100%;
-      width: var(--resizer-width, 1px);
+      width: 1px;
       top: 0;
-      left: calc(1px - var(--resizer-width, 1px));
+      left: 0;
+      transform-origin: right;
+      scale: var(--resizer-scale, 1) 1;
     }
 
     &:focus-visible {
-      --resizer-width: 2px;
+      --resizer-scale: 2;
     }
   }
 
@@ -245,7 +249,7 @@
 
   @include wc.hover-fine {
     #resizer:hover {
-      --resizer-width: 2px;
+      --resizer-scale: 2;
 
       #grip {
         scale: 1 1.3;
@@ -255,7 +259,7 @@
 }
 
 :host(.resizing:not([vertical])) #resizer {
-  --resizer-width: 2px;
+  --resizer-scale: 2;
 
   #grip {
     scale: 1 1.3;
@@ -380,13 +384,15 @@
 
     &:before {
       width: 100%;
-      height: var(--resizer-width, 1px);
+      height: 1px;
       left: 0;
-      top: calc(1px - var(--resizer-width, 1px));
+      top: 0;
+      transform-origin: bottom;
+      scale: 1 var(--resizer-scale, 1);
     }
 
     &:focus-visible {
-      --resizer-width: 2px;
+      --resizer-scale: 2;
     }
   }
 
@@ -397,7 +403,7 @@
 
   @include wc.hover-fine {
     #resizer:hover {
-      --resizer-width: 2px;
+      --resizer-scale: 2;
 
       #grip {
         scale: 1.3 1;
@@ -410,7 +416,7 @@
   cursor: row-resize;
 
   #resizer {
-    --resizer-width: 2px;
+    --resizer-scale: 2;
 
     #grip {
       scale: 1.3 1;

@@ -491,6 +491,16 @@ export default class ZnButton extends ZincElement implements ZincFormControl {
     this._menuHadFocus = !!this.getMenu()?.matches(':focus-within');
   }
 
+  /** Sets focus on the button. */
+  focus(options?: FocusOptions) {
+    this.button?.focus(options);
+  }
+
+  /** Removes focus from the button. */
+  blur() {
+    this.button?.blur();
+  }
+
   // The dropdown's anchor is not focusable, so focus returns to the button itself
   private handleMenuAfterHide = (event: Event) => {
     if (event.target !== this.menuDropdown) return;

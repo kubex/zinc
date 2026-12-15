@@ -29,6 +29,12 @@ describe('<zn-button>', () => {
     expect(el.color).to.equal('default');
   });
 
+  it('focuses its inner button', async () => {
+    const el = await fixture<HTMLElement>(html`<zn-button>Save</zn-button>`);
+    el.focus();
+    expect(el.shadowRoot!.activeElement).to.equal(el.shadowRoot!.querySelector('button'));
+  });
+
   it('forwards aria-pressed to the inner button', async () => {
     const el = await fixture<ZnButton>(html`<zn-button icon="sun" label="Toggle" aria-pressed="true"></zn-button>`);
     const base = el.shadowRoot!.querySelector('[part~="base"]')!;

@@ -1,0 +1,146 @@
+// Shared by zn-schedule-timeline and the schedule builder's timeline view, so no :host rules here.
+
+.timeline {
+  --timeline-row-height: 44px;
+  --timeline-track-height: 28px;
+  --timeline-label-width: 56px;
+  --timeline-summary-width: 168px;
+
+  display: grid;
+  grid-template-columns: var(--timeline-label-width) minmax(0, 1fr) var(--timeline-summary-width);
+  column-gap: var(--zn-spacing-medium);
+  color: rgb(var(--zn-text));
+  font-size: var(--zn-font-size-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline--no-summary {
+  grid-template-columns: var(--timeline-label-width) minmax(0, 1fr);
+}
+
+.timeline__axis {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  height: 20px;
+}
+
+.timeline__tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  color: var(--zn-color-neutral-500);
+  font-size: var(--zn-font-size-x-small);
+  white-space: nowrap;
+
+  &:first-child {
+    transform: none;
+  }
+
+  &:last-child {
+    transform: translateX(-100%);
+  }
+}
+
+.timeline__label,
+.timeline__summary {
+  display: flex;
+  align-items: center;
+  height: var(--timeline-row-height);
+}
+
+.timeline__label {
+  font-weight: var(--zn-font-weight-semibold, 600);
+}
+
+.timeline__label--closed,
+.timeline__summary--closed {
+  color: var(--zn-color-neutral-500);
+}
+
+.timeline__summary {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Rows stack inside one element so a pointer's height alone says which day it is over.
+.timeline__tracks {
+  position: relative;
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline__row {
+  display: flex;
+  align-items: center;
+  height: var(--timeline-row-height);
+}
+
+.timeline__track {
+  position: relative;
+  flex: 1;
+  height: var(--timeline-track-height);
+  border-radius: var(--zn-border-radius);
+  background-color: var(--zn-color-neutral-50);
+}
+
+.timeline__grid {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: rgb(var(--zn-border-color));
+}
+
+.timeline__bar {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  border-radius: var(--zn-border-radius-small, 4px);
+  background-color: var(--open-color, rgb(var(--zn-primary)));
+}
+
+// Painted over the open bar, so it needs an opaque base under the tint.
+.timeline__bar--reduced {
+  --tint: var(--reduced-color, rgba(var(--zn-primary), 0.3));
+
+  background: linear-gradient(var(--tint), var(--tint)), var(--zn-color-neutral-0);
+}
+
+// A label too wide for its bar wraps below the zero-width spacer, out of sight.
+.timeline__bar:has(.timeline__bar-label) {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: center;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    height: 100%;
+  }
+}
+
+.timeline__bar-label {
+  padding: 0 var(--zn-spacing-x-small);
+  color: var(--zn-color-neutral-0);
+  font-size: var(--zn-font-size-x-small);
+  white-space: nowrap;
+}
+
+.timeline__bar--selected {
+  background-color: var(--zn-color-primary-700);
+  box-shadow: 0 0 0 3px rgba(var(--zn-primary), 0.35);
+}
+
+.timeline__now {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background-color: rgb(var(--zn-text));
+}

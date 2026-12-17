@@ -30,6 +30,8 @@ button {
 
   &:focus-visible {
     outline: var(--zn-focus-ring);
+    // Inside the box, so the scroller around the grid can't clip it.
+    outline-offset: calc(var(--zn-focus-ring-width) * -1);
   }
 }
 

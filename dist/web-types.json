@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/JetBrains/web-types/master/schema/web-types.json",
   "name": "@kubex/zinc",
-  "version": "2.0.67",
+  "version": "2.0.68",
   "description-markup": "markdown",
   "contributions": {
     "html": {
@@ -521,7 +521,7 @@
         },
         {
           "name": "zn-button",
-          "description": "\n\n---\n\n\n### **Methods:**\n - **showMenu()** - Opens the advanced options in the `menu` slot.\n- **hideMenu()** - Closes the advanced options in the `menu` slot.",
+          "description": "\n\n---\n\n\n### **Methods:**\n - **showMenu()** - Opens the advanced options in the `menu` slot.\n- **hideMenu()** - Closes the advanced options in the `menu` slot.\n- **focus(options: _FocusOptions_)** - Sets focus on the button.\n- **blur()** - Removes focus from the button.",
           "doc-url": "",
           "attributes": [
             {
@@ -10190,6 +10190,11 @@
               {
                 "name": "menu",
                 "description": "Draws the radio as a menu row, ticked at the end when checked. Set by a radio group with `menu`.",
+                "type": "boolean"
+              },
+              {
+                "name": "tabbable",
+                "description": "Whether Tab stops on the radio. A radio group keeps only one of its radios tabbable.",
                 "type": "boolean"
               },
               {

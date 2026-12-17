@@ -2657,6 +2657,25 @@
               "privacy": "private"
             },
             {
+              "kind": "method",
+              "name": "focus",
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Sets focus on the button."
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "description": "Removes focus from the button."
+            },
+            {
               "kind": "field",
               "name": "handleMenuAfterHide",
               "privacy": "private"
@@ -43312,6 +43331,15 @@
             },
             {
               "kind": "field",
+              "name": "tabbable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "description": "Whether Tab stops on the radio. A radio group keeps only one of its radios tabbable."
+            },
+            {
+              "kind": "field",
               "name": "defaultChecked",
               "type": {
                 "text": "boolean"
@@ -44115,6 +44143,12 @@
               "kind": "method",
               "name": "syncRadioElements",
               "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "syncTabStops",
+              "privacy": "private",
+              "description": "Keeps one Tab stop for the group, on the checked radio or else the first enabled one; arrows move between them."
             },
             {
               "kind": "method",
@@ -66942,7 +66976,7 @@
   "package": {
     "name": "@kubex/zinc",
     "description": "A collection of web components for building web applications based off of @shoelace-style/Shoelace",
-    "version": "2.0.67",
+    "version": "2.0.68",
     "author": "",
     "license": "MIT"
   }

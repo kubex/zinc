@@ -1399,6 +1399,10 @@ declare module "components/button/button.component" {
         private handleMenuKeyDown;
         private handleMenuShow;
         private handleMenuHide;
+        /** Sets focus on the button. */
+        focus(options?: FocusOptions): void;
+        /** Removes focus from the button. */
+        blur(): void;
         private handleMenuAfterHide;
         private _renderMenu;
         private _isLink;
@@ -6894,6 +6898,8 @@ declare module "components/radio/radio.component" {
         segmented: boolean;
         /** Draws the radio as a menu row, ticked at the end when checked. Set by a radio group with `menu`. */
         menu: boolean;
+        /** Whether Tab stops on the radio. A radio group keeps only one of its radios tabbable. */
+        tabbable: boolean;
         /** The default value of the form control. Primarily used for resetting the form control. */
         defaultChecked: boolean;
         /**
@@ -7045,6 +7051,8 @@ declare module "components/radio-group/radio-group.component" {
         private handleLabelClick;
         private handleInvalid;
         private syncRadioElements;
+        /** Keeps one Tab stop for the group, on the checked radio or else the first enabled one; arrows move between them. */
+        private syncTabStops;
         private syncScale;
         private syncRadios;
         private updateCheckedRadio;

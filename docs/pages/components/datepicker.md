@@ -16,12 +16,14 @@ Use the `label` attribute to give the datepicker an accessible label.
 ```
 
 :::tip
-This component works with standard `<form>` elements. Please refer to the section on [form controls](/getting-started/form-controls) to learn more about form submission and client-side validation.
+This component works with standard `<form>` elements. Please refer to the section
+on [form controls](/getting-started/form-controls) to learn more about form submission and client-side validation.
 :::
 
 ### Help Text
 
-Add descriptive help text to a datepicker with the `help-text` attribute. For help text that contains HTML, use the `help-text` slot instead.
+Add descriptive help text to a datepicker with the `help-text` attribute. For help text that contains HTML, use the
+`help-text` slot instead.
 
 ```html:preview
 <zn-datepicker label="Appointment date" help-text="Select your preferred date for the appointment"></zn-datepicker>
@@ -36,7 +38,9 @@ Add descriptive help text to a datepicker with the `help-text` attribute. For he
 Use the `label-tooltip` attribute to add text that appears in a tooltip triggered by an info icon next to the label.
 
 :::tip
-**Usage:** Use a **label tooltip** to provide helpful but non-essential instructions or examples to guide people when selecting a date. Use **help text** to communicate instructions or requirements for selecting a date without errors.
+**Usage:** Use a **label tooltip** to provide helpful but non-essential instructions or examples to guide people
+when selecting a date. Use **help text** to communicate instructions or requirements for selecting a date without
+errors.
 :::
 
 ```html:preview
@@ -45,10 +49,14 @@ Use the `label-tooltip` attribute to add text that appears in a tooltip triggere
 
 ### Label with Context Note
 
-Use the `context-note` attribute to add text that provides additional context or reference. For text that contains HTML, use the `context-note` slot. **Note:** On small screens the context note will wrap below the label if there isn't enough room next to the label.
+Use the `context-note` attribute to add text that provides additional context or reference. For text that contains HTML,
+use the `context-note` slot. **Note:** On small screens the context note will wrap below the label if there isn't enough
+room next to the label.
 
 :::tip
-**Usage:** Use a **context note** to provide secondary contextual data, especially dynamic data, that would help people when selecting a date. Use **help text** to communicate instructions or requirements for selecting a date without errors.
+**Usage:** Use a **context note** to provide secondary contextual data, especially dynamic data, that would help
+people when selecting a date. Use **help text** to communicate instructions or requirements for selecting a date without
+errors.
 :::
 
 ```html:preview
@@ -69,7 +77,8 @@ Use the `placeholder` attribute to add a placeholder.
 
 ### Date Formats
 
-Use the `format` attribute to customize how dates are displayed and entered. The default format is `dd/MM/yyyy` (European style).
+Use the `format` attribute to customize how dates are displayed and entered. The default format is `dd/MM/yyyy`
+(European style).
 
 ```html:preview
 <zn-datepicker label="European format (default)" format="dd/MM/yyyy" placeholder="31/12/2024"></zn-datepicker>
@@ -82,7 +91,9 @@ Use the `format` attribute to customize how dates are displayed and entered. The
 ```
 
 :::tip
-The format controls both how dates are displayed in the input and what format the datepicker expects when users type dates manually. Date separators are automatically inserted as you type, making it easy to enter dates without manual formatting. Invalid characters are blocked, and dates are validated against the specified format.
+The format controls both how dates are displayed in the input and what format the datepicker expects when users type
+dates manually. Date separators are automatically inserted as you type, making it easy to enter dates without manual
+formatting. Invalid characters are blocked, and dates are validated against the specified format.
 :::
 
 ### Initial Value
@@ -105,7 +116,8 @@ Use the `disabled` attribute to disable a datepicker.
 
 ### Read-only
 
-Use the `readonly` attribute to make the datepicker read-only. Users can still open the calendar to view dates but cannot change the selection.
+Use the `readonly` attribute to make the datepicker read-only. Users can still open the calendar to view dates but
+cannot change the selection.
 
 ```html:preview
 <zn-datepicker label="Contract start date" value="01/01/2026" readonly></zn-datepicker>
@@ -133,7 +145,8 @@ Use the `range` attribute to allow users to select a date range instead of a sin
 
 ### Disabling Past Dates
 
-Use the `disable-past-dates` attribute to prevent users from selecting dates in the past. This is useful for scheduling future events or appointments.
+Use the `disable-past-dates` attribute to prevent users from selecting dates in the past. This is useful for scheduling
+future events or appointments.
 
 ```html:preview
 <zn-datepicker label="Appointment date" disable-past-dates help-text="Only future dates can be selected"></zn-datepicker>
@@ -141,7 +154,8 @@ Use the `disable-past-dates` attribute to prevent users from selecting dates in 
 
 ### Minimum Date
 
-Use the `min-date` attribute to set the earliest selectable date. This overrides `disable-past-dates` if both are set. Accepts a date string or Date object.
+Use the `min-date` attribute to set the earliest selectable date. This overrides `disable-past-dates` if both are set.
+Accepts a date string or Date object.
 
 ```html:preview
 <zn-datepicker label="Reservation date" min-date="01/20/2026" help-text="Reservations available starting January 20, 2026"></zn-datepicker>
@@ -168,9 +182,11 @@ Combine `min-date` and `max-date` to constrain the selectable date range.
   help-text="Select dates within the conference period (March 1-15, 2026)">
 </zn-datepicker>
 ```
+
 ### Clearable
 
-Use the `clearable` attribute to add a "Clear" button to the calendar popup, allowing users to easily remove a selected date.
+Use the `clearable` attribute to add a "Clear" button to the calendar popup, allowing users to easily remove a selected
+date.
 
 ```html:preview
 <zn-datepicker label="Event date" clearable value="03/15/2026"></zn-datepicker>
@@ -181,7 +197,8 @@ Use the `clearable` attribute to add a "Clear" button to the calendar popup, all
 Use the `prefix` and `suffix` slots to add icons or text elements.
 
 :::warning
-**Note:** `ts_form_for` doesn't support slots. Prefix and suffix icons cannot be added when rendering `zn-datepicker` with `ts_form_for`.
+**Note:** `ts_form_for` doesn't support slots. Prefix and suffix icons cannot be added when rendering
+`zn-datepicker` with `ts_form_for`.
 :::
 
 ```html:preview
@@ -196,7 +213,8 @@ Use the `prefix` and `suffix` slots to add icons or text elements.
 
 ### Form Integration
 
-Datepicker components work seamlessly with standard HTML forms. The datepicker's `name` attribute determines the key in the form data.
+Datepicker components work seamlessly with standard HTML forms. The datepicker's `name` attribute determines the key in
+the form data.
 
 ```html:preview
 <form id="datepicker-form">
@@ -230,7 +248,8 @@ Datepicker components work seamlessly with standard HTML forms. The datepicker's
 
 ### Validation
 
-Datepicker components support native HTML validation attributes like `required`. The component will show validation states and messages automatically.
+Datepicker components support native HTML validation attributes like `required`. The component will show validation
+states and messages automatically.
 
 ```html:preview
 <form id="validation-form" class="form-spacing">
@@ -383,7 +402,9 @@ You can control the datepicker programmatically using its methods:
 
 ### Customizing Label Position
 
-Use [CSS parts](#css-parts) to customize the way form controls are drawn. This example uses CSS grid to position the label to the left of the control, but the possible orientations are nearly endless. The same technique works for inputs, textareas, selects, and similar form controls.
+Use [CSS parts](#css-parts) to customize the way form controls are drawn. This example uses CSS grid to position the
+label to the left of the control, but the possible orientations are nearly endless. The same technique works for inputs,
+textareas, selects, and similar form controls.
 
 ```html:preview
 <zn-datepicker class="label-on-left" label="Date" help-text="Select a date"></zn-datepicker>
@@ -418,12 +439,18 @@ Use [CSS parts](#css-parts) to customize the way form controls are drawn. This e
 
 ### Date Time
 
-Displays time.
+`time-picker` adds a time selector, and the value carries the time after the date, such as
+`16/12/2026 09:30 AM`. `format-time` sets how the time is written and `minutes-step` how far the minutes
+move. Picking a day or a time emits `zn-input`, and `zn-change` follows when the calendar closes.
 
 ```html:preview
 <zn-datepicker
   time-picker
-  label="Conference dates"
+  format="dd/MM/yyyy"
+  format-time="HH:mm"
+  minutes-step="15"
+  value="16/12/2026 09:30"
+  label="Starts"
   help-text="Select date and time">
 </zn-datepicker>
 ```

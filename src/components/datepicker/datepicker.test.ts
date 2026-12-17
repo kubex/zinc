@@ -1,5 +1,5 @@
 import '../../../dist/zn.min.js';
-import {expect, fixture, html, waitUntil} from '@open-wc/testing';
+import {aTimeout, expect, fixture, html, waitUntil} from '@open-wc/testing';
 import type ZnDatepicker from './datepicker.component';
 
 describe('<zn-datepicker>', () => {
@@ -136,6 +136,58 @@ describe('<zn-datepicker>', () => {
       await el.updateComplete;
 
       expect(el.shadowRoot!.activeElement, 'inner input should keep focus').to.equal(el.input);
+    });
+  });
+
+  describe('time picker', () => {
+    interface Instance { selectedDates: Date[]; selectDate: (d: Date) => Promise<void> }
+    const instanceOf = (el: ZnDatepicker) => (el as unknown as { _instance: Instance })._instance;
+
+    it('selects the date and time a value carries', async () => {
+      const el = await fixture<ZnDatepicker>(html`
+        <zn-datepicker time-picker format="dd/MM/yyyy" format-time="HH:mm" value="16/12/2026 09:30"></zn-datepicker>`);
+      el.value = '17/12/2026 9:45 pm';
+      await waitUntil(() => instanceOf(el).selectedDates[0]?.getDate() === 17);
+
+      const [date] = instanceOf(el).selectedDates;
+      expect([date.getHours(), date.getMinutes()]).to.deep.equal([21, 45]);
+      await waitUntil(() => el.value === '17/12/2026 21:45');
+    });
+
+    it('leaves a time being typed alone until blur', async () => {
+      const el = await fixture<ZnDatepicker>(html`<zn-datepicker time-picker format="dd/MM/yyyy" format-time="HH:mm"></zn-datepicker>`);
+      await el.updateComplete;
+      el.input.value = '16/12/2026 9';
+      el.input.dispatchEvent(new InputEvent('input', {bubbles: true}));
+      await el.updateComplete;
+      await aTimeout(50);
+      expect(el.input.value).to.equal('16/12/2026 9');
+
+      el.input.value = '16/12/2026 9:45 pm';
+      el.input.dispatchEvent(new InputEvent('input', {bubbles: true}));
+      el.input.dispatchEvent(new FocusEvent('blur'));
+      await waitUntil(() => el.value === '16/12/2026 21:45');
+    });
+
+    it('lets a time be typed', async () => {
+      const el = await fixture<ZnDatepicker>(html`<zn-datepicker time-picker format="dd/MM/yyyy"></zn-datepicker>`);
+      await el.updateComplete;
+      const press = (key: string) => el.input.dispatchEvent(new KeyboardEvent('keydown', {key, cancelable: true}));
+
+      expect([':', ' ', 'p', 'M', '5'].map(press)).to.deep.equal([true, true, true, true, true]);
+      expect(press('x')).to.be.false;
+    });
+
+    it('reports a picked day as input before the calendar closes', async () => {
+      const el = await fixture<ZnDatepicker>(html`<zn-datepicker time-picker format="dd/MM/yyyy" format-time="HH:mm"></zn-datepicker>`);
+      await el.updateComplete;
+      let inputs = 0;
+      el.addEventListener('zn-input', () => inputs++);
+
+      void instanceOf(el).selectDate(new Date(2026, 11, 16, 10, 15));
+      await waitUntil(() => inputs > 0);
+
+      expect(el.value).to.equal('16/12/2026 10:15');
     });
   });
 });

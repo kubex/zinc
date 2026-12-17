@@ -186,6 +186,9 @@ export default class ZnDatepicker extends ZincElement implements ZincFormControl
    */
   @property({attribute: 'format-time'}) timeFormat?: string = "hh:mm AA";
 
+  /** The minutes the time selector moves by. */
+  @property({attribute: 'minutes-step', type: Number}) minutesStep = 1;
+
   /**
    * Overrides where the calendar popup is mounted. By default it renders at the document level
    * (or inside the containing dialog/popover) so it can't be clipped by ancestor shadow roots
@@ -222,11 +225,12 @@ export default class ZnDatepicker extends ZincElement implements ZincFormControl
     await this.updateComplete;
     this.formControlController.updateValidity();
 
-    // Sync value with AirDatepicker instance
-    if (this._instance && this.value) {
+    // Selecting rewrites the input, so a value still being typed waits for blur
+    if (this._instance && this.value && !(this.typedSinceChange && this.value === this.input.value)) {
       const date = this.parseDate(String(this.value));
       if (date) {
-        this._instance.selectDate(date, {silent: true});
+        await this._instance.selectDate(date, {silent: true, updateTime: true});
+        if (this.input.value) this.value = this.input.value;
       }
     } else if (this._instance && !this.value) {
       this._instance.clear({silent: true});
@@ -241,6 +245,7 @@ export default class ZnDatepicker extends ZincElement implements ZincFormControl
   @watch('disablePastDates', {waitUntilFirstUpdate: true})
   @watch('timePicker', {waitUntilFirstUpdate: true})
   @watch('timeFormat', {waitUntilFirstUpdate: true})
+  @watch('minutesStep', {waitUntilFirstUpdate: true})
   @watch('inline', {waitUntilFirstUpdate: true})
   handleDatepickerOptionsChange() {
     this.init();
@@ -302,6 +307,7 @@ export default class ZnDatepicker extends ZincElement implements ZincFormControl
         timepicker: this.timePicker,
         onlyTimepicker: this.onlyTimepicker,
         timeFormat: this.timeFormat,
+        minutesStep: Math.max(1, this.minutesStep),
         container: this.container ?? this.getCalendarContainer(),
         altField: timestampField,
         onSelect: ({date}) => {
@@ -309,6 +315,10 @@ export default class ZnDatepicker extends ZincElement implements ZincFormControl
           // An inline calendar never hides, so there's no later event to report the time on
           if (this.inline) {
             this.handleChange();
+          } else {
+            // zn-change waits for the calendar to close, so each pick of a day or time is reported as input
+            this.value = this.input.value;
+            this.emit('zn-input');
           }
           return
         }
@@ -351,6 +361,11 @@ export default class ZnDatepicker extends ZincElement implements ZincFormControl
       }
 
       this._instance = new AirDatepicker(inputElement, options);
+
+      const date = this.value && !this.range ? this.parseDate(String(this.value)) : null;
+      if (date) {
+        void this._instance.selectDate(date, {silent: true, updateTime: true});
+      }
     }
   }
 
@@ -410,10 +425,16 @@ export default class ZnDatepicker extends ZincElement implements ZincFormControl
     const cursorPosition = this.input.selectionStart || 0;
     const separator = this.getFormatSeparator();
 
-    // Remove any invalid characters (keep only digits and the separator)
-    const validCharPattern = new RegExp(`[^0-9${this.escapeRegex(separator)}]`, 'g');
-    const cleanedValue = originalValue.replace(validCharPattern, '');
-    const formattedValue = this.autoFormatDate(cleanedValue, separator);
+    // Remove any invalid characters (keep only digits and the separator), and shape the date part
+    let formattedValue: string;
+    if (this.onlyTimepicker) {
+      formattedValue = originalValue.replace(TIME_CHARS, '');
+    } else {
+      const validCharPattern = new RegExp(`[^0-9${this.escapeRegex(separator)}]`, 'g');
+      const [date, ...time] = this.timePicker ? originalValue.split(' ') : [originalValue];
+      formattedValue = this.autoFormatDate(date.replace(validCharPattern, ''), separator);
+      if (time.length) formattedValue += ` ${time.join(' ').replace(TIME_CHARS, '')}`;
+    }
 
     if (originalValue !== formattedValue) {
       this.input.value = formattedValue;
@@ -488,11 +509,11 @@ export default class ZnDatepicker extends ZincElement implements ZincFormControl
       return;
     }
 
-    // Allow digits and the format separator
+    // Allow digits and the format separator, and a time's characters when there is one
     const separator = this.getFormatSeparator();
     const allowedPattern = new RegExp(`^[0-9${this.escapeRegex(separator)}]$`);
 
-    if (allowedPattern.test(event.key)) {
+    if (allowedPattern.test(event.key) || ((this.timePicker || this.onlyTimepicker) && /^[0-9: apmAPM]$/.test(event.key))) {
       return;
     }
 
@@ -504,7 +525,8 @@ export default class ZnDatepicker extends ZincElement implements ZincFormControl
 
     // Only allow digits, the format separator, and whitespace
     const separator = this.getFormatSeparator();
-    const allowedPattern = new RegExp(`^[0-9${this.escapeRegex(separator)}\\s]*$`);
+    const time = this.timePicker || this.onlyTimepicker ? ':apmAPM' : '';
+    const allowedPattern = new RegExp(`^[0-9${this.escapeRegex(separator)}${time}\\s]*$`);
 
     if (!allowedPattern.test(pastedText)) {
       event.preventDefault();
@@ -568,19 +590,31 @@ export default class ZnDatepicker extends ZincElement implements ZincFormControl
     const selected = this._instance.selectedDates;
     const isSynced = selected.length === dates.length && dates.every((date, i) => date!.getTime() === selected[i].getTime());
 
-    // onSelect emits zn-change; the value watcher usually syncs a typed date silently first
+    // onSelect emits zn-change
     if (!isSynced) {
       // selecting several dates at once fires onSelect once per date
       this._instance.clear({silent: true});
-      this._instance.selectDate(dates.slice(0, -1) as Date[], {silent: true});
-      this._instance.selectDate(dates[dates.length - 1]!);
+      this._instance.selectDate(dates.slice(0, -1) as Date[], {silent: true, updateTime: true});
+      // With a time, onSelect only reports input, so the change is reported once it has been applied
+      void this._instance.selectDate(dates[dates.length - 1]!, {updateTime: true}).then(() => {
+        if (this.timePicker || this.onlyTimepicker) this.handleChange();
+      });
     } else if (this.typedSinceChange) {
       this.handleChange();
     }
   }
 
   private parseDate(value: string): Date | null {
-    const parsed = this.parseDateString(value);
+    if (this.onlyTimepicker) {
+      return this.withTime(this.normalizeDate(new Date()), value.trim());
+    }
+
+    const [datePart, ...timePart] = value.trim().split(/\s+/);
+    if (timePart.length && !this.timePicker) {
+      return null;
+    }
+
+    const parsed = this.parseDateString(datePart);
     if (!parsed) {
       return null;
     }
@@ -593,7 +627,32 @@ export default class ZnDatepicker extends ZincElement implements ZincFormControl
       return null;
     }
 
-    return this.normalizeDate(date);
+    this.normalizeDate(date);
+    return timePart.length ? this.withTime(date, timePart.join(' ')) : date;
+  }
+
+  /** Sets a time such as `09:30`, `9:30 pm` or `21:30` on the date, or null when it isn't one. */
+  private withTime(date: Date, time: string): Date | null {
+    const match = /^(\d{1,2}):(\d{2})\s*([ap]m)?$/i.exec(time);
+    if (!match) {
+      return null;
+    }
+
+    const minutes = Number(match[2]);
+    const period = match[3]?.toLowerCase();
+    let hours = Number(match[1]);
+    if (period ? hours < 1 || hours > 12 : hours > 23) {
+      return null;
+    }
+    if (period) {
+      hours = (hours % 12) + (period === 'pm' ? 12 : 0);
+    }
+    if (minutes > 59) {
+      return null;
+    }
+
+    date.setHours(hours, minutes);
+    return date;
   }
 
   private parseDateString(value: string): { day: number; month: number; year: number } | null {
@@ -656,7 +715,9 @@ export default class ZnDatepicker extends ZincElement implements ZincFormControl
       this.normalizeDate(maxDate);
     }
 
-    return !((minDate && date < minDate) || (maxDate && date > maxDate));
+    // Compared by day, so a time on the last allowed day is still in range
+    const day = this.normalizeDate(new Date(date));
+    return !((minDate && day < minDate) || (maxDate && day > maxDate));
   }
 
   private clearInvalidDate() {
@@ -833,6 +894,9 @@ function getAirDatepickerSheet(): CSSStyleSheet {
   }
   return airDatepickerSheet;
 }
+
+// Anything that can't appear in a time such as `09:30 PM`
+const TIME_CHARS = /[^0-9:apmAPM ]/g;
 
 const enLocale: Partial<AirDatepickerLocale> = {
   days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],

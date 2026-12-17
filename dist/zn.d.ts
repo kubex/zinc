@@ -16059,7 +16059,7 @@ declare module "components/calendar/calendar.component" {
         private _commit;
         private _handleSelect;
         private _handleCreate;
-        /** Sets up an event on the viewed day: all day in the month, else the coming hour today or 09:00 on another day. */
+        /** Sets up an event from now on: at the next snap step today, or 09:00 on a later day in view. */
         private _handleNewEvent;
         private _create;
         /** Wall-clock minutes as the popup's field values. */

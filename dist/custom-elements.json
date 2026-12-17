@@ -58,6 +58,48 @@
     },
     {
       "kind": "javascript-module",
+      "path": "components/action-bar/action-bar.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ZnActionBar",
+          "members": [
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            }
+          ],
+          "superclass": {
+            "name": "ZincElement",
+            "module": "/src/internal/zinc-element"
+          },
+          "summary": "Action bars put menus on the left and action buttons on the right.",
+          "tagNameWithoutPrefix": "action-bar",
+          "tagName": "zn-action-bar",
+          "customElement": true,
+          "jsDoc": "/**\n * @summary Action bars put menus on the left and action buttons on the right.\n * @documentation https://zinc.style/components/action-bar\n * @status experimental\n * @since 1.0\n */",
+          "documentation": "https://zinc.style/components/action-bar",
+          "status": "experimental",
+          "since": "1.0"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "ZnActionBar",
+            "module": "components/action-bar/action-bar.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "components/alert/alert.js",
       "declarations": [
         {
@@ -242,48 +284,6 @@
           "declaration": {
             "name": "ZnAlert",
             "module": "components/alert/alert.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "components/action-bar/action-bar.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "",
-          "name": "ZnActionBar",
-          "members": [
-            {
-              "kind": "field",
-              "name": "localize",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new LocalizeController(this)"
-            }
-          ],
-          "superclass": {
-            "name": "ZincElement",
-            "module": "/src/internal/zinc-element"
-          },
-          "summary": "Action bars put menus on the left and action buttons on the right.",
-          "tagNameWithoutPrefix": "action-bar",
-          "tagName": "zn-action-bar",
-          "customElement": true,
-          "jsDoc": "/**\n * @summary Action bars put menus on the left and action buttons on the right.\n * @documentation https://zinc.style/components/action-bar\n * @status experimental\n * @since 1.0\n */",
-          "documentation": "https://zinc.style/components/action-bar",
-          "status": "experimental",
-          "since": "1.0"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "ZnActionBar",
-            "module": "components/action-bar/action-bar.js"
           }
         }
       ]
@@ -4345,7 +4345,7 @@
                   }
                 }
               ],
-              "description": "Sets up an event on the viewed day: all day in the month, else the coming hour today or 09:00 on another day."
+              "description": "Sets up an event from now on: at the next snap step today, or 09:00 on a later day in view."
             },
             {
               "kind": "method",
@@ -18266,6 +18266,153 @@
     },
     {
       "kind": "javascript-module",
+      "path": "components/diff/diff.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ZnDiff",
+          "cssProperties": [
+            {
+              "description": "The heading row's background.",
+              "name": "--zn-diff-head-background"
+            },
+            {
+              "description": "How far from the top of its scroll container the heading row sticks.",
+              "name": "--zn-diff-sticky-top"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The table.",
+              "name": "base"
+            },
+            {
+              "description": "The sticky row of column headings.",
+              "name": "head"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `zn-diff-row`s.",
+              "name": ""
+            },
+            {
+              "description": "Inline content after the left heading, such as a status badge.",
+              "name": "before"
+            },
+            {
+              "description": "Inline content after the right heading, such as a status badge.",
+              "name": "after"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "beforeCaption",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The left column's heading, such as the older version.",
+              "attribute": "before-caption"
+            },
+            {
+              "kind": "field",
+              "name": "beforeDescription",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "A line under the left heading.",
+              "attribute": "before-description"
+            },
+            {
+              "kind": "field",
+              "name": "afterCaption",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The right column's heading, such as the newer version.",
+              "attribute": "after-caption"
+            },
+            {
+              "kind": "field",
+              "name": "afterDescription",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "A line under the right heading.",
+              "attribute": "after-description"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "before-caption",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The left column's heading, such as the older version.",
+              "fieldName": "beforeCaption"
+            },
+            {
+              "name": "before-description",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "A line under the left heading.",
+              "fieldName": "beforeDescription"
+            },
+            {
+              "name": "after-caption",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The right column's heading, such as the newer version.",
+              "fieldName": "afterCaption"
+            },
+            {
+              "name": "after-description",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "A line under the right heading.",
+              "fieldName": "afterDescription"
+            }
+          ],
+          "superclass": {
+            "name": "ZincElement",
+            "module": "/src/internal/zinc-element"
+          },
+          "summary": "A side-by-side comparison of two versions of something, one column each, built from `zn-diff-row`s.",
+          "tagNameWithoutPrefix": "diff",
+          "tagName": "zn-diff",
+          "customElement": true,
+          "jsDoc": "/**\n * @summary A side-by-side comparison of two versions of something, one column each, built from `zn-diff-row`s.\n * @documentation https://zinc.style/components/diff\n * @status experimental\n * @since 1.1\n *\n * @property {string} beforeCaption - The left column's heading, such as the older version.\n * @property {string} beforeDescription - A line under the left heading.\n * @property {string} afterCaption - The right column's heading, such as the newer version.\n * @property {string} afterDescription - A line under the right heading.\n *\n * @slot - The `zn-diff-row`s.\n * @slot before - Inline content after the left heading, such as a status badge.\n * @slot after - Inline content after the right heading, such as a status badge.\n *\n * @csspart base - The table.\n * @csspart head - The sticky row of column headings.\n *\n * @cssproperty --zn-diff-head-background - The heading row's background.\n * @cssproperty --zn-diff-sticky-top - How far from the top of its scroll container the heading row sticks.\n */",
+          "documentation": "https://zinc.style/components/diff",
+          "status": "experimental",
+          "since": "1.1"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "ZnDiff",
+            "module": "components/diff/diff.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "components/diff-row/diff-row.js",
       "declarations": [
         {
@@ -18449,153 +18596,6 @@
           "declaration": {
             "name": "ZnDiffRow",
             "module": "components/diff-row/diff-row.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "components/diff/diff.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "",
-          "name": "ZnDiff",
-          "cssProperties": [
-            {
-              "description": "The heading row's background.",
-              "name": "--zn-diff-head-background"
-            },
-            {
-              "description": "How far from the top of its scroll container the heading row sticks.",
-              "name": "--zn-diff-sticky-top"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The table.",
-              "name": "base"
-            },
-            {
-              "description": "The sticky row of column headings.",
-              "name": "head"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The `zn-diff-row`s.",
-              "name": ""
-            },
-            {
-              "description": "Inline content after the left heading, such as a status badge.",
-              "name": "before"
-            },
-            {
-              "description": "Inline content after the right heading, such as a status badge.",
-              "name": "after"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "beforeCaption",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The left column's heading, such as the older version.",
-              "attribute": "before-caption"
-            },
-            {
-              "kind": "field",
-              "name": "beforeDescription",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "A line under the left heading.",
-              "attribute": "before-description"
-            },
-            {
-              "kind": "field",
-              "name": "afterCaption",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The right column's heading, such as the newer version.",
-              "attribute": "after-caption"
-            },
-            {
-              "kind": "field",
-              "name": "afterDescription",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "A line under the right heading.",
-              "attribute": "after-description"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "before-caption",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The left column's heading, such as the older version.",
-              "fieldName": "beforeCaption"
-            },
-            {
-              "name": "before-description",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "A line under the left heading.",
-              "fieldName": "beforeDescription"
-            },
-            {
-              "name": "after-caption",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The right column's heading, such as the newer version.",
-              "fieldName": "afterCaption"
-            },
-            {
-              "name": "after-description",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "A line under the right heading.",
-              "fieldName": "afterDescription"
-            }
-          ],
-          "superclass": {
-            "name": "ZincElement",
-            "module": "/src/internal/zinc-element"
-          },
-          "summary": "A side-by-side comparison of two versions of something, one column each, built from `zn-diff-row`s.",
-          "tagNameWithoutPrefix": "diff",
-          "tagName": "zn-diff",
-          "customElement": true,
-          "jsDoc": "/**\n * @summary A side-by-side comparison of two versions of something, one column each, built from `zn-diff-row`s.\n * @documentation https://zinc.style/components/diff\n * @status experimental\n * @since 1.1\n *\n * @property {string} beforeCaption - The left column's heading, such as the older version.\n * @property {string} beforeDescription - A line under the left heading.\n * @property {string} afterCaption - The right column's heading, such as the newer version.\n * @property {string} afterDescription - A line under the right heading.\n *\n * @slot - The `zn-diff-row`s.\n * @slot before - Inline content after the left heading, such as a status badge.\n * @slot after - Inline content after the right heading, such as a status badge.\n *\n * @csspart base - The table.\n * @csspart head - The sticky row of column headings.\n *\n * @cssproperty --zn-diff-head-background - The heading row's background.\n * @cssproperty --zn-diff-sticky-top - How far from the top of its scroll container the heading row sticks.\n */",
-          "documentation": "https://zinc.style/components/diff",
-          "status": "experimental",
-          "since": "1.1"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "ZnDiff",
-            "module": "components/diff/diff.js"
           }
         }
       ]
@@ -30650,6 +30650,401 @@
     },
     {
       "kind": "javascript-module",
+      "path": "components/linked-select/linked-select.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ZnLinkedSelect",
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string | string[]"
+              },
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string | string[]"
+              },
+              "default": "''",
+              "description": "The default value of the form control. Primarily used for resetting the form control."
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "checked",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "options",
+              "type": {
+                "text": "linkedSelectOptions"
+              },
+              "attribute": "options"
+            },
+            {
+              "kind": "field",
+              "name": "linkedSelect",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "linked-select"
+            },
+            {
+              "kind": "field",
+              "name": "cacheKey",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "cache-key"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "selectFirst",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Automatically select the first option of the linked group when no value is set.",
+              "attribute": "select-first"
+            },
+            {
+              "kind": "field",
+              "name": "multiple",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Allows more than one option of the linked group to be selected.",
+              "attribute": "multiple",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "clearable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "clearable"
+            },
+            {
+              "kind": "field",
+              "name": "search",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "search"
+            },
+            {
+              "kind": "field",
+              "name": "helpText",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "help-text"
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "ZnSelect"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "linkedSelectElement",
+              "type": {
+                "text": "HTMLSelectElement | ZnSelect"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "formControlController",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new FormControlController(this, { value: (input) => { const selectElement = this.input; if (selectElement) { return selectElement.value; } return input.value; } })"
+            },
+            {
+              "kind": "field",
+              "name": "displayLabel",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "getForm",
+              "return": {
+                "type": {
+                  "text": "HTMLFormElement | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleLinkedSelectChange",
+              "privacy": "public"
+            },
+            {
+              "kind": "method",
+              "name": "serialisedValue",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "handleChange",
+              "privacy": "public",
+              "parameters": [
+                {
+                  "name": "e",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "handleSelectChange"
+            },
+            {
+              "kind": "method",
+              "name": "currentOptions",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "linkedSelectOption"
+                }
+              },
+              "description": "The options of the group the linked select currently points at."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "name"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string | string[]"
+              },
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "checked"
+            },
+            {
+              "name": "options",
+              "type": {
+                "text": "linkedSelectOptions"
+              },
+              "fieldName": "options"
+            },
+            {
+              "name": "linked-select",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "linkedSelect"
+            },
+            {
+              "name": "cache-key",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "cacheKey"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "name": "select-first",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Automatically select the first option of the linked group when no value is set.",
+              "fieldName": "selectFirst"
+            },
+            {
+              "name": "multiple",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Allows more than one option of the linked group to be selected.",
+              "fieldName": "multiple"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "placeholder"
+            },
+            {
+              "name": "clearable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "clearable"
+            },
+            {
+              "name": "search",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "search"
+            },
+            {
+              "name": "help-text",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "helpText"
+            }
+          ],
+          "superclass": {
+            "name": "ZincElement",
+            "module": "/src/internal/zinc-element"
+          },
+          "summary": "Linked selects offer options that depend on the value chosen in another select.",
+          "tagNameWithoutPrefix": "linked-select",
+          "tagName": "zn-linked-select",
+          "customElement": true,
+          "jsDoc": "/**\n * @summary Linked selects offer options that depend on the value chosen in another select.\n * @documentation https://zinc.style/components/linked-select\n * @status experimental\n * @since 1.0\n */",
+          "documentation": "https://zinc.style/components/linked-select",
+          "status": "experimental",
+          "since": "1.0"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "ZnLinkedSelect",
+            "module": "components/linked-select/linked-select.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "components/markdown-editor/markdown-editor.js",
       "declarations": [
         {
@@ -31675,401 +32070,6 @@
           "declaration": {
             "name": "ZnMarkdownEditor",
             "module": "components/markdown-editor/markdown-editor.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "components/linked-select/linked-select.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "",
-          "name": "ZnLinkedSelect",
-          "members": [
-            {
-              "kind": "field",
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "attribute": "name"
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "type": {
-                "text": "string | string[]"
-              },
-              "default": "''",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "defaultValue",
-              "type": {
-                "text": "string | string[]"
-              },
-              "default": "''",
-              "description": "The default value of the form control. Primarily used for resetting the form control."
-            },
-            {
-              "kind": "field",
-              "name": "checked",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "checked",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "options",
-              "type": {
-                "text": "linkedSelectOptions"
-              },
-              "attribute": "options"
-            },
-            {
-              "kind": "field",
-              "name": "linkedSelect",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "attribute": "linked-select"
-            },
-            {
-              "kind": "field",
-              "name": "cacheKey",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "attribute": "cache-key"
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "selectFirst",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Automatically select the first option of the linked group when no value is set.",
-              "attribute": "select-first"
-            },
-            {
-              "kind": "field",
-              "name": "multiple",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Allows more than one option of the linked group to be selected.",
-              "attribute": "multiple",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "placeholder",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "attribute": "placeholder"
-            },
-            {
-              "kind": "field",
-              "name": "clearable",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "clearable"
-            },
-            {
-              "kind": "field",
-              "name": "search",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "search"
-            },
-            {
-              "kind": "field",
-              "name": "helpText",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "attribute": "help-text"
-            },
-            {
-              "kind": "field",
-              "name": "input",
-              "type": {
-                "text": "ZnSelect"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "linkedSelectElement",
-              "type": {
-                "text": "HTMLSelectElement | ZnSelect"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "formControlController",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new FormControlController(this, { value: (input) => { const selectElement = this.input; if (selectElement) { return selectElement.value; } return input.value; } })"
-            },
-            {
-              "kind": "field",
-              "name": "displayLabel",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "validity",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "validationMessage",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "getForm",
-              "return": {
-                "type": {
-                  "text": "HTMLFormElement | null"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "setCustomValidity",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "message",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "handleLinkedSelectChange",
-              "privacy": "public"
-            },
-            {
-              "kind": "method",
-              "name": "serialisedValue",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "handleChange",
-              "privacy": "public",
-              "parameters": [
-                {
-                  "name": "e",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "handleSelectChange"
-            },
-            {
-              "kind": "method",
-              "name": "currentOptions",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "linkedSelectOption"
-                }
-              },
-              "description": "The options of the group the linked select currently points at."
-            }
-          ],
-          "attributes": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "fieldName": "name"
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string | string[]"
-              },
-              "default": "''",
-              "fieldName": "value"
-            },
-            {
-              "name": "checked",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "checked"
-            },
-            {
-              "name": "options",
-              "type": {
-                "text": "linkedSelectOptions"
-              },
-              "fieldName": "options"
-            },
-            {
-              "name": "linked-select",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "fieldName": "linkedSelect"
-            },
-            {
-              "name": "cache-key",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "fieldName": "cacheKey"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "fieldName": "label"
-            },
-            {
-              "name": "select-first",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Automatically select the first option of the linked group when no value is set.",
-              "fieldName": "selectFirst"
-            },
-            {
-              "name": "multiple",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Allows more than one option of the linked group to be selected.",
-              "fieldName": "multiple"
-            },
-            {
-              "name": "placeholder",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "fieldName": "placeholder"
-            },
-            {
-              "name": "clearable",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "clearable"
-            },
-            {
-              "name": "search",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "search"
-            },
-            {
-              "name": "help-text",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "fieldName": "helpText"
-            }
-          ],
-          "superclass": {
-            "name": "ZincElement",
-            "module": "/src/internal/zinc-element"
-          },
-          "summary": "Linked selects offer options that depend on the value chosen in another select.",
-          "tagNameWithoutPrefix": "linked-select",
-          "tagName": "zn-linked-select",
-          "customElement": true,
-          "jsDoc": "/**\n * @summary Linked selects offer options that depend on the value chosen in another select.\n * @documentation https://zinc.style/components/linked-select\n * @status experimental\n * @since 1.0\n */",
-          "documentation": "https://zinc.style/components/linked-select",
-          "status": "experimental",
-          "since": "1.0"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "ZnLinkedSelect",
-            "module": "components/linked-select/linked-select.js"
           }
         }
       ]
@@ -39522,6 +39522,138 @@
     },
     {
       "kind": "javascript-module",
+      "path": "components/pagination/pagination.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ZnPagination",
+          "members": [
+            {
+              "kind": "field",
+              "name": "limit",
+              "type": {
+                "text": "number"
+              },
+              "default": "10",
+              "attribute": "limit",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "total",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "attribute": "total",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "page",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "attribute": "page",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "uri",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "uri",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "_createLink",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "page",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_calculatePages",
+              "privacy": "protected"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "limit",
+              "type": {
+                "text": "number"
+              },
+              "default": "10",
+              "fieldName": "limit"
+            },
+            {
+              "name": "total",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "fieldName": "total"
+            },
+            {
+              "name": "page",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "fieldName": "page"
+            },
+            {
+              "name": "uri",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "uri"
+            }
+          ],
+          "superclass": {
+            "name": "ZincElement",
+            "module": "/src/internal/zinc-element"
+          },
+          "summary": "Pagination component for navigating through pages of content.",
+          "tagNameWithoutPrefix": "pagination",
+          "tagName": "zn-pagination",
+          "customElement": true,
+          "jsDoc": "/**\n * @summary Pagination component for navigating through pages of content.\n * @documentation https://zinc.style/components/pagination\n * @status experimental\n * @since 1.0\n */",
+          "documentation": "https://zinc.style/components/pagination",
+          "status": "experimental",
+          "since": "1.0"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "ZnPagination",
+            "module": "components/pagination/pagination.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "components/page-nav/page-nav.js",
       "declarations": [
         {
@@ -40985,138 +41117,6 @@
           "declaration": {
             "name": "ZnPageNav",
             "module": "components/page-nav/page-nav.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "components/pagination/pagination.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "",
-          "name": "ZnPagination",
-          "members": [
-            {
-              "kind": "field",
-              "name": "limit",
-              "type": {
-                "text": "number"
-              },
-              "default": "10",
-              "attribute": "limit",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "total",
-              "type": {
-                "text": "number"
-              },
-              "default": "0",
-              "attribute": "total",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "page",
-              "type": {
-                "text": "number"
-              },
-              "default": "1",
-              "attribute": "page",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "uri",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "attribute": "uri",
-              "reflects": true
-            },
-            {
-              "kind": "method",
-              "name": "_createLink",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "page",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "_calculatePages",
-              "privacy": "protected"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "limit",
-              "type": {
-                "text": "number"
-              },
-              "default": "10",
-              "fieldName": "limit"
-            },
-            {
-              "name": "total",
-              "type": {
-                "text": "number"
-              },
-              "default": "0",
-              "fieldName": "total"
-            },
-            {
-              "name": "page",
-              "type": {
-                "text": "number"
-              },
-              "default": "1",
-              "fieldName": "page"
-            },
-            {
-              "name": "uri",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "fieldName": "uri"
-            }
-          ],
-          "superclass": {
-            "name": "ZincElement",
-            "module": "/src/internal/zinc-element"
-          },
-          "summary": "Pagination component for navigating through pages of content.",
-          "tagNameWithoutPrefix": "pagination",
-          "tagName": "zn-pagination",
-          "customElement": true,
-          "jsDoc": "/**\n * @summary Pagination component for navigating through pages of content.\n * @documentation https://zinc.style/components/pagination\n * @status experimental\n * @since 1.0\n */",
-          "documentation": "https://zinc.style/components/pagination",
-          "status": "experimental",
-          "since": "1.0"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "ZnPagination",
-            "module": "components/pagination/pagination.js"
           }
         }
       ]
@@ -68475,7 +68475,7 @@
   "package": {
     "name": "@kubex/zinc",
     "description": "A collection of web components for building web applications based off of @shoelace-style/Shoelace",
-    "version": "2.0.70",
+    "version": "2.0.71",
     "author": "",
     "license": "MIT"
   }

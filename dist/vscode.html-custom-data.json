@@ -14,6 +14,17 @@
       ]
     },
     {
+      "name": "zn-action-bar",
+      "description": "Action bars put menus on the left and action buttons on the right.\n---\n",
+      "attributes": [],
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://zinc.style/components/action-bar"
+        }
+      ]
+    },
+    {
       "name": "zn-alert",
       "description": "Alerts display important messages inline or as toast notifications.\n---\n\n\n### **Slots:**\n - _default_ - The default slot.",
       "attributes": [
@@ -57,17 +68,6 @@
         {
           "name": "Documentation",
           "url": "https://zinc.style/components/alert"
-        }
-      ]
-    },
-    {
-      "name": "zn-action-bar",
-      "description": "Action bars put menus on the left and action buttons on the right.\n---\n",
-      "attributes": [],
-      "references": [
-        {
-          "name": "Documentation",
-          "url": "https://zinc.style/components/action-bar"
         }
       ]
     },
@@ -2088,6 +2088,35 @@
       ]
     },
     {
+      "name": "zn-diff",
+      "description": "A side-by-side comparison of two versions of something, one column each, built from `zn-diff-row`s.\n---\n\n\n### **Slots:**\n - _default_ - The `zn-diff-row`s.\n- **before** - Inline content after the left heading, such as a status badge.\n- **after** - Inline content after the right heading, such as a status badge.\n\n### **CSS Properties:**\n - **--zn-diff-head-background** - The heading row's background. _(default: undefined)_\n- **--zn-diff-sticky-top** - How far from the top of its scroll container the heading row sticks. _(default: undefined)_\n\n### **CSS Parts:**\n - **base** - The table.\n- **head** - The sticky row of column headings.",
+      "attributes": [
+        {
+          "name": "before-caption",
+          "description": "The left column's heading, such as the older version.",
+          "values": []
+        },
+        {
+          "name": "before-description",
+          "description": "A line under the left heading.",
+          "values": []
+        },
+        {
+          "name": "after-caption",
+          "description": "The right column's heading, such as the newer version.",
+          "values": []
+        },
+        {
+          "name": "after-description",
+          "description": "A line under the right heading.",
+          "values": []
+        }
+      ],
+      "references": [
+        { "name": "Documentation", "url": "https://zinc.style/components/diff" }
+      ]
+    },
+    {
       "name": "zn-diff-row",
       "description": "One aligned row of a `zn-diff`: the same item in both versions, tinted by how it changed.\n---\n\n\n### **Slots:**\n - **before** - The item's details in the older version.\n- **after** - The item's details in the newer version.\n\n### **CSS Properties:**\n - **--zn-diff-row-border** - The line below the row. _(default: undefined)_\n\n### **CSS Parts:**\n - **row** - The row.\n- **before** - The left cell.\n- **after** - The right cell.",
       "attributes": [
@@ -2122,35 +2151,6 @@
           "name": "Documentation",
           "url": "https://zinc.style/components/diff-row"
         }
-      ]
-    },
-    {
-      "name": "zn-diff",
-      "description": "A side-by-side comparison of two versions of something, one column each, built from `zn-diff-row`s.\n---\n\n\n### **Slots:**\n - _default_ - The `zn-diff-row`s.\n- **before** - Inline content after the left heading, such as a status badge.\n- **after** - Inline content after the right heading, such as a status badge.\n\n### **CSS Properties:**\n - **--zn-diff-head-background** - The heading row's background. _(default: undefined)_\n- **--zn-diff-sticky-top** - How far from the top of its scroll container the heading row sticks. _(default: undefined)_\n\n### **CSS Parts:**\n - **base** - The table.\n- **head** - The sticky row of column headings.",
-      "attributes": [
-        {
-          "name": "before-caption",
-          "description": "The left column's heading, such as the older version.",
-          "values": []
-        },
-        {
-          "name": "before-description",
-          "description": "A line under the left heading.",
-          "values": []
-        },
-        {
-          "name": "after-caption",
-          "description": "The right column's heading, such as the newer version.",
-          "values": []
-        },
-        {
-          "name": "after-description",
-          "description": "A line under the right heading.",
-          "values": []
-        }
-      ],
-      "references": [
-        { "name": "Documentation", "url": "https://zinc.style/components/diff" }
       ]
     },
     {
@@ -3425,6 +3425,39 @@
       ]
     },
     {
+      "name": "zn-linked-select",
+      "description": "Linked selects offer options that depend on the value chosen in another select.\n---\n",
+      "attributes": [
+        { "name": "name", "values": [] },
+        { "name": "value", "values": [{ "name": "string[]" }] },
+        { "name": "checked", "values": [] },
+        { "name": "options", "values": [{ "name": "linkedSelectOptions" }] },
+        { "name": "linked-select", "values": [] },
+        { "name": "cache-key", "values": [] },
+        { "name": "label", "values": [] },
+        {
+          "name": "select-first",
+          "description": "Automatically select the first option of the linked group when no value is set.",
+          "values": []
+        },
+        {
+          "name": "multiple",
+          "description": "Allows more than one option of the linked group to be selected.",
+          "values": []
+        },
+        { "name": "placeholder", "values": [] },
+        { "name": "clearable", "values": [] },
+        { "name": "search", "values": [] },
+        { "name": "help-text", "values": [] }
+      ],
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://zinc.style/components/linked-select"
+        }
+      ]
+    },
+    {
       "name": "zn-markdown-editor",
       "description": "A markdown editor with live preview, split view, and a fullscreen mode.\n---\n\n\n### **Events:**\n - **zn-view-mode-change** - Emitted when the user switches between editor / split / preview.\n- **zn-change** - Emitted when the markdown content changes.\n- **zn-input** - Emitted on each keystroke in the editor.\n\n### **Methods:**\n - **focus(options: _FocusOptions_)** - Sets focus on the editor.\n- **blur()** - Removes focus from the editor.\n\n### **Slots:**\n - **label** - The editor label. Alternatively, use the `label` attribute.\n- **help-text** - Help text shown below the editor. Alternatively, use the `help-text` attribute.\n- _default_ - The panel's main content.\n- **actions** - Actions displayed in the panel header (buttons, chips, etc).\n- **footer** - Content displayed in the panel footer.\n\n### **CSS Properties:**\n - **--zn-panel-basis** - The flex-basis of the panel. Can be set using the basis-px attribute. _(default: undefined)_\n- **--zn-panel-header-padding** - Padding around the header row. Defaults to `--zn-base-gap`. _(default: undefined)_\n- **--zn-panel-footer-padding** - Padding around the footer row. _(default: undefined)_\n- **--zn-panel-padding** - Padding around the body. Defaults to `--zn-base-gap`. _(default: undefined)_\n- **--zn-panel-shadow** - Resting shadow. Defaults to none. _(default: undefined)_\n\n### **CSS Parts:**\n - **base** - The component's base wrapper.\n- **toolbar** - The toolbar containing the view-mode and fullscreen controls.\n- **editor** - The textarea wrapper.\n- **preview** - The rendered markdown preview.\n- **header** - The header region, when a caption or actions are given.\n- **header-content** - The padded row inside the header, forwarded from zn-header.\n- **header-left** - The caption and description, forwarded from zn-header.\n- **footer** - The footer region, when the footer slot is filled.",
       "attributes": [
@@ -3515,39 +3548,6 @@
         {
           "name": "Documentation",
           "url": "https://zinc.style/components/markdown-editor"
-        }
-      ]
-    },
-    {
-      "name": "zn-linked-select",
-      "description": "Linked selects offer options that depend on the value chosen in another select.\n---\n",
-      "attributes": [
-        { "name": "name", "values": [] },
-        { "name": "value", "values": [{ "name": "string[]" }] },
-        { "name": "checked", "values": [] },
-        { "name": "options", "values": [{ "name": "linkedSelectOptions" }] },
-        { "name": "linked-select", "values": [] },
-        { "name": "cache-key", "values": [] },
-        { "name": "label", "values": [] },
-        {
-          "name": "select-first",
-          "description": "Automatically select the first option of the linked group when no value is set.",
-          "values": []
-        },
-        {
-          "name": "multiple",
-          "description": "Allows more than one option of the linked group to be selected.",
-          "values": []
-        },
-        { "name": "placeholder", "values": [] },
-        { "name": "clearable", "values": [] },
-        { "name": "search", "values": [] },
-        { "name": "help-text", "values": [] }
-      ],
-      "references": [
-        {
-          "name": "Documentation",
-          "url": "https://zinc.style/components/linked-select"
         }
       ]
     },
@@ -4125,6 +4125,22 @@
       ]
     },
     {
+      "name": "zn-pagination",
+      "description": "Pagination component for navigating through pages of content.\n---\n",
+      "attributes": [
+        { "name": "limit", "values": [] },
+        { "name": "total", "values": [] },
+        { "name": "page", "values": [] },
+        { "name": "uri", "values": [] }
+      ],
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://zinc.style/components/pagination"
+        }
+      ]
+    },
+    {
       "name": "zn-page-nav",
       "description": "Page navs show grouped links for moving between the sections of a page.\n---\n\n\n### **Methods:**\n \n\n- **unloadIdlePanels(now)** - Unloads every uri tab panel left unshown for longer than `panel-ttl`.\n- **unloadPanel(tabId: _string_)** - Drops a uri tab's panel while keeping its tab, which loads the panel afresh when next opened.\n\n### **Slots:**\n - _default_ - The default slot.",
       "attributes": [
@@ -4170,22 +4186,6 @@
         {
           "name": "Documentation",
           "url": "https://zinc.style/components/page-nav"
-        }
-      ]
-    },
-    {
-      "name": "zn-pagination",
-      "description": "Pagination component for navigating through pages of content.\n---\n",
-      "attributes": [
-        { "name": "limit", "values": [] },
-        { "name": "total", "values": [] },
-        { "name": "page", "values": [] },
-        { "name": "uri", "values": [] }
-      ],
-      "references": [
-        {
-          "name": "Documentation",
-          "url": "https://zinc.style/components/pagination"
         }
       ]
     },

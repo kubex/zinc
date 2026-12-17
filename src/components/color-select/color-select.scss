@@ -38,6 +38,7 @@ $colors: (
 
 // Never stretch to label/help-text width — only fit the swatch and controls
 zn-select::part(combobox) {
+  flex: none;
   width: fit-content;
   padding-inline-end: var(--zn-spacing-2x-small);
 }
@@ -59,7 +60,7 @@ zn-select::part(listbox) {
 
 // Tighten the combobox: small, even gaps between swatch, clear button and chevron
 .color-swatch[part="swatch"] {
-  margin-inline-start: var(--zn-spacing-x-small);
+  margin-inline-start: 0;
   margin-inline-end: 0;
 }
 
@@ -75,4 +76,98 @@ zn-select::part(expand-icon) {
 
 zn-select::part(clear-button) {
   margin-inline-start: var(--zn-spacing-x-small);
+}
+
+// With `custom` it is a full-width field like an input, the whole box opening the picker.
+:host([custom]) {
+  display: block;
+}
+
+.custom {
+  position: relative;
+  display: flex;
+  height: var(--zn-input-height-medium);
+  box-sizing: border-box;
+  border: solid var(--zn-input-border-width) var(--zn-input-border-color);
+  border-radius: var(--zn-input-border-radius-medium);
+  background-color: var(--zn-input-background-color);
+  color: var(--zn-input-color);
+  font-size: var(--zn-input-font-size-medium);
+
+  &:hover {
+    border-color: var(--zn-input-border-color-hover);
+  }
+
+  &:focus-within {
+    border-color: var(--zn-input-border-color-focus);
+    box-shadow: 0 0 0 var(--zn-focus-ring-width) var(--zn-input-focus-ring-color);
+  }
+}
+
+.custom--disabled {
+  opacity: 0.5;
+}
+
+.custom__dropdown {
+  flex: 1;
+  display: block;
+  min-width: 0;
+}
+
+.custom__trigger {
+  display: flex;
+  gap: var(--zn-spacing-x-small);
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0 var(--zn-spacing-x-small) 0 var(--zn-input-padding-inline, var(--zn-spacing-small));
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  > zn-icon {
+    color: var(--zn-input-icon-color, var(--zn-color-neutral-500));
+  }
+}
+
+// Room for the clear button, which sits over the trigger just before its chevron.
+.custom--clearable .custom__value {
+  margin-inline-end: 28px;
+}
+
+.custom__trigger .color-swatch {
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 10%);
+}
+
+.custom__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.custom__value--empty {
+  color: var(--zn-input-placeholder-color);
+}
+
+.custom__clear {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--zn-spacing-x-small) + 28px);
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--zn-input-icon-color, var(--zn-color-neutral-500));
+  cursor: pointer;
+  transform: translateY(-50%);
 }

@@ -27,6 +27,15 @@ Add the `clearable` attribute to show a clear button when a color is selected.
 <zn-color-select label="Color" name="color" value="green" clearable></zn-color-select>
 ```
 
+### Any Colour
+
+Add the `custom` attribute to pick any colour from a colour picker instead of the named list. The value is a
+`#RRGGBB` colour.
+
+```html:preview
+<zn-color-select label="Color" name="color" value="#0f766e" custom clearable></zn-color-select>
+```
+
 ### Help Text
 
 ```html:preview

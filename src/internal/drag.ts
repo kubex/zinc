@@ -7,8 +7,11 @@ export interface PointerDragHandlers<T> {
   /** The element pressed on, copied to follow the pointer. Null declines the drag. */
   row: (source: T) => HTMLElement | null;
 
-  /** The element that follows the pointer instead of a copy of the row. */
-  ghost?: (source: T) => HTMLElement | undefined;
+  /** The element that follows the pointer instead of a copy of the row, or null for none. */
+  ghost?: (source: T) => HTMLElement | null | undefined;
+
+  /** The cursor shown over the page while dragging. Defaults to a closed hand. */
+  cursor?: (source: T) => string;
 
   /** The element whose nearest scroller scrolls while the pointer sits near its edge. */
   scrollArea?: () => Element | null;
@@ -35,9 +38,10 @@ const SCROLL_SPEED = 12;
  */
 export class PointerDrag<T> {
   isDragging = false;
+  private cancelled = false;
   point: Point = {x: 0, y: 0};
 
-  private press: {source: T; pointerId: number; touch: boolean; origin: Point; hold?: number} | null = null;
+  private press: { source: T; pointerId: number; touch: boolean; origin: Point; hold?: number } | null = null;
   private ghost: HTMLElement | null = null;
   private ghostOffset: Point = {x: 0, y: 0};
   private shield: HTMLElement | null = null;
@@ -88,7 +92,7 @@ export class PointerDrag<T> {
   }
 
   private onPointerMove = (event: PointerEvent) => {
-    if (event.pointerId !== this.press?.pointerId) return;
+    if (event.pointerId !== this.press?.pointerId || this.cancelled) return;
     this.point = {x: event.clientX, y: event.clientY};
 
     if (!this.isDragging) {
@@ -107,7 +111,7 @@ export class PointerDrag<T> {
   private onPointerUp = (event: PointerEvent) => {
     if (event.pointerId !== this.press?.pointerId) return;
     this.point = {x: event.clientX, y: event.clientY};
-    if (this.isDragging) {
+    if (this.isDragging || this.cancelled) {
       this.finish(false);
       // The release still clicks, which would sort a column or select an item
       window.addEventListener('click', swallow, {capture: true, once: true});
@@ -133,7 +137,9 @@ export class PointerDrag<T> {
     if (event.key !== 'Escape') return;
     event.preventDefault();
     event.stopPropagation();
-    this.stop();
+    this.finish(true);
+    // Still tracks the press, so its release doesn't click or start another drag
+    this.cancelled = true;
   };
 
   private begin() {
@@ -145,8 +151,38 @@ export class PointerDrag<T> {
     }
     window.clearTimeout(this.press!.hold);
 
-    const rect = row.getBoundingClientRect();
     const custom = this.handlers.ghost?.(source);
+    const ghost = custom === null ? null : this.makeGhost(row, custom);
+
+    // Covers the page while dragging, so the cursor stays a closed hand over everything and nothing else reacts
+    const shield = document.createElement('div');
+    Object.assign(shield.style, {
+      position: 'fixed',
+      inset: '0',
+      zIndex: '2147483646',
+      cursor: this.handlers.cursor?.(source) ?? 'grabbing',
+      touchAction: 'none'
+    });
+
+    // Inside the row's own tree so its styles reach the copy, and a modal dialog around it doesn't make it inert
+    const root = row.getRootNode();
+    const container = root instanceof ShadowRoot ? root : document.body;
+    container.append(shield);
+    if (ghost) container.append(ghost);
+    this.ghost = ghost;
+    this.shield = shield;
+    this.placeGhost();
+
+    getSelection()?.removeAllRanges();
+    this.isDragging = true;
+    this.handlers.start?.(source);
+    this.scroller = scrollerOf(this.handlers.scrollArea?.() ?? null, this.axis === 'horizontal');
+    this.scrollFrame = requestAnimationFrame(this.autoScroll);
+    window.addEventListener('keydown', this.onKeyDown, true);
+  }
+
+  private makeGhost(row: HTMLElement, custom: HTMLElement | undefined) {
+    const rect = row.getBoundingClientRect();
     const ghost = custom ?? snapshot(row);
     this.ghostOffset = custom ? {x: 12, y: 16} : {x: this.point.x - rect.left, y: this.point.y - rect.top};
     Object.assign(ghost.style, {
@@ -169,25 +205,7 @@ export class PointerDrag<T> {
       });
     }
     ghost.inert = true;
-
-    // Covers the page while dragging, so the cursor stays a closed hand over everything and nothing else reacts
-    const shield = document.createElement('div');
-    Object.assign(shield.style, {position: 'fixed', inset: '0', zIndex: '2147483646', cursor: 'grabbing', touchAction: 'none'});
-
-    // Inside the row's own tree so its styles reach the copy, and a modal dialog around it doesn't make it inert
-    const root = row.getRootNode();
-    const container = root instanceof ShadowRoot ? root : document.body;
-    container.append(shield, ghost);
-    this.ghost = ghost;
-    this.shield = shield;
-    this.placeGhost();
-
-    getSelection()?.removeAllRanges();
-    this.isDragging = true;
-    this.handlers.start?.(source);
-    this.scroller = scrollerOf(this.handlers.scrollArea?.() ?? null, this.axis === 'horizontal');
-    this.scrollFrame = requestAnimationFrame(this.autoScroll);
-    window.addEventListener('keydown', this.onKeyDown, true);
+    return ghost;
   }
 
   private placeGhost() {
@@ -236,6 +254,7 @@ export class PointerDrag<T> {
   private release() {
     if (this.press) window.clearTimeout(this.press.hold);
     this.press = null;
+    this.cancelled = false;
     window.removeEventListener('pointermove', this.onPointerMove, true);
     window.removeEventListener('pointerup', this.onPointerUp, true);
     window.removeEventListener('pointercancel', this.onPointerCancel, true);

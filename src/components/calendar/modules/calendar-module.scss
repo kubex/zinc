@@ -74,11 +74,6 @@ button {
   white-space: nowrap;
 }
 
-// Inside the chip, as stacked chips have no room around them.
-.chip--selected {
-  box-shadow: inset 0 0 0 2px var(--event-color, rgb(var(--zn-primary)));
-}
-
 // Touch would leave a tapped chip looking hovered.
 @media (hover: hover) and (pointer: fine) {
   .chip:hover {
@@ -88,6 +83,17 @@ button {
   .chip--all-day:hover {
     background: color-mix(in srgb, var(--event-color, rgb(var(--zn-primary))) 24%, rgb(var(--zn-panel, 255 255 255)));
   }
+}
+
+// After the hover rules, so a hovered selection keeps its look. Inside the chip, as stacked chips have no room around them.
+.chip--selected,
+.chip--selected:hover {
+  background: color-mix(in srgb, var(--event-color, rgb(var(--zn-primary))) 14%, rgb(var(--zn-panel, 255 255 255)));
+  box-shadow: inset 0 0 0 2px var(--event-color, rgb(var(--zn-primary)));
+}
+
+.chip--all-day.chip--selected {
+  background: color-mix(in srgb, var(--event-color, rgb(var(--zn-primary))) 24%, rgb(var(--zn-panel, 255 255 255)));
 }
 
 // A new event not yet saved, where it will go.

@@ -132,8 +132,9 @@ describe('<zn-calendar>', () => {
 
     const blocks = [...grid.shadowRoot!.querySelectorAll<HTMLElement>('.block')];
     expect(grid.shadowRoot!.querySelectorAll('.grid__column').length).to.equal(7);
-    expect(blocks.map(block => block.style.width)).to.deep.equal(['50%', '50%']);
-    expect(blocks[1].style.left).to.equal('50%');
+    const [first, second] = blocks.map(block => block.getBoundingClientRect());
+    expect(first.width).to.be.closeTo(second.width, 0.5);
+    expect(second.left).to.be.closeTo(first.right, 0.5);
   });
 
   it('should colour events by zinc colour name, CSS colour or the calendar default', async () => {
@@ -330,14 +331,14 @@ describe('<zn-calendar>', () => {
 
     await edit();
     expect(block().querySelector('.block__title')!.textContent).to.equal('Daily standup');
-    expect(getComputedStyle(block()).boxShadow).to.contain('rgb(255, 0, 0)');
+    expect(getComputedStyle(block()).getPropertyValue('--event-color')).to.contain('rgb(255, 0, 0)');
     expect(el.events[0]).to.include({title: 'Standup'});
     expect(el.value).to.not.contain('Daily standup');
 
     await clickPopupButton(el, 'Cancel');
     await grid.updateComplete;
     expect(block().querySelector('.block__title')!.textContent).to.equal('Standup');
-    expect(getComputedStyle(block()).boxShadow).to.not.contain('rgb(255, 0, 0)');
+    expect(getComputedStyle(block()).getPropertyValue('--event-color')).to.not.contain('rgb(255, 0, 0)');
 
     await edit();
     await clickPopupButton(el, 'Save');

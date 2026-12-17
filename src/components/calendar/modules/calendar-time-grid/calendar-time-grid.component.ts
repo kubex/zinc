@@ -337,8 +337,9 @@ export default class ZnCalendarTimeGrid extends ZincElement {
     const preview = this._preview ?? (this.pending && !onBar(this.pending) ? {...this.pending, index: null} : null);
     const dayStart = day * MINUTES_IN_DAY;
     const nowMinute = this.now !== null && this.now >= dayStart && this.now < dayStart + MINUTES_IN_DAY ? this.now - dayStart : null;
-    // Lanes share what the rail leaves.
-    const across = (fraction: number) => (more.length ? `calc((100% - ${RAIL_WIDTH}px) * ${fraction})` : `${fraction * 100}%`);
+    // Lanes share what the rail and the column's edge insets leave.
+    const room = `(100% - var(--edge-start) - var(--edge-end)${more.length ? ` - ${RAIL_WIDTH}px` : ''})`;
+    const across = (fraction: number) => `calc(${room} * ${fraction})`;
 
     return html`
       <div class=${day === this.today ? 'grid__column grid__column--today' : 'grid__column'}>
@@ -360,7 +361,7 @@ export default class ZnCalendarTimeGrid extends ZincElement {
                     title="${event.title}, ${label}"
                     style=${styleMap({
                       ...this._position(item.start, item.end),
-                      left: across(left),
+                      left: `calc(var(--edge-start) + ${room} * ${left})`,
                       width: across(width),
                       ...eventColor(item.placed.event.color)
                     })}

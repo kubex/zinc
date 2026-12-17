@@ -1,4 +1,15 @@
-import {barTime, deleteKey, eventColor, fire, pointOf, pointRect, selectOnClick} from '../calendar-drag';
+import {
+  barTime,
+  dayLabel,
+  deleteKey,
+  eventColor,
+  EventFocus,
+  eventLabel,
+  fire,
+  pointOf,
+  pointRect,
+  selectOnClick
+} from '../calendar-drag';
 import {type CSSResultGroup, html, nothing, unsafeCSS} from 'lit';
 import {
   type DayBar,
@@ -60,6 +71,7 @@ export default class ZnCalendarMonth extends ZincElement {
   @state() private _preview: { start: number; end: number; index: number | null } | null = null;
 
   private readonly localize = new LocalizeController(this);
+  private readonly _eventFocus = new EventFocus(() => this.shadowRoot);
 
   private _drag: MonthDrag | null = null;
 
@@ -128,6 +140,10 @@ export default class ZnCalendarMonth extends ZincElement {
     this.drag.stop();
   }
 
+  updated() {
+    this._eventFocus.sync(this.selected);
+  }
+
   private _dayAt({x, y}: Point): DayNumber {
     const rect = this.body.getBoundingClientRect();
     const col = Math.min(Math.max(Math.floor(((x - rect.left) / rect.width) * 7), 0), 6);
@@ -181,6 +197,9 @@ export default class ZnCalendarMonth extends ZincElement {
       <button type="button"
               class=${placed.index === this.selected ? 'chip chip--selected' : 'chip'}
               data-index=${placed.index}
+              aria-label=${eventLabel(placed, this.format, this.localize.lang())}
+              aria-haspopup="dialog"
+              aria-expanded=${placed.index === this.selected ? 'true' : 'false'}
               style=${styleMap({
                 'grid-column': String(column + 1),
                 'grid-row': String(slot + 2), ...eventColor(event.color)
@@ -207,6 +226,9 @@ export default class ZnCalendarMonth extends ZincElement {
                 placed.index === this.selected ? 'chip--selected' : ''
               ].filter(Boolean).join(' ')}
               data-index=${placed.index}
+              aria-label=${eventLabel(placed, this.format, this.localize.lang())}
+              aria-haspopup="dialog"
+              aria-expanded=${placed.index === this.selected ? 'true' : 'false'}
               style=${styleMap({
                 'grid-column': `${bar.column + 1} / span ${bar.span}`,
                 'grid-row': String(bar.slot + 2),
@@ -306,6 +328,7 @@ export default class ZnCalendarMonth extends ZincElement {
                     class="month__more"
                     style=${styleMap({'grid-column': String(column + 1), 'grid-row': String(limit + 2)})}
                     title=${hidden.map(entry => entry.event.title).join(', ')}
+                    aria-label="${hidden.length} more on ${dayLabel(day, this.localize.lang())}: ${hidden.map(entry => entry.event.title).join(', ')}"
                     @click=${() => fire(this, 'calendar-open-day', {day})}>+${hidden.length} more
             </button>`
           : nothing)}
@@ -319,7 +342,10 @@ export default class ZnCalendarMonth extends ZincElement {
     const weeks = Array.from({length: Math.ceil(this.days.length / 7)}, (_, row) => this.days.slice(row * 7, row * 7 + 7));
 
     return html`
-      <div class="month" part="base">
+      <div class="month"
+           part="base"
+           @keydown=${this._eventFocus.handleKeyDown}
+           @focusin=${this._eventFocus.handleFocusIn}>
         <div class="month__head" aria-hidden="true">
           ${this.days.slice(0, 7).map(day => html`
             <span>${this.localize.date(dayDate(day), {weekday: 'short', timeZone: 'UTC'})}</span>`)}

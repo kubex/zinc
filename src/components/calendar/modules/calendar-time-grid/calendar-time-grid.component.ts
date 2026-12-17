@@ -1,4 +1,16 @@
-import {barTime, clockRange, deleteKey, eventColor, fire, pointOf, pointRect, selectOnClick} from '../calendar-drag';
+import {
+  barTime,
+  clockRange,
+  dayLabel,
+  deleteKey,
+  eventColor,
+  EventFocus,
+  eventLabel,
+  fire,
+  pointOf,
+  pointRect,
+  selectOnClick
+} from '../calendar-drag';
 import {
   type ColumnMore,
   dayDate,
@@ -82,6 +94,7 @@ export default class ZnCalendarTimeGrid extends ZincElement {
   @state() private _barPreview: { start: number; end: number; index: number } | null = null;
 
   private readonly localize = new LocalizeController(this);
+  private readonly _eventFocus = new EventFocus(() => this.shadowRoot);
 
   @state() private _columnsWidth = 0;
 
@@ -207,6 +220,7 @@ export default class ZnCalendarTimeGrid extends ZincElement {
 
   updated() {
     this._syncScroll();
+    this._eventFocus.sync(this.selected);
   }
 
   private _syncScroll() {
@@ -356,7 +370,9 @@ export default class ZnCalendarTimeGrid extends ZincElement {
                       item.placed.end > dayStart + MINUTES_IN_DAY ? 'block--after' : ''
                     ].filter(Boolean).join(' ')}
                     data-index=${item.placed.index}
-                    aria-label="${event.title}, ${label}"
+                    aria-label=${eventLabel(item.placed, this.format, this.localize.lang())}
+                    aria-haspopup="dialog"
+                    aria-expanded=${item.placed.index === this.selected ? 'true' : 'false'}
                     title="${event.title}, ${label}"
                     style=${styleMap({
                       ...this._position(item.start, item.end),
@@ -401,7 +417,11 @@ export default class ZnCalendarTimeGrid extends ZincElement {
     const layouts = this.days.map(day => this._layout(day));
 
     return html`
-      <div class="grid" part="base" style=${styleMap({'--days': String(this.days.length), '--hours': String(hours)})}>
+      <div class="grid"
+           part="base"
+           style=${styleMap({'--days': String(this.days.length), '--hours': String(hours)})}
+           @keydown=${this._eventFocus.handleKeyDown}
+           @focusin=${this._eventFocus.handleFocusIn}>
         <div class="grid__head">
           <span class="grid__gutter"></span>
           ${this.days.map(day => {
@@ -444,6 +464,9 @@ export default class ZnCalendarTimeGrid extends ZincElement {
                           bar.placed.index === this.selected ? 'chip--selected' : ''
                         ].filter(Boolean).join(' ')}
                         data-index=${bar.placed.index}
+                        aria-label=${eventLabel(bar.placed, this.format, this.localize.lang())}
+                        aria-haspopup="dialog"
+                        aria-expanded=${bar.placed.index === this.selected ? 'true' : 'false'}
                         style=${styleMap({
                           'grid-column': `${bar.column + 2} / span ${bar.span}`,
                           'grid-row': String(bar.slot + 1),
@@ -496,7 +519,7 @@ export default class ZnCalendarTimeGrid extends ZincElement {
     return html`
       <button type="button"
               class=${['grid__more', open ? 'grid__more--open' : '', selected ? 'grid__more--selected' : ''].filter(Boolean).join(' ')}
-              aria-label="${fold.items.length} more: ${titles}"
+              aria-label="${fold.items.length} more on ${dayLabel(day, this.localize.lang())}: ${titles}"
               aria-haspopup="dialog"
               aria-expanded=${open ? 'true' : 'false'}
               style=${styleMap({top: this._position(fold.start, fold.start).top})}

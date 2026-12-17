@@ -681,6 +681,36 @@ describe('<zn-calendar>', () => {
     expect(el.events.map(event => event.id)).to.deep.equal(['review', 'offsite']);
   });
 
+  it('should name events with their days and times', async () => {
+    const el: ZnCalendar = await fixture(html`
+      <zn-calendar view="week" date="2026-12-16" value=${value}></zn-calendar>`);
+    const grid = view(el, 'zn-calendar-time-grid') as HTMLElement & { updateComplete: Promise<boolean> };
+    await grid.updateComplete;
+
+    const labels = [...grid.shadowRoot!.querySelectorAll('button[data-index]')].map(button => button.getAttribute('aria-label'));
+    expect(labels.some(label => /^Standup, Wednesday,? .*16.*, 09:00 – 09:30$/.test(label!))).to.be.true;
+    expect(labels.some(label => /^Offsite, Thursday,? .*17.* – Friday,? .*18/.test(label!))).to.be.true;
+  });
+
+  it('should move focus between events with the arrow keys from one tab stop', async () => {
+    const el: ZnCalendar = await fixture(html`
+      <zn-calendar view="week" date="2026-12-16" value=${value}></zn-calendar>`);
+    const grid = view(el, 'zn-calendar-time-grid') as HTMLElement & { updateComplete: Promise<boolean> };
+    await grid.updateComplete;
+    const root = grid.shadowRoot!;
+    const event = (index: number) => root.querySelector<HTMLElement>(`button[data-index="${index}"]`)!;
+    const press = (key: string) => (root.activeElement as HTMLElement).dispatchEvent(new KeyboardEvent('keydown', {key, bubbles: true, composed: true}));
+
+    expect([...root.querySelectorAll<HTMLElement>('button[data-index]')].filter(button => button.tabIndex === 0)).to.have.length(1);
+    event(0).focus();
+    press('ArrowRight');
+    expect(root.activeElement).to.equal(event(1));
+    press('ArrowLeft');
+    expect(root.activeElement).to.equal(event(0));
+    press('ArrowUp');
+    expect(root.activeElement).to.equal(event(2));
+  });
+
   it('should remove an event by id', async () => {
     const el: ZnCalendar = await fixture(html`
       <zn-calendar value=${value}></zn-calendar>`);

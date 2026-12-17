@@ -893,12 +893,18 @@ export default class ZnCalendar extends ZincElement implements ZincFormControl {
                        aria-label=${`Next ${this._view}`}
                        plain
                        @click=${() => this._step(1)}></zn-button>
+            ${this._editable
+              ? html`
+                <zn-button class="calendar__new"
+                           icon="plus@lu"
+                           icon-size="18"
+                           icon-button="small"
+                           aria-label="New event"
+                           plain
+                           @click=${this._handleNewEvent}></zn-button>`
+              : nothing}
           </div>
           <h2 class="calendar__title" tabindex="-1" aria-live="polite">${this._title(anchor)}</h2>
-          ${this._editable
-            ? html`
-              <zn-button class="calendar__new" icon="plus@lu" icon-size="16" @click=${this._handleNewEvent}>New event</zn-button>`
-            : nothing}
           ${this.noToggle || views.length < 2
             ? ''
             : html`

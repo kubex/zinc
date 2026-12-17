@@ -210,7 +210,9 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
   };
 
   private readonly formControlController = new FormControlController(this, {
-    assumeInteractionOn: ['zn-change']
+    assumeInteractionOn: ['zn-change'],
+    // ElementInternals posts the value; a name here would post it a second time.
+    name: () => ''
   });
 
   private readonly hasSlotController = new HasSlotController(this, 'help-text', 'label');

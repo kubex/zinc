@@ -432,5 +432,6 @@ describe('<zn-schedule-builder>', () => {
 
     const data = new FormData(form);
     expect(parseSchedule(String(data.get('hours'))).days.mon).to.deep.equal([{start: '08:00', end: '18:00'}]);
+    expect(data.getAll('hours')).to.have.length(1);
   });
 });

@@ -124,6 +124,23 @@ describe('<zn-calendar>', () => {
     expect(placeholder.textContent!.trim()).to.equal('');
   });
 
+  it('should keep a placeholder in an empty month week to one bar high, inside its days', async () => {
+    const el: ZnCalendar = await fixture(html`<zn-calendar view="month" date="2026-12-16" value=${value}></zn-calendar>`);
+    const month = view(el, 'zn-calendar-month') as HTMLElement & { updateComplete: Promise<boolean> };
+    await month.updateComplete;
+    const tuesday = (Date.UTC(2026, 11, 22) / 86400000) * 1440;
+
+    create(el, tuesday, tuesday + 1440, true);
+    await el.updateComplete;
+    await month.updateComplete;
+
+    const placeholder = month.shadowRoot!.querySelector<HTMLElement>('.chip--placeholder')!;
+    const week = placeholder.closest('.month__week')!;
+    const cell = week.querySelector('.month__cell')!.getBoundingClientRect();
+    expect(placeholder.getBoundingClientRect().height).to.be.below(30);
+    expect(cell.bottom).to.be.closeTo(week.getBoundingClientRect().bottom, 3);
+  });
+
   it('should lay overlapping events side by side in the week view', async () => {
     const el: ZnCalendar = await fixture(html`
       <zn-calendar view="week" date="2026-12-16" value=${value}></zn-calendar>`);

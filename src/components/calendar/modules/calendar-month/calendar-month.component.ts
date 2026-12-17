@@ -263,7 +263,9 @@ export default class ZnCalendarMonth extends ZincElement {
 
     return html`
       <div class="month__week"
-           style=${styleMap({'--rows': String(Number.isFinite(max) ? max : Math.max(0, ...placed.map(entry => entry.rows)))})}>
+           style=${styleMap({
+             '--rows': String(Number.isFinite(max) ? max : Math.max(pending ? pending.slot + 1 : 0, ...placed.map(entry => entry.rows)))
+           })}>
         ${placed.map(({day, column}) => html`
           <div class=${[
             'month__cell',

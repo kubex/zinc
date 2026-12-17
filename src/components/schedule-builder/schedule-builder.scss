@@ -609,7 +609,12 @@
 .schedule-builder__timeline .timeline {
   --timeline-row-height: 50px;
   --timeline-track-height: 36px;
-  --timeline-summary-width: 140px;
+  --timeline-summary-width: fit-content(140px);
+}
+
+// Room for the longest total ("23h 30m"), so editing a range doesn't resize the column.
+.schedule-builder__timeline .timeline__summary {
+  min-width: 7ch;
 }
 
 .schedule-builder__timeline .timeline__row {

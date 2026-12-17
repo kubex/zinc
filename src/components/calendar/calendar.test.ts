@@ -732,25 +732,37 @@ describe('<zn-calendar>', () => {
     expect(root.activeElement).to.equal(event(2));
   });
 
-  it('should set up a new event from the header button, and return focus to the title on cancel', async () => {
+  it('should set up a new event from the header button from now on, and return focus to the title on cancel', async () => {
     const el: ZnCalendar = await fixture(html`
-      <zn-calendar view="day" date="2026-12-16" value=${value}></zn-calendar>`);
+      <zn-calendar view="day" date="2099-01-05" value=${value}></zn-calendar>`);
     const button = () => el.shadowRoot!.querySelector('.calendar__new')?.shadowRoot!.querySelector<HTMLElement>('button');
+    const add = async () => {
+      button()!.click();
+      await el.updateComplete;
+    };
 
-    button()!.click();
-    await el.updateComplete;
-    expect(popupFields(el)).to.deep.equal(['', '2026-12-16T09:00', '2026-12-16T10:00']);
+    await add();
+    expect(popupFields(el)).to.deep.equal(['', '2099-01-05T09:00', '2099-01-05T10:00']);
 
     await clickPopupButton(el, 'Cancel');
     await aTimeout(0);
     expect(popup(el)).to.equal(null);
     expect(el.shadowRoot!.activeElement!.classList.contains('calendar__title')).to.be.true;
 
+    // A day in the past moves to today, starting at the next 15 minutes in the value's UTC.
+    el.date = '2000-01-05';
+    await el.updateComplete;
+    await add();
+    const start = new Date(Math.ceil(Date.now() / 900000) * 900000).toISOString().slice(0, 16);
+    expect(el.date).to.equal(new Date().toISOString().slice(0, 10));
+    expect(popupFields(el)[1]).to.equal(start);
+
+    await clickPopupButton(el, 'Cancel');
     el.view = 'month';
+    el.date = '2099-01-05';
     await el.updateComplete;
-    button()!.click();
-    await el.updateComplete;
-    expect(popupFields(el)).to.deep.equal(['', '2026-12-16', '2026-12-16']);
+    await add();
+    expect(popupFields(el)).to.deep.equal(['', '2099-01-05', '2099-01-05']);
 
     el.readonly = true;
     await el.updateComplete;

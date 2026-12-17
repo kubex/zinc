@@ -14,6 +14,7 @@ import {
   parseCalendar,
   parseWall,
   placeEvents,
+  startOfMonth,
   toDay,
   viewDays
 } from './calendar';
@@ -410,18 +411,23 @@ export default class ZnCalendar extends ZincElement implements ZincFormControl {
     if (!click || !this._dismissing) this._create(start, end, allDay, anchor);
   }
 
-  /** Sets up an event on the viewed day: all day in the month, else the coming hour today or 09:00 on another day. */
+  /** Sets up an event from now on: at the next snap step today, or 09:00 on a later day in view. */
   private _handleNewEvent(event: MouseEvent) {
     const anchor = (event.currentTarget as HTMLElement).getBoundingClientRect();
-    const day = this._anchor;
-    if (this._view === 'month') {
+    const view = this._view;
+    const today = this._today;
+    const shown = view === 'month'
+      ? startOfMonth(this._anchor) === startOfMonth(today)
+      : viewDays(view, this._anchor, this.weekStart).includes(today);
+    const day = shown || this._anchor < today ? today : this._anchor;
+    if (!shown && day === today) this._navigate(view, today);
+
+    if (view === 'month') {
       this._create(day * MINUTES_IN_DAY, (day + 1) * MINUTES_IN_DAY, true, anchor);
       return;
     }
-    const hour = day === this._today
-      ? Math.min((Math.floor((nowWall(this._displayZone) % MINUTES_IN_DAY) / 60) + 1) * 60, MINUTES_IN_DAY - 60)
-      : 9 * 60;
-    const start = day * MINUTES_IN_DAY + hour;
+    const step = Math.max(1, this.snapMinutes);
+    const start = day === today ? Math.ceil(nowWall(this._displayZone) / step) * step : day * MINUTES_IN_DAY + 9 * 60;
     this._create(start, start + 60, false, anchor);
   }
 

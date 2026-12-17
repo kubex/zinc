@@ -888,11 +888,19 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
     this._commitShownDays({...shown, [day]: normalised});
   }
 
+  // Chrome fires change on every typed segment of a time input, so a half-typed value would commit
+  // (and could drop the range); commit only once the field is left. Escape clears _editing first, so it discards.
+  private _commitRangeEdit(day: ScheduleDay, index: number, edge: 'start' | 'end', event: Event) {
+    if (this._editing?.day !== day || this._editing.index !== index) return;
+    this._handleRangeEdit(day, index, edge, (event.target as ZnInput).value as string);
+  }
+
   private _handleEditorKeyDown(event: KeyboardEvent) {
     if ((event.key === 'Enter' || event.key === 'Escape') && this._editing) {
       event.preventDefault();
       event.stopPropagation();
       const {day, index} = this._editing;
+      if (event.key === 'Enter') (event.target as HTMLElement).blur();
       this._editing = null;
       void this._focusRangeChip(day, index);
     }
@@ -1314,10 +1322,8 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
                   .value=${range.start}
                   aria-label="${DAY_LABELS[day].long} opens"
                   @zn-input=${(event: Event) => event.stopPropagation()}
-                  @zn-change=${(event: Event) => {
-                    event.stopPropagation();
-                    this._handleRangeEdit(day, index, 'start', (event.target as ZnInput).value as string);
-                  }}></zn-input>
+                  @zn-change=${(event: Event) => event.stopPropagation()}
+                  @zn-blur=${(event: Event) => this._commitRangeEdit(day, index, 'start', event)}></zn-input>
         <span class="list__editor-separator">–</span>
         <zn-input type="time"
                   size="small"
@@ -1325,10 +1331,8 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
                   .value=${range.end}
                   aria-label="${DAY_LABELS[day].long} closes"
                   @zn-input=${(event: Event) => event.stopPropagation()}
-                  @zn-change=${(event: Event) => {
-                    event.stopPropagation();
-                    this._handleRangeEdit(day, index, 'end', (event.target as ZnInput).value as string);
-                  }}></zn-input>
+                  @zn-change=${(event: Event) => event.stopPropagation()}
+                  @zn-blur=${(event: Event) => this._commitRangeEdit(day, index, 'end', event)}></zn-input>
         ${actions ? nothing : html`
           <button type="button"
                   class="list__remove"

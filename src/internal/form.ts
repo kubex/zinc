@@ -37,6 +37,12 @@ const interactions = new WeakMap<ZincFormControl, string[]>();
 const proxySubmitters = new WeakMap<HTMLElement, HTMLElement | null>();
 // The button showing a form's in-flight submit, restored when the request settles
 const pendingSubmitters = new WeakMap<HTMLFormElement, HTMLButtonElement>();
+// Submits a control stopped as invalid. Every control's handler queues the button's busy state, including ones
+// that ran before the invalid control, so the queued work checks this rather than `defaultPrevented`, which an
+// ajax handler also sets on a submit that does go ahead.
+const rejectedSubmits = new WeakSet<Event>();
+// A plain input changes the form's validity without a Zinc control noticing, so the submit button follows it here.
+const recheckValidity = (event: Event) => (event.currentTarget as HTMLFormElement).checkValidity();
 // Controls whose first render has completed; until then their validity getters can hit unrendered internals.
 const settledControls = new WeakSet<Element>();
 
@@ -391,6 +397,8 @@ export class FormControlController implements ReactiveController {
     if (!checkValidityOverloads.has(this.form)) {
       checkValidityOverloads.set(this.form, this.form.checkValidity);
       this.form.checkValidity = () => this.checkFormValidity();
+      this.form.addEventListener('input', recheckValidity);
+      this.form.addEventListener('change', recheckValidity);
     }
   }
 
@@ -427,6 +435,8 @@ export class FormControlController implements ReactiveController {
       if (checkValidityOverloads.has(this.form)) {
         this.form.checkValidity = checkValidityOverloads.get(this.form)!;
         checkValidityOverloads.delete(this.form);
+        this.form.removeEventListener('input', recheckValidity);
+        this.form.removeEventListener('change', recheckValidity);
       }
 
       // So it looks weird here to not always set the form to undefined. But I _think_ if we un-attach this.form here,
@@ -531,6 +541,7 @@ export class FormControlController implements ReactiveController {
       submitButton.setAttribute('data-original-text', content);
 
       setTimeout(() => {
+        if (rejectedSubmits.has(event)) return;
         // disable duplicate submit
         submitButton.disabled = true;
         // An icon-only button has no label to swap, and loading text would push in beside the icon.
@@ -540,6 +551,7 @@ export class FormControlController implements ReactiveController {
       }, 20);
 
       setTimeout(() => {
+        if (rejectedSubmits.has(event)) return;
         submitButton.disabled = false;
         submitButton.innerHTML = content;
       }, 15000);
@@ -548,12 +560,7 @@ export class FormControlController implements ReactiveController {
     if (this.form && !this.form.noValidate && !disabled && !reportValidity(this.host)) {
       event.preventDefault();
       event.stopImmediatePropagation();
-
-      // remove the disabled state from the submit button
-      if (submitButton) {
-        submitButton.disabled = false;
-        submitButton.innerHTML = content;
-      }
+      rejectedSubmits.add(event);
     }
   };
 

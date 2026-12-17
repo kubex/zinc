@@ -145,6 +145,48 @@ describe('<zn-button>', () => {
     expect(button.innerHTML.trim()).to.equal('');
   });
 
+  it('is not left busy by a submit an invalid field stopped', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form action="/default">
+        <zn-input name="first"></zn-input>
+        <zn-input name="second" required></zn-input>
+        <zn-button type="submit">Save</zn-button>
+      </form>
+    `);
+    const button = form.querySelector('zn-button')! as ZnButton;
+    await button.updateComplete;
+    let submits = 0;
+    form.addEventListener('submit', (e: SubmitEvent) => {
+      e.preventDefault();
+      submits++;
+    });
+
+    form.requestSubmit();
+    await new Promise(resolve => setTimeout(resolve, 50));
+    expect(submits).to.equal(0);
+    expect(button.textContent!.trim()).to.equal('Save');
+  });
+
+  it('enables the submit button once a plain required input is filled', async () => {
+    const form = await fixture<HTMLFormElement>(html`
+      <form action="/default">
+        <zn-input name="first" value="filled"></zn-input>
+        <input name="plain" required>
+        <zn-button type="submit">Save</zn-button>
+      </form>
+    `);
+    const button = form.querySelector('zn-button')! as ZnButton;
+    await button.updateComplete;
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(button.disabled).to.be.true;
+
+    const plain = form.querySelector('input')!;
+    plain.value = 'filled';
+    plain.dispatchEvent(new Event('input', {bubbles: true}));
+    await button.updateComplete;
+    expect(button.disabled).to.be.false;
+  });
+
   describe('long press menu', () => {
     const menuFixture = () => fixture<ZnButton>(html`
       <zn-button long-press-delay="50">

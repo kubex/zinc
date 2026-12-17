@@ -9,8 +9,8 @@ import {renderTimelineAxis, renderTimelineTrack} from '../schedule-timeline/time
 import {styleMap} from 'lit/directives/style-map.js';
 import {watch} from '../../internal/watch';
 import ZincElement from '../../internal/zinc-element';
-import ZnIcon from '../icon';
 import ZnDropdown from '../dropdown';
+import ZnIcon from '../icon';
 import ZnInput from '../input';
 import ZnMenu from '../menu';
 import ZnMenuItem from '../menu-item';
@@ -36,6 +36,7 @@ import {
   exceptionRanges,
   exceptionReductions,
   exceptionWeekdays,
+  formatClock,
   formatDuration,
   formatHours,
   formatMinutes,
@@ -595,15 +596,7 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
 
   private _formatTime(time: string): string {
     const minutes = parseTime(time);
-    if (minutes === null) return time;
-    if (this.timeFormat === '24') return formatMinutes(minutes);
-
-    const hours = Math.floor(minutes / 60) % 24;
-    const mins = minutes % 60;
-    const suffix = hours < 12 ? 'am' : 'pm';
-    const display = hours % 12 === 0 ? 12 : hours % 12;
-
-    return mins === 0 ? `${display}${suffix}` : `${display}:${String(mins).padStart(2, '0')}${suffix}`;
+    return minutes === null ? time : formatClock(minutes, this.timeFormat);
   }
 
   private _formatRange(range: ScheduleRange): string {

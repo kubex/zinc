@@ -95,6 +95,18 @@ export function formatMinutes(minutes: number): string {
   return `${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
 }
 
+/** Minutes past midnight as a clock time: `09:30` in 24 hour, `9:30am` (or `9am` on the hour) in 12. */
+export function formatClock(minutes: number, format: '12' | '24'): string {
+  if (format === '24') return formatMinutes(minutes);
+
+  const hours = Math.floor(minutes / 60) % 24;
+  const mins = minutes % 60;
+  const suffix = hours < 12 ? 'am' : 'pm';
+  const display = hours % 12 === 0 ? 12 : hours % 12;
+
+  return mins === 0 ? `${display}${suffix}` : `${display}:${String(mins).padStart(2, '0')}${suffix}`;
+}
+
 /** Sorts, drops zero-length/invalid periods and merges overlapping or touching ones. */
 export function normaliseRanges(ranges: ScheduleRange[]): ScheduleRange[] {
   const spans: [number, number][] = [];

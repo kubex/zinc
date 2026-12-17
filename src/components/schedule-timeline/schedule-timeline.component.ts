@@ -6,7 +6,7 @@ import {
   daysToSpans,
   emptyDays,
   exceptionReductions,
-  formatMinutes,
+  formatClock,
   localTimezone,
   nowInZone,
   parseSchedule,
@@ -116,17 +116,6 @@ export default class ZnScheduleTimeline extends ZincElement {
     return [start, end <= start ? Math.min(start + 60, 24 * 60) : end];
   }
 
-  private _formatTime(minutes: number): string {
-    if (this.timeFormat === '24') return formatMinutes(minutes);
-
-    const hours = Math.floor(minutes / 60) % 24;
-    const mins = minutes % 60;
-    const suffix = hours < 12 ? 'am' : 'pm';
-    const display = hours % 12 === 0 ? 12 : hours % 12;
-
-    return mins === 0 ? `${display}${suffix}` : `${display}:${String(mins).padStart(2, '0')}${suffix}`;
-  }
-
   render() {
     const zone = this._displayZone;
     const stored = this._schedule.timezone ?? '';
@@ -143,7 +132,7 @@ export default class ZnScheduleTimeline extends ZincElement {
     const week = [...DAY_KEYS.slice(offset), ...DAY_KEYS.slice(0, offset)];
     const days = this.day === 'today' ? [today.day] : DAY_KEYS.includes(this.day as ScheduleDay) ? [this.day as ScheduleDay] : week;
     const window = this._window;
-    const format = (minute: number) => this._formatTime(minute);
+    const format = (minute: number) => formatClock(minute, this.timeFormat);
 
     const summary = (spans: WeekSpan[]) => spans.length
       ? spans.map(([start, end]) => `${format(start)}–${format(end)}`).join(', ')
@@ -158,7 +147,8 @@ export default class ZnScheduleTimeline extends ZincElement {
           const row = {gridRow: String(index + 2)};
 
           return html`
-            <div class=${dayOpen.length ? 'timeline__label' : 'timeline__label timeline__label--closed'} style=${styleMap(row)}>
+            <div class=${dayOpen.length ? 'timeline__label' : 'timeline__label timeline__label--closed'}
+                 style=${styleMap(row)}>
               ${DAY_LABELS[day].short}
             </div>
             <div class="timeline__tracks" style=${styleMap(row)}>

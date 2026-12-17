@@ -15688,6 +15688,24 @@ declare module "components/calendar/modules/calendar-drag" {
     export function barTime(placed: Pick<PlacedEvent, 'start' | 'end'>, format: (minute: number) => string, lang: string): string;
     /** An event's own times of day, as `22:00 – 02:00` on every day an overnight event touches. */
     export function clockRange(start: number, end: number, format: (minute: number) => string): string;
+    /** A day as people say it, such as `Thursday 17 December`. */
+    export function dayLabel(day: number, lang: string): string;
+    /** An event's accessible name: its title, days and times. */
+    export function eventLabel(placed: Pick<PlacedEvent, 'start' | 'end' | 'allDay' | 'event'>, format: (minute: number) => string, lang: string): string;
+    /**
+     * Arrow keys move focus to the nearest event that way on screen. Events share one tab stop: the selected
+     * one, else the last focused, else the first.
+     */
+    export class EventFocus {
+        private _last;
+        private readonly root;
+        constructor(root: () => ShadowRoot | null);
+        handleFocusIn: (event: FocusEvent) => void;
+        handleKeyDown: (event: KeyboardEvent) => void;
+        /** Gives one event the tab stop. Call after every render. */
+        sync(selected: number | null): void;
+        private _events;
+    }
 }
 declare module "components/calendar/modules/calendar-month/calendar-month.component" {
     import { type CSSResultGroup } from 'lit';
@@ -15724,6 +15742,7 @@ declare module "components/calendar/modules/calendar-month/calendar-month.compon
         private body;
         private _preview;
         private readonly localize;
+        private readonly _eventFocus;
         private _drag;
         /** Week bottoms from the body's top, measured when a drag starts. */
         private _weekBottoms;
@@ -15731,6 +15750,7 @@ declare module "components/calendar/modules/calendar-month/calendar-month.compon
         /** Draws the preview for the pointer at this point. */
         private _track;
         disconnectedCallback(): void;
+        updated(): void;
         private _dayAt;
         private _handlePointerDown;
         /** A click on an empty part of a day adds an all-day event on it. */
@@ -15802,6 +15822,7 @@ declare module "components/calendar/modules/calendar-time-grid/calendar-time-gri
         /** Where an all-day bar being dragged would land. */
         private _barPreview;
         private readonly localize;
+        private readonly _eventFocus;
         private _columnsWidth;
         /** The "+N" pill whose list of hidden events is open, keyed by its day and start. */
         private _more;
@@ -16038,6 +16059,9 @@ declare module "components/calendar/calendar.component" {
         private _commit;
         private _handleSelect;
         private _handleCreate;
+        /** Sets up an event on the viewed day: all day in the month, else the coming hour today or 09:00 on another day. */
+        private _handleNewEvent;
+        private _create;
         /** Wall-clock minutes as the popup's field values. */
         private _draftTimes;
         /** The draft's times as wall-clock minutes, or null when they don't make a forward range. */
@@ -16055,9 +16079,11 @@ declare module "components/calendar/calendar.component" {
          */
         private _anchorRect;
         private _handlePopupReposition;
-        /** Closes the popup, handing keyboard focus back to the event at `returnTo`. */
+        /** Closes the popup, handing keyboard focus to the event at `returnTo`, or the title for `null`. */
         private _closePopup;
+        /** Focuses the event at `index`, or the title when it isn't drawn, so focus never drops to the page. */
         private _focusEvent;
+        private _handleFocusOut;
         private _handleDocumentPointerDown;
         private _updateDraft;
         private _toggleAllDay;

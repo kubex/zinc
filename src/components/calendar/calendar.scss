@@ -1,0 +1,136 @@
+@use "../../wc";
+
+:host {
+  display: block;
+}
+
+.calendar {
+  container: calendar / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--zn-spacing-small);
+  color: rgb(var(--zn-text));
+  font-size: var(--zn-font-size-small);
+}
+
+.calendar--disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.calendar__header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--zn-spacing-x-small);
+  align-items: center;
+
+  > .calendar__today,
+  > .calendar__views {
+    flex: none;
+  }
+}
+
+// Neutral ink keeps blue for today's date and the selected event.
+.calendar__today::part(base) {
+  color: rgb(var(--zn-text));
+}
+
+.calendar__step {
+  display: flex;
+  flex: none;
+}
+
+.calendar__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0 0 0 var(--zn-spacing-x-small);
+  font-size: var(--zn-font-size-large);
+  font-weight: var(--zn-font-weight-semibold, 600);
+}
+
+// The title gets its own row, with the buttons and view switch below it.
+@container calendar (width < 560px) {
+  .calendar__title {
+    flex-basis: 100%;
+    order: -1;
+    margin: 0;
+  }
+
+  .calendar__views {
+    margin-inline-start: auto;
+  }
+}
+
+.event-popup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zn-spacing-small);
+  width: min(320px, 100vw - 16px);
+  padding: var(--zn-spacing-medium);
+  box-sizing: border-box;
+  border: 1px solid rgb(var(--zn-border-color));
+  border-radius: var(--zn-border-radius-large);
+  background-color: var(--zn-color-neutral-0);
+  box-shadow: var(--zn-shadow-large, 0 8px 24px rgb(0 0 0 / 14%));
+}
+
+// The entrance grows from the side facing the event.
+zn-popup[data-current-placement^='right'] .event-popup {
+  transform-origin: left top;
+}
+
+zn-popup[data-current-placement^='left'] .event-popup {
+  transform-origin: right top;
+}
+
+.event-popup__title {
+  margin: 0;
+  font-size: var(--zn-font-size-medium);
+  font-weight: var(--zn-font-weight-semibold, 600);
+}
+
+.event-popup__when {
+  margin: 0;
+  color: var(--zn-color-neutral-600);
+}
+
+.event-popup__times {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zn-spacing-small);
+}
+
+.event-popup__error {
+  margin: 0;
+  color: var(--zn-color-error-600, var(--zn-color-red-600));
+  font-size: var(--zn-font-size-x-small);
+}
+
+.event-popup__actions {
+  display: flex;
+  gap: var(--zn-spacing-x-small);
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.event-popup__spacer {
+  flex: 1;
+}
+
+.event-popup__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zn-spacing-small);
+}
+
+.event-popup__field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+
+.event-popup__label {
+  color: var(--zn-color-neutral-600);
+  font-size: var(--zn-font-size-x-small);
+}

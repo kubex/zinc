@@ -1,0 +1,107 @@
+// Shared by the calendar's view modules, so no :host rules here.
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.chip {
+  display: flex;
+  gap: var(--zn-spacing-2x-small, 2px);
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: 1px var(--zn-spacing-x-small);
+  border: 0;
+  border-radius: var(--zn-border-radius-small, 4px);
+  background: none;
+  font-size: var(--zn-font-size-x-small);
+  text-align: start;
+
+  &::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--event-color, rgb(var(--zn-primary)));
+  }
+
+  &:focus-visible {
+    outline: var(--zn-focus-ring);
+  }
+}
+
+.chip--all-day {
+  background: color-mix(in srgb, var(--event-color, rgb(var(--zn-primary))) 14%, rgb(var(--zn-panel, 255 255 255)));
+  box-shadow: inset 0 0 0 1px var(--event-color, rgb(var(--zn-primary)));
+  color: color-mix(in srgb, var(--event-color, rgb(var(--zn-primary))) 50%, rgb(var(--zn-text)));
+
+  &::before {
+    display: none;
+  }
+}
+
+// An all-day event placed across a row of days; its rows' grid sets the span.
+.chip--bar {
+  width: auto;
+  margin-inline: 2px;
+}
+
+// A bar carrying on past the days shown runs to the edge, square.
+.chip--before {
+  margin-left: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.chip--after {
+  margin-right: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.chip__time {
+  flex: none;
+  color: var(--zn-color-neutral-500);
+  font-variant-numeric: tabular-nums;
+}
+
+.chip__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Inside the chip, as stacked chips have no room around them.
+.chip--selected {
+  box-shadow: inset 0 0 0 2px var(--event-color, rgb(var(--zn-primary)));
+}
+
+// Touch would leave a tapped chip looking hovered.
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover {
+    background: var(--zn-color-neutral-100);
+  }
+
+  .chip--all-day:hover {
+    background: color-mix(in srgb, var(--event-color, rgb(var(--zn-primary))) 24%, rgb(var(--zn-panel, 255 255 255)));
+  }
+}
+
+// A new event not yet saved, where it will go.
+.chip--placeholder {
+  min-height: 22px;
+  background: rgba(var(--zn-primary), 0.35);
+  color: var(--zn-color-primary-900, rgb(var(--zn-primary)));
+  pointer-events: none;
+
+  &::before {
+    display: none;
+  }
+
+  .chip__time {
+    color: inherit;
+  }
+}

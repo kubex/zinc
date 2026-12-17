@@ -14,6 +14,7 @@
     'button': 'mouse-pointer-click',
     'button-group': 'group',
     'button-menu': 'square-menu',
+    'calendar': 'calendar-days',
     'channel-tile': 'radio-tower',
     'chart': 'chart-line',
     'chart-switcher': 'chart-no-axes-combined',

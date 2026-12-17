@@ -26,3 +26,7 @@ export type {ZnRepositionEvent} from './zn-reposition';
 export type {ZnChartClickEvent} from './zn-chart-click';
 export type {ZnChartZoomEvent} from './zn-chart-zoom';
 export type {ZnMoveEvent} from './zn-move';
+export type {ZnCalendarSelectEvent} from './zn-calendar-select';
+export type {ZnCalendarCreateEvent} from './zn-calendar-create';
+export type {ZnCalendarNavigateEvent} from './zn-calendar-navigate';
+export type {ZnCalendarDeleteEvent} from './zn-calendar-delete';

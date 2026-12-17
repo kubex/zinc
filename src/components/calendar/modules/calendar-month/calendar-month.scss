@@ -1,0 +1,134 @@
+@use "../../../../wc";
+
+:host {
+  display: block;
+}
+
+.month {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.month__head,
+.month__week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.month__head span {
+  padding: var(--zn-spacing-x-small);
+  color: var(--zn-color-neutral-500);
+  font-size: var(--zn-font-size-x-small);
+  text-align: center;
+}
+
+.month__body {
+  display: grid;
+  flex: 1;
+  grid-template-rows: repeat(6, minmax(var(--calendar-month-row-height, 96px), 1fr));
+  border-top: 1px solid rgb(var(--zn-border-color));
+  border-left: 1px solid rgb(var(--zn-border-color));
+  touch-action: pan-y;
+  user-select: none;
+}
+
+// The date, a row per event slot, then the rest of the week's height.
+.month__week {
+  grid-template-rows: auto repeat(var(--rows), min-content) 1fr;
+  row-gap: 2px;
+  padding-bottom: 2px;
+  min-width: 0;
+}
+
+.month__cell {
+  grid-row: 1 / -1;
+  margin-bottom: -2px;
+  border-right: 1px solid rgb(var(--zn-border-color));
+  border-bottom: 1px solid rgb(var(--zn-border-color));
+}
+
+.month__cell--outside {
+  background: var(--zn-color-neutral-50);
+}
+
+.month__week > .chip:not(.chip--bar),
+.month__more {
+  width: auto;
+  min-width: 0;
+  margin-inline: 2px;
+}
+
+.month__date {
+  grid-row: 1;
+  justify-self: center;
+  margin-top: 2px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  font-size: var(--zn-font-size-x-small);
+  font-variant-numeric: tabular-nums;
+  line-height: 24px;
+  text-align: center;
+
+  &:focus-visible {
+    outline: var(--zn-focus-ring);
+  }
+}
+
+.month__date--outside {
+  color: var(--zn-color-neutral-500);
+}
+
+.month__date--today {
+  background: rgb(var(--zn-primary));
+  color: #fff;
+}
+
+.month__more {
+  overflow: hidden;
+  padding: 1px var(--zn-spacing-x-small);
+  border: 0;
+  border-radius: var(--zn-border-radius-small, 4px);
+  background: none;
+  color: var(--zn-color-neutral-500);
+  font-size: var(--zn-font-size-x-small);
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Too narrow for times beside titles, so a chip keeps its dot and as much title as fits.
+@container calendar (width < 480px) {
+  .chip__time {
+    display: none;
+  }
+
+  .month__week > .chip:not(.chip--bar),
+  .month__more {
+    padding-inline: 2px;
+  }
+}
+
+button.month__date,
+.month__more {
+  transition: transform 120ms ease-out;
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button.month__date:hover,
+  .month__more:hover {
+    background: var(--zn-color-neutral-100);
+  }
+
+  button.month__date--today:hover {
+    background: var(--zn-color-primary-700);
+  }
+}

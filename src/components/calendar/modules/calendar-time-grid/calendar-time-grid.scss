@@ -1,0 +1,464 @@
+@use "../../../../wc";
+
+:host {
+  display: block;
+}
+
+.grid {
+  --gutter: 56px;
+  --hour-height: var(--calendar-hour-height, 48px);
+  --day-min: var(--calendar-day-min-width, 88px);
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+// Days keep a usable width, so a narrow calendar scrolls sideways; the rows above follow the body's scroll from
+// script, and the gutters stay put.
+.grid__gutter {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: rgb(var(--zn-panel, 255 255 255));
+}
+
+.grid__head,
+.grid__all-day,
+.grid__body {
+  display: grid;
+  grid-template-columns: var(--gutter) repeat(var(--days), minmax(var(--day-min), 1fr));
+}
+
+.grid__head {
+  border-block: 1px solid rgb(var(--zn-border-color));
+}
+
+// The body scrolls, so the rows above reserve the same scrollbar space to keep the columns aligned.
+.grid__head,
+.grid__all-day,
+.grid__scroll {
+  scrollbar-gutter: stable;
+}
+
+.grid__head,
+.grid__all-day {
+  overflow: hidden;
+}
+
+.grid__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--zn-spacing-x-small) 0;
+  border: 0;
+  border-left: 1px solid rgb(var(--zn-border-color));
+  background: none;
+
+  &:focus-visible {
+    outline: var(--zn-focus-ring);
+  }
+}
+
+.grid__weekday {
+  color: var(--zn-color-neutral-500);
+  font-size: var(--zn-font-size-x-small);
+}
+
+.grid__date {
+  min-width: 26px;
+  height: 26px;
+  border-radius: 13px;
+  font-size: var(--zn-font-size-small);
+  font-weight: var(--zn-font-weight-semibold, 600);
+  line-height: 26px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid__day--today .grid__date {
+  background: rgb(var(--zn-primary));
+  color: #fff;
+}
+
+
+.grid__all-day {
+  grid-template-rows: repeat(var(--rows), min-content);
+  row-gap: 2px;
+  padding-block: 2px;
+  border-bottom: 1px solid rgb(var(--zn-border-color));
+
+  > .grid__gutter {
+    grid-row: 1 / -1;
+  }
+}
+
+// Behind the bars, which span across them.
+.grid__all-day-cell {
+  grid-row: 1 / -1;
+  margin-block: -2px;
+  border-left: 1px solid rgb(var(--zn-border-color));
+}
+
+.grid__scroll {
+  flex: 1;
+  max-height: var(--calendar-max-height, 600px);
+  overflow: auto;
+}
+
+.grid__body {
+  grid-template-columns: var(--gutter) minmax(calc(var(--days) * var(--day-min)), 1fr);
+  height: calc(var(--hours) * var(--hour-height));
+}
+
+.grid__hour {
+  position: absolute;
+  right: var(--zn-spacing-x-small);
+  transform: translateY(-50%);
+  color: var(--zn-color-neutral-500);
+  font-size: var(--zn-font-size-x-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.grid__columns {
+  display: grid;
+  grid-template-columns: repeat(var(--days), minmax(0, 1fr));
+  // Hour lines, with a fainter one on each half hour.
+  background: repeating-linear-gradient(to bottom,
+  rgb(var(--zn-border-color)) 0 1px,
+  transparent 1px calc(var(--hour-height) / 2),
+  rgba(var(--zn-border-color), 0.45) calc(var(--hour-height) / 2) calc(var(--hour-height) / 2 + 1px),
+  transparent calc(var(--hour-height) / 2 + 1px) var(--hour-height));
+  touch-action: pan-x pan-y;
+  user-select: none;
+  // Keeps the blocks' z-indexes below the sticky hours.
+  isolation: isolate;
+}
+
+.grid__columns--editable {
+  cursor: cell;
+}
+
+.grid__column {
+  position: relative;
+  border-left: 1px solid rgb(var(--zn-border-color));
+}
+
+.grid__column--today {
+  background: rgba(var(--zn-primary), 0.04);
+}
+
+.block {
+  position: absolute;
+  container-type: size;
+  min-height: 18px;
+  overflow: hidden;
+  // The panel-coloured border keeps a gap between neighbours; the outline sits inside it.
+  border: 1px solid rgb(var(--zn-panel, 255 255 255));
+  border-radius: var(--zn-border-radius-small, 4px);
+  background: color-mix(in srgb, var(--event-color, rgb(var(--zn-primary))) 14%, rgb(var(--zn-panel, 255 255 255)));
+  box-shadow: inset 0 0 0 1px var(--event-color, rgb(var(--zn-primary)));
+  color: color-mix(in srgb, var(--event-color, rgb(var(--zn-primary))) 50%, rgb(var(--zn-text)));
+  font-size: var(--zn-font-size-x-small);
+  text-align: start;
+  box-sizing: border-box;
+
+  &:focus-visible {
+    outline: var(--zn-focus-ring);
+    z-index: 1000;
+  }
+}
+
+.grid__columns--editable .block,
+.grid__all-day--editable .chip,
+.more-list__item--draggable {
+  cursor: grab;
+}
+
+.block--selected {
+  z-index: 1001;
+  box-shadow: inset 0 0 0 1px var(--event-color, rgb(var(--zn-primary))), 0 0 0 2px rgb(var(--zn-panel, 255 255 255)), 0 0 0 4px var(--event-color, rgb(var(--zn-primary)));
+}
+
+.block--dragging {
+  z-index: 1002;
+  opacity: 0.9;
+  box-shadow: inset 0 0 0 1px var(--event-color, rgb(var(--zn-primary))), var(--zn-shadow-medium);
+  pointer-events: none;
+}
+
+.block--source {
+  opacity: 0.4;
+}
+
+
+.block--preview {
+  left: 0;
+  right: 0;
+  background: rgba(var(--zn-primary), 0.35);
+  color: var(--zn-color-primary-900, rgb(var(--zn-primary)));
+  pointer-events: none;
+}
+
+.block__title {
+  overflow: hidden;
+  font-weight: var(--zn-font-weight-semibold, 600);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.block__time {
+  overflow: hidden;
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.block__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  height: 100%;
+  padding: 2px var(--zn-spacing-x-small);
+  box-sizing: border-box;
+}
+
+// One line once the time no longer fits under the title, whatever the hour height.
+@container (height < 3em) {
+  .block__body {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--zn-spacing-x-small);
+    padding-block: 0;
+  }
+
+  .block__title {
+    flex: none;
+    max-width: 100%;
+  }
+}
+
+.block__resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 8px;
+  cursor: ns-resize;
+
+  @media (pointer: coarse) {
+    height: 14px;
+  }
+}
+
+.grid__now {
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 1003;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--zn-color-red-500);
+  pointer-events: none;
+}
+
+.grid__more {
+  position: absolute;
+  right: 4px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  width: 32px;
+  padding: 5px 0;
+  border: 1px solid rgb(var(--zn-border-color));
+  border-radius: var(--zn-border-radius, 6px);
+  background: rgb(var(--zn-panel, 255 255 255));
+  box-shadow: var(--zn-shadow-x-small, 0 1px 2px rgb(0 0 0 / 5%));
+  color: rgb(var(--zn-text));
+  font-size: var(--zn-font-size-x-small);
+  font-weight: var(--zn-font-weight-semibold, 600);
+  line-height: 1;
+  box-sizing: border-box;
+}
+
+.grid__more--open {
+  border-color: rgb(var(--zn-primary));
+  background: rgba(var(--zn-primary), 0.08);
+}
+
+// One of its events has the event popup open.
+.grid__more--selected {
+  box-shadow: 0 0 0 2px rgb(var(--zn-panel, 255 255 255)), 0 0 0 4px rgb(var(--zn-primary));
+}
+
+.grid__more-dots {
+  display: flex;
+  gap: 3px;
+}
+
+.grid__more-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--event-color);
+}
+
+.more-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 15rem;
+  padding: 6px;
+  box-sizing: border-box;
+  border: 1px solid rgb(var(--zn-border-color));
+  border-radius: var(--zn-border-radius-medium, 8px);
+  background: rgb(var(--zn-panel, 255 255 255));
+  box-shadow: var(--zn-shadow-large, 0 8px 24px rgb(0 0 0 / 14%));
+  color: rgb(var(--zn-text));
+  font-size: var(--zn-font-size-small);
+  transform-origin: right top;
+}
+
+zn-popup[data-current-placement^='right'] .more-list {
+  transform-origin: left top;
+}
+
+.more-list__heading {
+  padding: 4px 6px 2px;
+  color: var(--zn-color-neutral-600);
+  font-size: var(--zn-font-size-x-small);
+  font-weight: var(--zn-font-weight-semibold, 600);
+}
+
+.more-list__item {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: var(--zn-border-radius, 6px);
+  background: none;
+  text-align: start;
+  transition: transform 120ms ease-out;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    outline: var(--zn-focus-ring);
+  }
+}
+
+.more-list__bar {
+  flex: none;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--event-color);
+}
+
+.more-list__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.more-list__title {
+  overflow: hidden;
+  font-weight: var(--zn-font-weight-semibold, 600);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.more-list__time {
+  color: var(--zn-color-neutral-600);
+  font-size: var(--zn-font-size-x-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.more-list__footer {
+  margin: 2px 4px 0;
+  padding-top: 4px;
+  border-top: 1px solid rgb(var(--zn-border-color));
+}
+
+.more-list__open {
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: rgb(var(--zn-primary));
+  font-size: var(--zn-font-size-x-small);
+  font-weight: var(--zn-font-weight-semibold, 600);
+}
+
+
+button.grid__day .grid__date,
+button.grid__more {
+  transition: transform 120ms ease-out;
+}
+
+button.grid__day:active .grid__date,
+button.grid__more:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button.grid__day:hover .grid__date {
+    background: var(--zn-color-neutral-100);
+  }
+
+  button.grid__day--today:hover .grid__date {
+    background: var(--zn-color-primary-700);
+  }
+
+  .grid__more:not(.grid__more--open):hover,
+  .more-list__item:hover {
+    background: var(--zn-color-neutral-100);
+  }
+
+  .more-list__open:hover {
+    text-decoration: underline;
+  }
+
+  .block:not(.block--preview, .block--dragging):hover {
+    filter: brightness(0.94);
+  }
+}
+
+.grid__hover {
+  position: absolute;
+  container-type: size;
+  right: 2px;
+  left: 2px;
+  padding: 0 var(--zn-spacing-x-small);
+  overflow: hidden;
+  border-radius: var(--zn-border-radius-small, 4px);
+  background: rgba(var(--zn-primary), 0.08);
+  color: rgb(var(--zn-primary));
+  font-size: var(--zn-font-size-x-small);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+// A cell trimmed by a neighbouring event can be too short for its time.
+@container (height < 1.25em) {
+  .grid__hover-time {
+    display: none;
+  }
+}
+
+// An overnight event's piece is square where it crosses midnight, so the pieces read as one.
+.block--before {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.block--after {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}

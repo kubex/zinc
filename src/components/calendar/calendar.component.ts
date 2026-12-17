@@ -215,6 +215,7 @@ export default class ZnCalendar extends ZincElement implements ZincFormControl {
   constructor() {
     super();
     this.internals = typeof this.attachInternals === 'function' ? this.attachInternals() : null;
+    this.addEventListener('focusout', this._handleFocusOut);
   }
 
   /** The events as plain objects. Assigning replaces them and keeps the value's timezone. */
@@ -406,8 +407,25 @@ export default class ZnCalendar extends ZincElement implements ZincFormControl {
 
   private _handleCreate(event: ModuleEvent<'calendar-create'>) {
     const {start, end, allDay, anchor, click} = event.detail;
-    if (click && this._dismissing) return;
+    if (!click || !this._dismissing) this._create(start, end, allDay, anchor);
+  }
 
+  /** Sets up an event on the viewed day: all day in the month, else the coming hour today or 09:00 on another day. */
+  private _handleNewEvent(event: MouseEvent) {
+    const anchor = (event.currentTarget as HTMLElement).getBoundingClientRect();
+    const day = this._anchor;
+    if (this._view === 'month') {
+      this._create(day * MINUTES_IN_DAY, (day + 1) * MINUTES_IN_DAY, true, anchor);
+      return;
+    }
+    const hour = day === this._today
+      ? Math.min((Math.floor((nowWall(this._displayZone) % MINUTES_IN_DAY) / 60) + 1) * 60, MINUTES_IN_DAY - 60)
+      : 9 * 60;
+    const start = day * MINUTES_IN_DAY + hour;
+    this._create(start, start + 60, false, anchor);
+  }
+
+  private _create(start: number, end: number, allDay: boolean, anchor: DOMRect) {
     const detail = {start: this._write(start, allDay), end: this._write(end, allDay), allDay};
     if (this.emit('zn-calendar-create', {detail}).defaultPrevented) return;
 
@@ -505,19 +523,26 @@ export default class ZnCalendar extends ZincElement implements ZincFormControl {
     this.shadowRoot?.querySelector<ZnInput | ZnButton>('.event-popup zn-input, .event-popup zn-button')?.focus();
   }
 
-  /** Closes the popup, handing keyboard focus back to the event at `returnTo`. */
-  private _closePopup(returnTo: number | null = null) {
+  /** Closes the popup, handing keyboard focus to the event at `returnTo`, or the title for `null`. */
+  private _closePopup(returnTo?: number | null) {
     this._draft = null;
     document.removeEventListener('pointerdown', this._handleDocumentPointerDown, true);
-    if (returnTo !== null) void this._focusEvent(returnTo);
+    if (returnTo !== undefined) void this._focusEvent(returnTo);
   }
 
-  private async _focusEvent(index: number) {
+  /** Focuses the event at `index`, or the title when it isn't drawn, so focus never drops to the page. */
+  private async _focusEvent(index: number | null) {
     await this.updateComplete;
     const view = this._viewModule;
     await view?.updateComplete;
-    view?.shadowRoot?.querySelector<HTMLElement>(`[data-index="${index}"]`)?.focus();
+    const target = index === null ? null : view?.shadowRoot?.querySelector<HTMLElement>(`button[data-index="${index}"]`);
+    (target ?? this.shadowRoot?.querySelector<HTMLElement>('.calendar__title'))?.focus();
   }
+
+  private _handleFocusOut = (event: FocusEvent) => {
+    const next = event.relatedTarget as Node | null;
+    if (this._draft && next && !this.contains(next) && !this.shadowRoot!.contains(next)) this._closePopup();
+  };
 
   private _handleDocumentPointerDown = (event: PointerEvent) => {
     // The popup host, not just its content, as a date picker's calendar is placed inside it.
@@ -595,7 +620,8 @@ export default class ZnCalendar extends ZincElement implements ZincFormControl {
     event.preventDefault();
     const index = this._deleting ? this._value.events.indexOf(this._deleting) : -1;
     this._deleting = null;
-    this._remove(index);
+    // The event after it takes its index.
+    if (this._remove(index)) void this._focusEvent(index);
   }
 
   private _handlePopupKeyDown(event: KeyboardEvent) {
@@ -643,6 +669,7 @@ export default class ZnCalendar extends ZincElement implements ZincFormControl {
 
   private _handleOpenDay(event: ModuleEvent<'calendar-open-day'>) {
     this._navigate('day', event.detail.day);
+    void this._focusEvent(null);
   }
 
   private _title(anchor: DayNumber): string {
@@ -771,7 +798,7 @@ export default class ZnCalendar extends ZincElement implements ZincFormControl {
                     <slot name="event-field"></slot>
                   </div>`
                 : nothing}
-              ${valid ? nothing : html`<p class="event-popup__error">The event must end after it starts.</p>`}
+              ${valid ? nothing : html`<p class="event-popup__error" role="alert">The event must end after it starts.</p>`}
               <div class="event-popup__actions">
                 ${draft.index === null
                   ? nothing
@@ -867,7 +894,11 @@ export default class ZnCalendar extends ZincElement implements ZincFormControl {
                        plain
                        @click=${() => this._step(1)}></zn-button>
           </div>
-          <h2 class="calendar__title" aria-live="polite">${this._title(anchor)}</h2>
+          <h2 class="calendar__title" tabindex="-1" aria-live="polite">${this._title(anchor)}</h2>
+          ${this._editable
+            ? html`
+              <zn-button class="calendar__new" icon="plus@lu" icon-size="16" @click=${this._handleNewEvent}>New event</zn-button>`
+            : nothing}
           ${this.noToggle || views.length < 2
             ? ''
             : html`

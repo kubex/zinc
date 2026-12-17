@@ -25,6 +25,7 @@
   align-items: center;
 
   > .calendar__today,
+  > .calendar__new,
   > .calendar__views {
     flex: none;
   }
@@ -46,6 +47,11 @@
   margin: 0 0 0 var(--zn-spacing-x-small);
   font-size: var(--zn-font-size-large);
   font-weight: var(--zn-font-weight-semibold, 600);
+
+  &:focus-visible {
+    outline: var(--zn-focus-ring);
+    border-radius: var(--zn-border-radius-small, 4px);
+  }
 }
 
 // The title gets its own row, with the buttons and view switch below it.

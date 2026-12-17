@@ -681,6 +681,27 @@ describe('<zn-calendar>', () => {
     expect(el.events.map(event => event.id)).to.deep.equal(['review', 'offsite']);
   });
 
+  it('should focus the next event after a delete, and the title when none is drawn', async () => {
+    const el: ZnCalendar = await fixture(html`
+      <zn-calendar view="day" date="2026-12-16" value=${value}></zn-calendar>`);
+    const grid = view(el, 'zn-calendar-time-grid') as HTMLElement & { updateComplete: Promise<boolean> };
+    await grid.updateComplete;
+    const settle = async () => {
+      await el.updateComplete;
+      await grid.updateComplete;
+      await aTimeout(0);
+    };
+
+    // Offsite, left last, isn't on this day.
+    for (const next of ['Review', null]) {
+      grid.shadowRoot!.querySelector('button[data-index="0"]')!.dispatchEvent(new KeyboardEvent('keydown', {key: 'Delete'}));
+      (await deleteConfirm(el)).submitDialog();
+      await settle();
+      if (next) expect(grid.shadowRoot!.activeElement!.getAttribute('aria-label')).to.match(new RegExp(`^${next}, `));
+      else expect(el.shadowRoot!.activeElement!.classList.contains('calendar__title')).to.be.true;
+    }
+  });
+
   it('should name events with their days and times', async () => {
     const el: ZnCalendar = await fixture(html`
       <zn-calendar view="week" date="2026-12-16" value=${value}></zn-calendar>`);
@@ -709,6 +730,51 @@ describe('<zn-calendar>', () => {
     expect(root.activeElement).to.equal(event(0));
     press('ArrowUp');
     expect(root.activeElement).to.equal(event(2));
+  });
+
+  it('should set up a new event from the header button, and return focus to the title on cancel', async () => {
+    const el: ZnCalendar = await fixture(html`
+      <zn-calendar view="day" date="2026-12-16" value=${value}></zn-calendar>`);
+    const button = () => el.shadowRoot!.querySelector('.calendar__new')?.shadowRoot!.querySelector<HTMLElement>('button');
+
+    button()!.click();
+    await el.updateComplete;
+    expect(popupFields(el)).to.deep.equal(['', '2026-12-16T09:00', '2026-12-16T10:00']);
+
+    await clickPopupButton(el, 'Cancel');
+    await aTimeout(0);
+    expect(popup(el)).to.equal(null);
+    expect(el.shadowRoot!.activeElement!.classList.contains('calendar__title')).to.be.true;
+
+    el.view = 'month';
+    await el.updateComplete;
+    button()!.click();
+    await el.updateComplete;
+    expect(popupFields(el)).to.deep.equal(['', '2026-12-16', '2026-12-16']);
+
+    el.readonly = true;
+    await el.updateComplete;
+    expect(button()).to.equal(undefined);
+  });
+
+  it('should close the popup when focus leaves the calendar', async () => {
+    const wrapper = await fixture(html`
+      <div>
+        <zn-calendar view="day" date="2026-12-16" value=${value}></zn-calendar>
+        <button>Outside</button>
+      </div>`);
+    const el = wrapper.querySelector<ZnCalendar>('zn-calendar')!;
+    const grid = view(el, 'zn-calendar-time-grid') as HTMLElement & { updateComplete: Promise<boolean> };
+    await grid.updateComplete;
+
+    grid.shadowRoot!.querySelector<HTMLElement>('.block')!.click();
+    await el.updateComplete;
+    await aTimeout(50);
+    expect(popup(el)).to.not.equal(null);
+
+    wrapper.querySelector('button')!.focus();
+    await el.updateComplete;
+    expect(popup(el)).to.equal(null);
   });
 
   it('should remove an event by id', async () => {

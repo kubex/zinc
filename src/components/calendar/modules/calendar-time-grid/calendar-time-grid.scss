@@ -105,8 +105,6 @@
   flex: 1;
   max-height: var(--calendar-max-height, 600px);
   overflow: auto;
-  // Room for the selected block's outer ring at the window's start and end.
-  padding-block: 4px;
 }
 
 .grid__body {
@@ -143,21 +141,10 @@
 }
 
 .grid__column {
-  --edge-start: 0px;
-  --edge-end: 0px;
-
   position: relative;
   border-left: 1px solid rgb(var(--zn-border-color));
 }
 
-// Room for the selected block's outer ring, which the scroller and the sticky hours would otherwise cover.
-.grid__column:first-child {
-  --edge-start: 4px;
-}
-
-.grid__column:last-child {
-  --edge-end: 4px;
-}
 
 .grid__column--today {
   background: rgba(var(--zn-primary), 0.04);
@@ -193,9 +180,8 @@
 
 .block--selected {
   z-index: 1001;
-  box-shadow: inset 0 0 0 1px var(--event-color, rgb(var(--zn-primary))),
-  0 0 0 2px rgb(var(--zn-panel, 255 255 255)),
-  0 0 0 4px var(--event-color, rgb(var(--zn-primary)));
+  // Matches the month view's selected chip.
+  box-shadow: inset 0 0 0 2px var(--event-color, rgb(var(--zn-primary)));
 }
 
 .block--dragging {

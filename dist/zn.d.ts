@@ -2059,8 +2059,10 @@ declare module "internal/drag" {
     export interface PointerDragHandlers<T> {
         /** The element pressed on, copied to follow the pointer. Null declines the drag. */
         row: (source: T) => HTMLElement | null;
-        /** The element that follows the pointer instead of a copy of the row. */
-        ghost?: (source: T) => HTMLElement | undefined;
+        /** The element that follows the pointer instead of a copy of the row, or null for none. */
+        ghost?: (source: T) => HTMLElement | null | undefined;
+        /** The cursor shown over the page while dragging. Defaults to a closed hand. */
+        cursor?: (source: T) => string;
         /** The element whose nearest scroller scrolls while the pointer sits near its edge. */
         scrollArea?: () => Element | null;
         start?: (source: T) => void;
@@ -2074,6 +2076,7 @@ declare module "internal/drag" {
      */
     export class PointerDrag<T> {
         isDragging: boolean;
+        private cancelled;
         point: Point;
         private press;
         private ghost;
@@ -2097,6 +2100,7 @@ declare module "internal/drag" {
         private cancel;
         private onKeyDown;
         private begin;
+        private makeGhost;
         private placeGhost;
         private autoScroll;
         private finish;
@@ -3842,6 +3846,8 @@ declare module "components/datepicker/datepicker.component" {
          * AA — day period upper case
          */
         timeFormat?: string;
+        /** The minutes the time selector moves by. */
+        minutesStep: number;
         /**
          * Overrides where the calendar popup is mounted. By default it renders at the document level
          * (or inside the containing dialog/popover) so it can't be clipped by ancestor shadow roots
@@ -3894,6 +3900,8 @@ declare module "components/datepicker/datepicker.component" {
         private handleIconClick;
         private handleBlur;
         private parseDate;
+        /** Sets a time such as `09:30`, `9:30 pm` or `21:30` on the date, or null when it isn't one. */
+        private withTime;
         private parseDateString;
         private isDateInRange;
         private clearInvalidDate;
@@ -10520,17 +10528,24 @@ declare module "components/item/index" {
 declare module "components/color-select/color-select.component" {
     import { type CSSResultGroup } from 'lit';
     import ZincElement from "internal/zinc-element";
+    import ZnColorPicker from "components/color-picker/index";
+    import ZnDropdown from "components/dropdown/index";
+    import ZnIcon from "components/icon/index";
     import ZnOption from "components/option/index";
     import ZnSelect from "components/select/index";
     import type { ZincFormControl } from "internal/zinc-element";
     /**
-     * @summary A simple color picker. The dropdown lists color swatches with names; the closed control shows only the selected color's swatch.
+     * @summary A simple color picker. The dropdown lists color swatches with names, or with `custom` a full colour picker;
+     * the closed control shows only the selected color's swatch.
      * @documentation https://zinc.style/components/color-select
      * @status experimental
      * @since 1.0
      *
-     * @dependency zn-select
+     * @dependency zn-color-picker
+     * @dependency zn-dropdown
+     * @dependency zn-icon
      * @dependency zn-option
+     * @dependency zn-select
      *
      * @event zn-input - Emitted when the selected color changes.
      * @event zn-clear - Emitted when the clear button is activated.
@@ -10543,14 +10558,21 @@ declare module "components/color-select/color-select.component" {
     export default class ZnColorSelect extends ZincElement implements ZincFormControl {
         static styles: CSSResultGroup;
         static dependencies: {
-            'zn-select': typeof ZnSelect;
+            'zn-color-picker': typeof ZnColorPicker;
+            'zn-dropdown': typeof ZnDropdown;
+            'zn-icon': typeof ZnIcon;
             'zn-option': typeof ZnOption;
+            'zn-select': typeof ZnSelect;
         };
         select: ZnSelect;
         /** The name of the select. Used for form submission. */
         name: string;
-        /** The selected color (lowercase name, e.g. "red"). Used for form submission. */
+        /** The selected color: a lowercase name such as "red", or with `custom` a `#RRGGBB` colour. Used for form submission. */
         value: string;
+        /** Picks any colour from a colour picker instead of the named list. */
+        custom: boolean;
+        /** With `custom`, the text shown while no colour is set. */
+        placeholder: string;
         /** The select's label. */
         label: string;
         /** The select's help text. */
@@ -10562,6 +10584,8 @@ declare module "components/color-select/color-select.component" {
         /** Shows a clear button when a color is selected. */
         clearable: boolean;
         private readonly formControlController;
+        private customValidity;
+        private pickFormat;
         get validity(): ValidityState;
         get validationMessage(): string;
         checkValidity(): boolean;
@@ -10571,6 +10595,10 @@ declare module "components/color-select/color-select.component" {
         handleValueChange(): void;
         private handleInput;
         private handleClear;
+        private handlePick;
+        private handleCustomKeyDown;
+        private handleCustomClear;
+        private renderCustom;
         protected render(): import("lit-html").TemplateResult<1>;
     }
 }
@@ -15034,6 +15062,8 @@ declare module "components/schedule-builder/schedule" {
     /** A length of time as hours and minutes, such as `7h 30m` or `4h`. */
     export function formatDuration(minutes: number): string;
     export function formatMinutes(minutes: number): string;
+    /** Minutes past midnight as a clock time: `09:30` in 24 hour, `9:30am` (or `9am` on the hour) in 12. */
+    export function formatClock(minutes: number, format: '12' | '24'): string;
     /** Sorts, drops zero-length/invalid periods and merges overlapping or touching ones. */
     export function normaliseRanges(ranges: ScheduleRange[]): ScheduleRange[];
     /** Accepts `{start, end}` objects as well as the `"08:00-18:00"` shorthand. */
@@ -15119,8 +15149,8 @@ declare module "components/schedule-timeline/timeline" {
 declare module "components/schedule-builder/schedule-builder.component" {
     import { type CSSResultGroup, type TemplateResult } from 'lit';
     import ZincElement from "internal/zinc-element";
-    import ZnIcon from "components/icon/index";
     import ZnDropdown from "components/dropdown/index";
+    import ZnIcon from "components/icon/index";
     import ZnInput from "components/input/index";
     import ZnMenu from "components/menu/index";
     import ZnMenuItem from "components/menu-item/index";
@@ -15362,6 +15392,7 @@ declare module "components/schedule-builder/schedule-builder.component" {
         private _focusRangeChip;
         private _handleRemoveRange;
         private _handleRangeEdit;
+        private _commitRangeEdit;
         private _handleEditorKeyDown;
         private _handleEditorFocusOut;
         private _renderToolbar;
@@ -15448,7 +15479,6 @@ declare module "components/schedule-timeline/schedule-timeline.component" {
         disconnectedCallback(): void;
         private get _displayZone();
         private get _window();
-        private _formatTime;
         render(): import("lit-html").TemplateResult<1>;
     }
 }
@@ -15459,6 +15489,609 @@ declare module "components/schedule-timeline/index" {
     global {
         interface HTMLElementTagNameMap {
             'zn-schedule-timeline': ZnScheduleTimeline;
+        }
+    }
+}
+declare module "components/calendar/calendar" {
+    /** Pure calendar model shared by zn-calendar and its view modules. */
+    import { type ScheduleDay } from "components/schedule-builder/schedule";
+    export type CalendarView = 'month' | 'week' | 'day';
+    export const CALENDAR_VIEWS: CalendarView[];
+    export interface CalendarEvent {
+        id: string;
+        title: string;
+        /** `YYYY-MM-DDTHH:MM` in the value's timezone, an ISO time with an offset, or `YYYY-MM-DD` when all-day. */
+        start: string;
+        /** Exclusive: an all-day event on the 3rd ends on the 4th. */
+        end: string;
+        allDay?: boolean;
+        /** A zinc colour name such as `primary` or `violet`, or any CSS colour. */
+        color?: string;
+        /** Can't be moved or resized, though it can still be selected. */
+        readonly?: boolean;
+    }
+    export interface CalendarValue {
+        timezone?: string;
+        events: CalendarEvent[];
+    }
+    /** A date as whole days since 1970-01-01, so date maths is integer arithmetic that DST can't skew. */
+    export type DayNumber = number;
+    /** An event placed in the display timezone. `start`/`end` are wall-clock minutes since 1970-01-01. */
+    export interface PlacedEvent {
+        event: CalendarEvent;
+        index: number;
+        start: number;
+        end: number;
+        allDay: boolean;
+    }
+    /** The part of a timed event that falls on one day, in minutes past that day's midnight. */
+    export interface DaySegment {
+        placed: PlacedEvent;
+        start: number;
+        end: number;
+    }
+    export function toDay(value: string): DayNumber | null;
+    export function formatDay(day: DayNumber): string;
+    /** A day as a UTC-midnight `Date`, for `Intl` formatting with `timeZone: 'UTC'`. */
+    export function dayDate(day: DayNumber): Date;
+    export function weekdayOf(day: DayNumber): ScheduleDay;
+    export function startOfWeek(day: DayNumber, weekStart: ScheduleDay): DayNumber;
+    export function startOfMonth(day: DayNumber): DayNumber;
+    export function addMonths(day: DayNumber, months: number): DayNumber;
+    /** The six full weeks a month view shows, starting on `weekStart`. */
+    export function monthGrid(day: DayNumber, weekStart: ScheduleDay): DayNumber[];
+    /** The days a view covers. */
+    export function viewDays(view: CalendarView, day: DayNumber, weekStart: ScheduleDay): DayNumber[];
+    /** Minutes east of UTC; the viewer's own offset when `zone` is empty. */
+    export function zoneOffset(zone: string, epoch: number): number;
+    /** The wall-clock minute it is now in `zone`. */
+    export function nowWall(zone: string, now?: number): number;
+    /** Converts a wall-clock minute from one zone to another. */
+    export function convertWall(wall: number, from: string, to: string): number;
+    /** A `YYYY-MM-DDTHH:MM` wall time as minutes since 1970-01-01, or null. */
+    export function parseWall(value: string): number | null;
+    export function formatWall(wall: number): string;
+    /** Places every readable event in the display zone. `source` is the zone naive times are written in. */
+    export function placeEvents(events: CalendarEvent[], source: string, display: string): PlacedEvent[];
+    /** Whether an event is drawn as a bar across its days: all-day ones, and timed ones a day or longer. */
+    export function onBar(event: Pick<PlacedEvent, 'start' | 'end' | 'allDay'>): boolean;
+    /** Events touching `day`: all-day ones whole, timed ones cut to that day. */
+    export function eventsOnDay(placed: PlacedEvent[], day: DayNumber): {
+        allDay: PlacedEvent[];
+        timed: DaySegment[];
+    };
+    /** An event on a bar (see `onBar`) drawn across the days it covers in a run of days, such as a week. */
+    export interface DayBar {
+        placed: PlacedEvent;
+        /** The first day's position in the run, and how many days the bar covers. */
+        column: number;
+        span: number;
+        /** The row it keeps on every day it covers. */
+        slot: number;
+        /** Whether it carries on before or after the run. */
+        before: boolean;
+        after: boolean;
+    }
+    /**
+     * Lays bar events out across consecutive `days`, each in the first row free on all of
+     * its days, so a bar never breaks between days.
+     */
+    export function layoutDayBars(placed: PlacedEvent[], days: DayNumber[]): DayBar[];
+    /**
+     * Where a range not yet saved goes as a bar across `days`: over the days it touches, in the first row
+     * that `taken` leaves free on all of them. Null when it misses the days.
+     */
+    export function freeBar(range: {
+        start: number;
+        end: number;
+    }, days: DayNumber[], taken: Pick<DayBar, 'column' | 'span' | 'slot'>[]): {
+        column: number;
+        span: number;
+        slot: number;
+        before: boolean;
+        after: boolean;
+    } | null;
+    interface LaneEntry<T> {
+        item: T;
+        lane: number;
+        lanes: number;
+        cluster: number;
+    }
+    export interface ColumnEntry<T> {
+        item: T;
+        /** Fractions of the column's width. */
+        left: number;
+        width: number;
+    }
+    /** The items of one overlapping cluster that didn't fit, from the earliest start among them. */
+    export interface ColumnMore<T> {
+        items: T[];
+        start: number;
+    }
+    /**
+     * Lays overlapping items out side by side in equal lanes, each widening into the lanes to its right
+     * that are free for its whole time, so nothing is covered. Lanes past `maxLanes` fold into a `more`
+     * entry per overlapping cluster, and the lanes kept share the whole width.
+     */
+    export function layoutColumns<T extends {
+        start: number;
+        end: number;
+    }>(items: T[], maxLanes: number): {
+        shown: ColumnEntry<T>[];
+        more: ColumnMore<T>[];
+    };
+    /**
+     * Packs overlapping items side by side: each gets the first free lane, and every item in an
+     * overlapping cluster shares that cluster's lane count so their widths match.
+     */
+    export function layoutLanes<T extends {
+        start: number;
+        end: number;
+    }>(items: T[]): LaneEntry<T>[];
+    /** The events with one swapped for its drag preview. */
+    export function withPreview(events: PlacedEvent[], preview: {
+        start: number;
+        end: number;
+        index: number | null;
+    } | null): PlacedEvent[];
+    export function snap(minute: number, step: number): number;
+    /** Accepts a JSON string, a `CalendarValue` or a bare array of events. Returns null when unreadable. */
+    export function parseCalendar(input: unknown): CalendarValue | null;
+}
+declare module "components/calendar/modules/calendar-drag" {
+    import { type PlacedEvent } from "components/calendar/calendar";
+    import type { Point } from "internal/drag";
+    /**
+     * What a view module reports to zn-calendar. Times are wall-clock minutes in the display zone, and
+     * `anchor` is where the calendar's event popup points.
+     */
+    export interface CalendarModuleEvents {
+        'calendar-select': {
+            index: number;
+            anchor: DOMRect;
+        };
+        'calendar-delete': {
+            index: number;
+        };
+        'calendar-open-day': {
+            day: number;
+        };
+        /** `click` is set for a plain click rather than a drag. */
+        'calendar-create': {
+            start: number;
+            end: number;
+            allDay: boolean;
+            anchor: DOMRect;
+            click: boolean;
+        };
+        'calendar-update': {
+            index: number;
+            start: number;
+            end: number;
+            allDay: boolean;
+        };
+    }
+    export function fire<K extends keyof CalendarModuleEvents>(target: HTMLElement, name: K, detail: CalendarModuleEvents[K]): void;
+    /** Fires `calendar-select` anchored to the clicked event. */
+    export function selectOnClick(target: HTMLElement, index: number): (event: Event) => void;
+    /** A point on screen as a rect for the popup to point at. */
+    export function pointRect({ x, y }: Point): DOMRect;
+    /** Where a pointer or mouse event happened. */
+    export function pointOf(event: MouseEvent): Point;
+    /** Delete or Backspace on an editable event asks the calendar to remove it. */
+    export function deleteKey(target: HTMLElement, editable: boolean, index: number, readonly?: boolean): (event: KeyboardEvent) => void;
+    /** The event's colour: a zinc colour name such as `violet`, any CSS colour, or the calendar's default. */
+    export function eventColor(color?: string): {
+        '--event-color': string;
+    };
+    /** A timed bar's start and end with their weekdays, such as `Tue 10:00 → Thu 13:45`. */
+    export function barTime(placed: Pick<PlacedEvent, 'start' | 'end'>, format: (minute: number) => string, lang: string): string;
+    /** An event's own times of day, as `22:00 – 02:00` on every day an overnight event touches. */
+    export function clockRange(start: number, end: number, format: (minute: number) => string): string;
+}
+declare module "components/calendar/modules/calendar-month/calendar-month.component" {
+    import { type CSSResultGroup } from 'lit';
+    import { type DayNumber, type PlacedEvent } from "components/calendar/calendar";
+    import ZincElement from "internal/zinc-element";
+    /**
+     * @summary The month view of `zn-calendar`: six weeks of days with each day's events as chips.
+     * @documentation https://zinc.style/components/calendar
+     * @status experimental
+     * @since 2.0
+     */
+    export default class ZnCalendarMonth extends ZincElement {
+        static styles: CSSResultGroup;
+        /** The 42 days drawn, from `monthGrid`. */
+        days: DayNumber[];
+        /** A day in the month being shown; days outside it are dimmed. */
+        anchor: DayNumber;
+        today: DayNumber;
+        events: PlacedEvent[];
+        editable: boolean;
+        format: (minute: number) => string;
+        /** Chips shown per day before the rest fold into "+N more". */
+        maxEvents: number;
+        /** Whether a date can open its day view. Without one, every chip shows and dates aren't buttons. */
+        openDay: boolean;
+        /** The index of the event whose popup is open. */
+        selected: number | null;
+        /** The range of a new event being set up in the popup, drawn where it will go. */
+        pending: {
+            start: number;
+            end: number;
+            allDay: boolean;
+        } | null;
+        private body;
+        private _preview;
+        private readonly localize;
+        private _drag;
+        /** Week bottoms from the body's top, measured when a drag starts. */
+        private _weekBottoms;
+        private readonly drag;
+        /** Draws the preview for the pointer at this point. */
+        private _track;
+        disconnectedCallback(): void;
+        private _dayAt;
+        private _handlePointerDown;
+        /** A click on an empty part of a day adds an all-day event on it. */
+        private _handleClick;
+        /** A chip for an event on one day, in its row of the week. */
+        private _renderChip;
+        /** An all-day event as one bar across its days of the week. */
+        private _renderBar;
+        /**
+         * One week: all-day events as bars that keep their row across days, timed events in each day's free
+         * rows, and what doesn't fit counted in a day's "+N more".
+         */
+        private _renderWeek;
+        render(): import("lit-html").TemplateResult<1>;
+    }
+}
+declare module "components/calendar/modules/calendar-month/index" {
+    import ZnCalendarMonth from "components/calendar/modules/calendar-month/calendar-month.component";
+    export * from "components/calendar/modules/calendar-month/calendar-month.component";
+    export default ZnCalendarMonth;
+    global {
+        interface HTMLElementTagNameMap {
+            'zn-calendar-month': ZnCalendarMonth;
+        }
+    }
+}
+declare module "components/calendar/modules/calendar-time-grid/calendar-time-grid.component" {
+    import { type DayNumber, type PlacedEvent } from "components/calendar/calendar";
+    import { type CSSResultGroup } from 'lit';
+    import ZincElement from "internal/zinc-element";
+    import ZnPopup from "components/popup/index";
+    import type { TimelineWindow } from "components/schedule-timeline/timeline";
+    /**
+     * @summary The week and day views of `zn-calendar`: a column of hours per day, with timed events
+     * placed by their start and end and all-day events in a row above.
+     * @documentation https://zinc.style/components/calendar
+     * @status experimental
+     * @since 2.0
+     */
+    export default class ZnCalendarTimeGrid extends ZincElement {
+        static styles: CSSResultGroup;
+        static dependencies: {
+            'zn-popup': typeof ZnPopup;
+        };
+        days: DayNumber[];
+        today: DayNumber;
+        events: PlacedEvent[];
+        editable: boolean;
+        format: (minute: number) => string;
+        /** The minutes of the day drawn, `[start, end)`. */
+        window: TimelineWindow;
+        /** Drags snap to this many minutes. */
+        step: number;
+        /** The wall-clock minute of now in the display zone, or null to hide the line. */
+        now: number | null;
+        /** Whether the day headings open their day view. */
+        openDay: boolean;
+        /** The index of the event whose popup is open. */
+        selected: number | null;
+        /** The range of a new event being set up in the popup, drawn where it will go. */
+        pending: {
+            start: number;
+            end: number;
+            allDay: boolean;
+        } | null;
+        private columns;
+        private scroller;
+        private _preview;
+        /** Where an all-day bar being dragged would land. */
+        private _barPreview;
+        private readonly localize;
+        private _columnsWidth;
+        /** The "+N" pill whose list of hidden events is open, keyed by its day and start. */
+        private _more;
+        private _revealMore;
+        /** The start of the empty cell under the pointer, which a click would add an event at. */
+        private _hover;
+        private _drag;
+        private readonly _resizeObserver;
+        private readonly drag;
+        private _barDrag;
+        private readonly barDrag;
+        private _trackBar;
+        private _handleBarPointerDown;
+        /** Draws the preview for the pointer at this point. */
+        private _track;
+        disconnectedCallback(): void;
+        willUpdate(changed: Map<string, unknown>): void;
+        updated(): void;
+        private _syncScroll;
+        firstUpdated(): void;
+        /** The wall-clock minute under the pointer. */
+        private _wallAt;
+        private _handlePointerDown;
+        /** A click on empty time adds an hour-long event there. */
+        private _handleClick;
+        /** The cell a click picks: at least half an hour, in whole snap steps, so it can be aimed at. */
+        private get _slot();
+        /** The free part of the cell under the point, trimmed by events that end or start inside it. */
+        private _cellAt;
+        private _handleHover;
+        private _position;
+        /** The event being dragged, drawn full width at its preview times over the untouched layout. */
+        private _renderDragGhost;
+        /** Where a new event will go, with its times. */
+        private _renderPreview;
+        /** A day's timed events in lanes, laid out from the stored times so others hold still while one is dragged. */
+        private _layout;
+        private _renderColumn;
+        render(): import("lit-html").TemplateResult<1>;
+        private _renderMorePill;
+        /** The hidden events of the open pill, listed beside it. */
+        private _renderMoreList;
+        private _toggleMore;
+        /** Closes the list, handing focus back to its pill when asked. */
+        private _closeMore;
+        private _handleMoreOutside;
+        private _handleMoreKeyDown;
+        private _handleMoreReposition;
+        /** Pressing a hidden event and dragging moves it, its start following the pointer. */
+        private _handleHiddenPointerDown;
+        private _selectHidden;
+        private _openMoreDay;
+    }
+}
+declare module "components/calendar/modules/calendar-time-grid/index" {
+    import ZnCalendarTimeGrid from "components/calendar/modules/calendar-time-grid/calendar-time-grid.component";
+    export * from "components/calendar/modules/calendar-time-grid/calendar-time-grid.component";
+    export default ZnCalendarTimeGrid;
+    global {
+        interface HTMLElementTagNameMap {
+            'zn-calendar-time-grid': ZnCalendarTimeGrid;
+        }
+    }
+}
+declare module "components/calendar/calendar.component" {
+    import { type CalendarEvent, type CalendarView } from "components/calendar/calendar";
+    import { type CSSResultGroup } from 'lit';
+    import { type ScheduleDay } from "components/schedule-builder/schedule";
+    import ZincElement from "internal/zinc-element";
+    import ZnButton from "components/button/index";
+    import ZnCalendarMonth from "components/calendar/modules/calendar-month/index";
+    import ZnCalendarTimeGrid from "components/calendar/modules/calendar-time-grid/index";
+    import ZnCheckbox from "components/checkbox/index";
+    import ZnConfirm from "components/confirm/index";
+    import ZnDatepicker from "components/datepicker/index";
+    import ZnIcon from "components/icon/index";
+    import ZnInput from "components/input/index";
+    import ZnPopup from "components/popup/index";
+    import ZnRadio from "components/radio/index";
+    import ZnRadioGroup from "components/radio-group/index";
+    import type { ZincFormControl } from "internal/zinc-element";
+    /**
+     * @summary An event calendar with month, week and day views. Clicking a time or an event opens a popup
+     * to add, edit or delete it, and events can be moved and resized by dragging. It posts its events as
+     * JSON with a form.
+     * @documentation https://zinc.style/components/calendar
+     * @status experimental
+     * @since 2.0
+     *
+     * @dependency zn-button
+     * @dependency zn-calendar-month
+     * @dependency zn-calendar-time-grid
+     * @dependency zn-checkbox
+     * @dependency zn-datepicker
+     * @dependency zn-icon
+     * @dependency zn-input
+     * @dependency zn-popup
+     * @dependency zn-radio
+     * @dependency zn-radio-group
+     *
+     * @slot event-field - Form controls, such as `zn-input` or `zn-select`, added to the event popup. Each
+     * edits the event property its `property` attribute names.
+     *
+     * @event zn-change - Emitted after an event is added, edited, moved, resized or deleted.
+     * @event {{ event: CalendarEvent }} zn-calendar-select - Emitted when an event is clicked, before its
+     * popup opens. Call `preventDefault()` to open your own editor instead.
+     * @event {{ start: string, end: string, allDay: boolean }} zn-calendar-create - Emitted when empty time
+     * is clicked or dragged across, before the new event popup opens. Call `preventDefault()` to add the
+     * event your own way instead.
+     * @event {{ event: CalendarEvent }} zn-calendar-delete - Emitted before an event is removed: once the
+     * confirmation from its popup's Delete button, or from Delete or Backspace on a focused event, is accepted,
+     * or straight away by `removeEvent()`. Call `preventDefault()` to keep it.
+     * @event {{ view: string, date: string, rangeStart: string, rangeEnd: string }} zn-calendar-navigate -
+     * Emitted when the view or the date shown changes. `rangeEnd` is exclusive.
+     *
+     * @csspart base - The component's base wrapper.
+     * @csspart header - The navigation bar.
+     * @csspart popup - The event popup.
+     *
+     * @cssproperty --calendar-event-color - The colour of events that don't set their own `color`.
+     * @cssproperty --calendar-max-height - The height the week and day views scroll within.
+     * @cssproperty --calendar-hour-height - The height of an hour in the week and day views.
+     * @cssproperty --calendar-month-row-height - The minimum height of a week in the month view.
+     * @cssproperty --calendar-day-min-width - The narrowest a day gets in the week and day views before they scroll
+     * sideways. Defaults to 88px.
+     */
+    export default class ZnCalendar extends ZincElement implements ZincFormControl {
+        static styles: CSSResultGroup;
+        static formAssociated: boolean;
+        static dependencies: {
+            'zn-button': typeof ZnButton;
+            'zn-calendar-month': typeof ZnCalendarMonth;
+            'zn-calendar-time-grid': typeof ZnCalendarTimeGrid;
+            'zn-checkbox': typeof ZnCheckbox;
+            'zn-confirm': typeof ZnConfirm;
+            'zn-datepicker': typeof ZnDatepicker;
+            'zn-icon': typeof ZnIcon;
+            'zn-input': typeof ZnInput;
+            'zn-popup': typeof ZnPopup;
+            'zn-radio': typeof ZnRadio;
+            'zn-radio-group': typeof ZnRadioGroup;
+        };
+        private readonly formControlController;
+        private readonly localize;
+        private readonly internals;
+        /** The name of the form control, submitted as a name/value pair with form data. */
+        name: string;
+        /** The events as JSON: `{"timezone": "...", "events": [...]}` or a bare array of events. */
+        value: string;
+        /** The default value, used when resetting the containing form. */
+        defaultValue: string;
+        /** The view shown. Falls back to the first of `views` when that list leaves it out. */
+        view: CalendarView;
+        /**
+         * The views offered, in the order the switch shows them, such as `month` alone or `week day`. The
+         * switch hides when there is only one, and dates open their day only when `day` is offered.
+         */
+        views: CalendarView[];
+        /** The date (`YYYY-MM-DD`) the view is opened on. Defaults to today. */
+        date: string;
+        /** The weekday the week starts on. */
+        weekStart: ScheduleDay;
+        /** Displays times as 12 or 24 hour. */
+        timeFormat: '12' | '24';
+        /** The first hour drawn in the week and day views. */
+        startHour: number;
+        /** The last hour drawn in the week and day views. */
+        endHour: number;
+        /** Drags snap to this many minutes. */
+        snapMinutes: number;
+        /**
+         * The IANA timezone events are shown in, or `auto` for the viewer's own. Defaults to the value's
+         * `timezone`, and to the viewer's own when the value has none.
+         */
+        displayTimezone: string;
+        /** Marks the current time in the week and day views. */
+        showNow: boolean;
+        /** Hides the month/week/day switch. */
+        noToggle: boolean;
+        /** Shows events without letting them be added, edited, moved or resized. Clicking one shows its details. */
+        readonly: boolean;
+        disabled: boolean;
+        /** Invalid until there is at least one event. */
+        required: boolean;
+        /** The id of the form to associate with, when the control sits outside of it. */
+        form: string;
+        private _draft;
+        private _deleting;
+        private _value;
+        private _clock;
+        private _popupRect;
+        private readonly _popupAnchor;
+        private _dismissing;
+        private _revealPopup;
+        constructor();
+        /** The events as plain objects. Assigning replaces them and keeps the value's timezone. */
+        get events(): CalendarEvent[];
+        set events(events: CalendarEvent[]);
+        /** The dates the current view covers, as `YYYY-MM-DD` with an exclusive end. */
+        get visibleRange(): {
+            start: string;
+            end: string;
+        };
+        /** Removes the event with this id. Returns false when there is none, or a `zn-calendar-delete` listener kept it. */
+        removeEvent(id: string): boolean;
+        get validity(): ValidityState;
+        get validationMessage(): string;
+        checkValidity(): boolean;
+        getForm(): HTMLFormElement | null;
+        reportValidity(): boolean;
+        setCustomValidity(message: string): void;
+        formResetCallback(): void;
+        formStateRestoreCallback(restoredValue: string): void;
+        private _customValidity;
+        handleValueChange(): void;
+        handleValidationStateChange(): void;
+        handleShowNowChange(): void;
+        connectedCallback(): void;
+        disconnectedCallback(): void;
+        private _syncFormValue;
+        private get _sourceZone();
+        private get _displayZone();
+        private get _today();
+        private get _anchor();
+        private get _window();
+        private get _editable();
+        private get _views();
+        private get _view();
+        private _navigate;
+        private _step;
+        private _handleViewChange;
+        /** A wall-clock minute in the display zone, written as the value stores it. */
+        private _write;
+        private _commit;
+        private _handleSelect;
+        private _handleCreate;
+        /** Wall-clock minutes as the popup's field values. */
+        private _draftTimes;
+        /** The draft's times as wall-clock minutes, or null when they don't make a forward range. */
+        private _draftRange;
+        /** Controls in the `event-field` slot. `property` keys them, as a `name` would post them with the calendar's form. */
+        private get _fieldControls();
+        private _fillFields;
+        /** Custom field values as people read them, for the read-only popup. */
+        private _describeFields;
+        private _openPopup;
+        private get _viewModule();
+        /**
+         * The new event's placeholder or the selected event, so the popup sits beside it rather than over it. One
+         * spread over several days is anchored by its last day, trimmed to the hours in view.
+         */
+        private _anchorRect;
+        private _handlePopupReposition;
+        /** Closes the popup, handing keyboard focus back to the event at `returnTo`. */
+        private _closePopup;
+        private _focusEvent;
+        private _handleDocumentPointerDown;
+        private _updateDraft;
+        private _toggleAllDay;
+        /** The popup's fields as event properties, or null while its times don't make a range. */
+        private _draftFields;
+        private _saveDraft;
+        private _deleteDraft;
+        private _askRemove;
+        private _confirmRemove;
+        private _handlePopupKeyDown;
+        private _handlePopupEnter;
+        private _handleUpdate;
+        private _remove;
+        private _handleDelete;
+        private _handleOpenDay;
+        private _title;
+        private _renderView;
+        private _renderPopup;
+        /** A date picker for one end of the draft, with a time unless the event is all day. */
+        private _renderWhen;
+        /** Writes the picker's `dd/MM/yyyy`, and its time when there is one, into one end of the draft. */
+        private _setWhen;
+        /** The draft's dates and times written out, for the read-only popup. */
+        private _describeDraft;
+        render(): import("lit-html").TemplateResult<1>;
+    }
+}
+declare module "components/calendar/index" {
+    import ZnCalendar from "components/calendar/calendar.component";
+    export * from "components/calendar/calendar.component";
+    export default ZnCalendar;
+    global {
+        interface HTMLElementTagNameMap {
+            'zn-calendar': ZnCalendar;
         }
     }
 }
@@ -16542,6 +17175,54 @@ declare module "events/zn-move" {
         }
     }
 }
+declare module "events/zn-calendar-select" {
+    import type { CalendarEvent } from "components/calendar/calendar";
+    export type ZnCalendarSelectEvent = CustomEvent<{
+        event: CalendarEvent;
+    }>;
+    global {
+        interface GlobalEventHandlersEventMap {
+            'zn-calendar-select': ZnCalendarSelectEvent;
+        }
+    }
+}
+declare module "events/zn-calendar-create" {
+    export type ZnCalendarCreateEvent = CustomEvent<{
+        start: string;
+        end: string;
+        allDay: boolean;
+    }>;
+    global {
+        interface GlobalEventHandlersEventMap {
+            'zn-calendar-create': ZnCalendarCreateEvent;
+        }
+    }
+}
+declare module "events/zn-calendar-navigate" {
+    import type { CalendarView } from "components/calendar/calendar";
+    export type ZnCalendarNavigateEvent = CustomEvent<{
+        view: CalendarView;
+        date: string;
+        rangeStart: string;
+        rangeEnd: string;
+    }>;
+    global {
+        interface GlobalEventHandlersEventMap {
+            'zn-calendar-navigate': ZnCalendarNavigateEvent;
+        }
+    }
+}
+declare module "events/zn-calendar-delete" {
+    import type { CalendarEvent } from "components/calendar/calendar";
+    export type ZnCalendarDeleteEvent = CustomEvent<{
+        event: CalendarEvent;
+    }>;
+    global {
+        interface GlobalEventHandlersEventMap {
+            'zn-calendar-delete': ZnCalendarDeleteEvent;
+        }
+    }
+}
 declare module "events/events" {
     export type { ZnAfterHideEvent } from "events/zn-after-hide";
     export type { ZnAfterShowEvent } from "events/zn-after-show";
@@ -16571,6 +17252,10 @@ declare module "events/events" {
     export type { ZnChartClickEvent } from "events/zn-chart-click";
     export type { ZnChartZoomEvent } from "events/zn-chart-zoom";
     export type { ZnMoveEvent } from "events/zn-move";
+    export type { ZnCalendarSelectEvent } from "events/zn-calendar-select";
+    export type { ZnCalendarCreateEvent } from "events/zn-calendar-create";
+    export type { ZnCalendarNavigateEvent } from "events/zn-calendar-navigate";
+    export type { ZnCalendarDeleteEvent } from "events/zn-calendar-delete";
 }
 declare module "zinc" {
     export { default as Button } from "components/button/index";
@@ -16703,6 +17388,7 @@ declare module "zinc" {
     export { default as SlashItem } from "components/slash-item/index";
     export { default as ScheduleBuilder } from "components/schedule-builder/index";
     export { default as ScheduleTimeline } from "components/schedule-timeline/index";
+    export { default as Calendar } from "components/calendar/index";
     export { default as Thumbnail } from "components/thumbnail/index";
     export { default as ThumbnailGroup } from "components/thumbnail-group/index";
     export { default as Background } from "components/background/index";

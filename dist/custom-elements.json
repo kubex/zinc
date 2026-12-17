@@ -58,6 +58,48 @@
     },
     {
       "kind": "javascript-module",
+      "path": "components/action-bar/action-bar.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ZnActionBar",
+          "members": [
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            }
+          ],
+          "superclass": {
+            "name": "ZincElement",
+            "module": "/src/internal/zinc-element"
+          },
+          "summary": "Action bars put menus on the left and action buttons on the right.",
+          "tagNameWithoutPrefix": "action-bar",
+          "tagName": "zn-action-bar",
+          "customElement": true,
+          "jsDoc": "/**\n * @summary Action bars put menus on the left and action buttons on the right.\n * @documentation https://zinc.style/components/action-bar\n * @status experimental\n * @since 1.0\n */",
+          "documentation": "https://zinc.style/components/action-bar",
+          "status": "experimental",
+          "since": "1.0"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "ZnActionBar",
+            "module": "components/action-bar/action-bar.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "components/alert/alert.js",
       "declarations": [
         {
@@ -242,48 +284,6 @@
           "declaration": {
             "name": "ZnAlert",
             "module": "components/alert/alert.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "components/action-bar/action-bar.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "",
-          "name": "ZnActionBar",
-          "members": [
-            {
-              "kind": "field",
-              "name": "localize",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new LocalizeController(this)"
-            }
-          ],
-          "superclass": {
-            "name": "ZincElement",
-            "module": "/src/internal/zinc-element"
-          },
-          "summary": "Action bars put menus on the left and action buttons on the right.",
-          "tagNameWithoutPrefix": "action-bar",
-          "tagName": "zn-action-bar",
-          "customElement": true,
-          "jsDoc": "/**\n * @summary Action bars put menus on the left and action buttons on the right.\n * @documentation https://zinc.style/components/action-bar\n * @status experimental\n * @since 1.0\n */",
-          "documentation": "https://zinc.style/components/action-bar",
-          "status": "experimental",
-          "since": "1.0"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "ZnActionBar",
-            "module": "components/action-bar/action-bar.js"
           }
         }
       ]
@@ -3672,6 +3672,1317 @@
           "declaration": {
             "name": "ZnButtonMenu",
             "module": "components/button-menu/button-menu.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/calendar/calendar.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ZnCalendar",
+          "cssProperties": [
+            {
+              "description": "The colour of events that don't set their own `color`.",
+              "name": "--calendar-event-color"
+            },
+            {
+              "description": "The height the week and day views scroll within.",
+              "name": "--calendar-max-height"
+            },
+            {
+              "description": "The height of an hour in the week and day views.",
+              "name": "--calendar-hour-height"
+            },
+            {
+              "description": "The minimum height of a week in the month view.",
+              "name": "--calendar-month-row-height"
+            },
+            {
+              "description": "The narrowest a day gets in the week and day views before they scroll sideways. Defaults to 88px.",
+              "name": "--calendar-day-min-width"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The component's base wrapper.",
+              "name": "base"
+            },
+            {
+              "description": "The navigation bar.",
+              "name": "header"
+            },
+            {
+              "description": "The event popup.",
+              "name": "popup"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Form controls, such as `zn-input` or `zn-select`, added to the event popup. Each edits the event property its `property` attribute names.",
+              "name": "event-field"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "dependencies",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ 'zn-button': ZnButton, 'zn-calendar-month': ZnCalendarMonth, 'zn-calendar-time-grid': ZnCalendarTimeGrid, 'zn-checkbox': ZnCheckbox, 'zn-confirm': ZnConfirm, 'zn-datepicker': ZnDatepicker, 'zn-icon': ZnIcon, 'zn-input': ZnInput, 'zn-popup': ZnPopup, 'zn-radio': ZnRadio, 'zn-radio-group': ZnRadioGroup, }"
+            },
+            {
+              "kind": "field",
+              "name": "formControlController",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new FormControlController(this, { assumeInteractionOn: ['zn-change'], // ElementInternals posts the value; a name here would post it a second time. name: () => '' })"
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name of the form control, submitted as a name/value pair with form data.",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The events as JSON: `{\"timezone\": \"...\", \"events\": [...]}` or a bare array of events.",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The default value, used when resetting the containing form."
+            },
+            {
+              "kind": "field",
+              "name": "view",
+              "type": {
+                "text": "CalendarView"
+              },
+              "default": "'month'",
+              "description": "The view shown. Falls back to the first of `views` when that list leaves it out.",
+              "attribute": "view",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "views",
+              "type": {
+                "text": "CalendarView[]"
+              },
+              "default": "[...CALENDAR_VIEWS]",
+              "description": "The views offered, in the order the switch shows them, such as `month` alone or `week day`. The\nswitch hides when there is only one, and dates open their day only when `day` is offered.",
+              "attribute": "views"
+            },
+            {
+              "kind": "field",
+              "name": "date",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The date (`YYYY-MM-DD`) the view is opened on. Defaults to today.",
+              "attribute": "date",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "weekStart",
+              "type": {
+                "text": "ScheduleDay"
+              },
+              "default": "'mon'",
+              "description": "The weekday the week starts on.",
+              "attribute": "week-start"
+            },
+            {
+              "kind": "field",
+              "name": "timeFormat",
+              "type": {
+                "text": "'12' | '24'"
+              },
+              "default": "'24'",
+              "description": "Displays times as 12 or 24 hour.",
+              "attribute": "time-format"
+            },
+            {
+              "kind": "field",
+              "name": "startHour",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "The first hour drawn in the week and day views.",
+              "attribute": "start-hour"
+            },
+            {
+              "kind": "field",
+              "name": "endHour",
+              "type": {
+                "text": "number"
+              },
+              "default": "24",
+              "description": "The last hour drawn in the week and day views.",
+              "attribute": "end-hour"
+            },
+            {
+              "kind": "field",
+              "name": "snapMinutes",
+              "type": {
+                "text": "number"
+              },
+              "default": "15",
+              "description": "Drags snap to this many minutes.",
+              "attribute": "snap-minutes"
+            },
+            {
+              "kind": "field",
+              "name": "displayTimezone",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The IANA timezone events are shown in, or `auto` for the viewer's own. Defaults to the value's\n`timezone`, and to the viewer's own when the value has none.",
+              "attribute": "display-timezone"
+            },
+            {
+              "kind": "field",
+              "name": "showNow",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Marks the current time in the week and day views.",
+              "attribute": "show-now"
+            },
+            {
+              "kind": "field",
+              "name": "noToggle",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the month/week/day switch.",
+              "attribute": "no-toggle"
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows events without letting them be added, edited, moved or resized. Clicking one shows its details.",
+              "attribute": "readonly",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Invalid until there is at least one event.",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the form to associate with, when the control sits outside of it.",
+              "attribute": "form",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "_draft",
+              "type": {
+                "text": "EventDraft | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "_deleting",
+              "type": {
+                "text": "CalendarEvent | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "_value",
+              "type": {
+                "text": "CalendarValue"
+              },
+              "privacy": "private",
+              "default": "{events: []}"
+            },
+            {
+              "kind": "field",
+              "name": "_clock",
+              "type": {
+                "text": "ReturnType<typeof setInterval> | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "_popupRect",
+              "privacy": "private",
+              "default": "new DOMRect()"
+            },
+            {
+              "kind": "field",
+              "name": "_popupAnchor",
+              "type": {
+                "text": "VirtualElement"
+              },
+              "privacy": "private",
+              "readonly": true,
+              "default": "{getBoundingClientRect: () => this._anchorRect()}"
+            },
+            {
+              "kind": "field",
+              "name": "_dismissing",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "_revealPopup",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "events",
+              "type": {
+                "text": "CalendarEvent[]"
+              },
+              "description": "The events as plain objects. Assigning replaces them and keeps the value's timezone."
+            },
+            {
+              "kind": "field",
+              "name": "visibleRange",
+              "type": {
+                "text": "{ start: string; end: string }"
+              },
+              "description": "The dates the current view covers, as `YYYY-MM-DD` with an exclusive end.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "removeEvent",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "id",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Removes the event with this id. Returns false when there is none, or a `zn-calendar-delete` listener kept it."
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "getForm",
+              "return": {
+                "type": {
+                  "text": "HTMLFormElement | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback"
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "parameters": [
+                {
+                  "name": "restoredValue",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "_customValidity",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "method",
+              "name": "handleValueChange"
+            },
+            {
+              "kind": "method",
+              "name": "handleValidationStateChange"
+            },
+            {
+              "kind": "method",
+              "name": "handleShowNowChange"
+            },
+            {
+              "kind": "method",
+              "name": "_syncFormValue",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "_sourceZone",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "_displayZone",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "_today",
+              "type": {
+                "text": "DayNumber"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "_anchor",
+              "type": {
+                "text": "DayNumber"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "_window",
+              "type": {
+                "text": "TimelineWindow"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "_editable",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "_views",
+              "type": {
+                "text": "CalendarView[]"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "_view",
+              "type": {
+                "text": "CalendarView"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_navigate",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "view",
+                  "type": {
+                    "text": "CalendarView"
+                  }
+                },
+                {
+                  "name": "day",
+                  "type": {
+                    "text": "DayNumber"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_step",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "1 | -1"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_handleViewChange",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_write",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "wall",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "allDay",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "A wall-clock minute in the display zone, written as the value stores it."
+            },
+            {
+              "kind": "method",
+              "name": "_commit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "events",
+                  "type": {
+                    "text": "CalendarEvent[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_handleSelect",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "ModuleEvent<'calendar-select'>"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_handleCreate",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "ModuleEvent<'calendar-create'>"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_draftTimes",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Pick<EventDraft, 'allDay' | 'start' | 'end'>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "start",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "end",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "allDay",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Wall-clock minutes as the popup's field values."
+            },
+            {
+              "kind": "method",
+              "name": "_draftRange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{ start: number; end: number } | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "draft",
+                  "type": {
+                    "text": "EventDraft"
+                  }
+                }
+              ],
+              "description": "The draft's times as wall-clock minutes, or null when they don't make a forward range."
+            },
+            {
+              "kind": "field",
+              "name": "_fieldControls",
+              "type": {
+                "text": "FieldControl[]"
+              },
+              "privacy": "private",
+              "description": "Controls in the `event-field` slot. `property` keys them, as a `name` would post them with the calendar's form.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_fillFields",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "data",
+                  "type": {
+                    "text": "Record<string, unknown>"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_describeFields",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{ label: string; value: string }[]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "data",
+                  "type": {
+                    "text": "Record<string, unknown>"
+                  }
+                }
+              ],
+              "description": "Custom field values as people read them, for the read-only popup."
+            },
+            {
+              "kind": "method",
+              "name": "_openPopup",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "anchor",
+                  "type": {
+                    "text": "DOMRect"
+                  }
+                },
+                {
+                  "name": "draft",
+                  "type": {
+                    "text": "EventDraft"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "_viewModule",
+              "type": {
+                "text": "ZnCalendarMonth | ZnCalendarTimeGrid | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_anchorRect",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "DOMRect"
+                }
+              },
+              "description": "The new event's placeholder or the selected event, so the popup sits beside it rather than over it. One\nspread over several days is anchored by its last day, trimmed to the hours in view."
+            },
+            {
+              "kind": "method",
+              "name": "_handlePopupReposition",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "_closePopup",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "returnTo",
+                  "default": "null",
+                  "type": {
+                    "text": "number | null"
+                  }
+                }
+              ],
+              "description": "Closes the popup, handing keyboard focus back to the event at `returnTo`."
+            },
+            {
+              "kind": "method",
+              "name": "_focusEvent",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "_handleDocumentPointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "_updateDraft",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "patch",
+                  "type": {
+                    "text": "Partial<EventDraft>"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_toggleAllDay",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "allDay",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_draftFields",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Omit<CalendarEvent, 'id'> | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "draft",
+                  "type": {
+                    "text": "EventDraft"
+                  }
+                }
+              ],
+              "description": "The popup's fields as event properties, or null while its times don't make a range."
+            },
+            {
+              "kind": "method",
+              "name": "_saveDraft",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "_deleteDraft",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "_askRemove",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_confirmRemove",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "SubmitEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_handlePopupKeyDown",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "_handlePopupEnter",
+              "type": {
+                "text": "object"
+              },
+              "privacy": "private",
+              "default": "{ capture: true, handleEvent: (event: KeyboardEvent) => { if (event.key !== 'Enter' || (event.target as HTMLElement).localName !== 'zn-input') return; event.preventDefault(); this._saveDraft(); } }"
+            },
+            {
+              "kind": "method",
+              "name": "_handleUpdate",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "ModuleEvent<'calendar-update'>"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_remove",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_handleDelete",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "ModuleEvent<'calendar-delete'>"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_handleOpenDay",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "ModuleEvent<'calendar-open-day'>"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_title",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "anchor",
+                  "type": {
+                    "text": "DayNumber"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_renderView",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "anchor",
+                  "type": {
+                    "text": "DayNumber"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_renderPopup",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "_renderWhen",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "key",
+                  "type": {
+                    "text": "'start' | 'end'"
+                  }
+                },
+                {
+                  "name": "label",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "draft",
+                  "type": {
+                    "text": "EventDraft"
+                  }
+                }
+              ],
+              "description": "A date picker for one end of the draft, with a time unless the event is all day."
+            },
+            {
+              "kind": "method",
+              "name": "_setWhen",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "key",
+                  "type": {
+                    "text": "'start' | 'end'"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Writes the picker's `dd/MM/yyyy`, and its time when there is one, into one end of the draft."
+            },
+            {
+              "kind": "method",
+              "name": "_describeDraft",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "draft",
+                  "type": {
+                    "text": "EventDraft"
+                  }
+                }
+              ],
+              "description": "The draft's dates and times written out, for the read-only popup."
+            }
+          ],
+          "events": [
+            {
+              "description": "Emitted after an event is added, edited, moved, resized or deleted.",
+              "name": "zn-change"
+            },
+            {
+              "type": {
+                "text": "{ event: CalendarEvent }"
+              },
+              "description": "Emitted when an event is clicked, before its popup opens. Call `preventDefault()` to open your own editor instead.",
+              "name": "zn-calendar-select"
+            },
+            {
+              "type": {
+                "text": "{ start: string, end: string, allDay: boolean }"
+              },
+              "description": "Emitted when empty time is clicked or dragged across, before the new event popup opens. Call `preventDefault()` to add the event your own way instead.",
+              "name": "zn-calendar-create"
+            },
+            {
+              "type": {
+                "text": "{ event: CalendarEvent }"
+              },
+              "description": "Emitted before an event is removed: once the confirmation from its popup's Delete button, or from Delete or Backspace on a focused event, is accepted, or straight away by `removeEvent()`. Call `preventDefault()` to keep it.",
+              "name": "zn-calendar-delete"
+            },
+            {
+              "type": {
+                "text": "{ view: string, date: string, rangeStart: string, rangeEnd: string }"
+              },
+              "description": "Emitted when the view or the date shown changes. `rangeEnd` is exclusive.",
+              "name": "zn-calendar-navigate"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name of the form control, submitted as a name/value pair with form data.",
+              "fieldName": "name"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The events as JSON: `{\"timezone\": \"...\", \"events\": [...]}` or a bare array of events.",
+              "fieldName": "value"
+            },
+            {
+              "name": "view",
+              "type": {
+                "text": "CalendarView"
+              },
+              "default": "'month'",
+              "description": "The view shown. Falls back to the first of `views` when that list leaves it out.",
+              "fieldName": "view"
+            },
+            {
+              "name": "views",
+              "type": {
+                "text": "CalendarView[]"
+              },
+              "default": "[...CALENDAR_VIEWS]",
+              "description": "The views offered, in the order the switch shows them, such as `month` alone or `week day`. The\nswitch hides when there is only one, and dates open their day only when `day` is offered.",
+              "fieldName": "views"
+            },
+            {
+              "name": "date",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The date (`YYYY-MM-DD`) the view is opened on. Defaults to today.",
+              "fieldName": "date"
+            },
+            {
+              "name": "week-start",
+              "type": {
+                "text": "ScheduleDay"
+              },
+              "default": "'mon'",
+              "description": "The weekday the week starts on.",
+              "fieldName": "weekStart"
+            },
+            {
+              "name": "time-format",
+              "type": {
+                "text": "'12' | '24'"
+              },
+              "default": "'24'",
+              "description": "Displays times as 12 or 24 hour.",
+              "fieldName": "timeFormat"
+            },
+            {
+              "name": "start-hour",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "The first hour drawn in the week and day views.",
+              "fieldName": "startHour"
+            },
+            {
+              "name": "end-hour",
+              "type": {
+                "text": "number"
+              },
+              "default": "24",
+              "description": "The last hour drawn in the week and day views.",
+              "fieldName": "endHour"
+            },
+            {
+              "name": "snap-minutes",
+              "type": {
+                "text": "number"
+              },
+              "default": "15",
+              "description": "Drags snap to this many minutes.",
+              "fieldName": "snapMinutes"
+            },
+            {
+              "name": "display-timezone",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The IANA timezone events are shown in, or `auto` for the viewer's own. Defaults to the value's\n`timezone`, and to the viewer's own when the value has none.",
+              "fieldName": "displayTimezone"
+            },
+            {
+              "name": "show-now",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Marks the current time in the week and day views.",
+              "fieldName": "showNow"
+            },
+            {
+              "name": "no-toggle",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the month/week/day switch.",
+              "fieldName": "noToggle"
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows events without letting them be added, edited, moved or resized. Clicking one shows its details.",
+              "fieldName": "readonly"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Invalid until there is at least one event.",
+              "fieldName": "required"
+            },
+            {
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the form to associate with, when the control sits outside of it.",
+              "fieldName": "form"
+            }
+          ],
+          "superclass": {
+            "name": "ZincElement",
+            "module": "/src/internal/zinc-element"
+          },
+          "summary": "An event calendar with month, week and day views. Clicking a time or an event opens a popup\nto add, edit or delete it, and events can be moved and resized by dragging. It posts its events as\nJSON with a form.",
+          "tagNameWithoutPrefix": "calendar",
+          "tagName": "zn-calendar",
+          "customElement": true,
+          "jsDoc": "/**\n * @summary An event calendar with month, week and day views. Clicking a time or an event opens a popup\n * to add, edit or delete it, and events can be moved and resized by dragging. It posts its events as\n * JSON with a form.\n * @documentation https://zinc.style/components/calendar\n * @status experimental\n * @since 2.0\n *\n * @dependency zn-button\n * @dependency zn-calendar-month\n * @dependency zn-calendar-time-grid\n * @dependency zn-checkbox\n * @dependency zn-datepicker\n * @dependency zn-icon\n * @dependency zn-input\n * @dependency zn-popup\n * @dependency zn-radio\n * @dependency zn-radio-group\n *\n * @slot event-field - Form controls, such as `zn-input` or `zn-select`, added to the event popup. Each\n * edits the event property its `property` attribute names.\n *\n * @event zn-change - Emitted after an event is added, edited, moved, resized or deleted.\n * @event {{ event: CalendarEvent }} zn-calendar-select - Emitted when an event is clicked, before its\n * popup opens. Call `preventDefault()` to open your own editor instead.\n * @event {{ start: string, end: string, allDay: boolean }} zn-calendar-create - Emitted when empty time\n * is clicked or dragged across, before the new event popup opens. Call `preventDefault()` to add the\n * event your own way instead.\n * @event {{ event: CalendarEvent }} zn-calendar-delete - Emitted before an event is removed: once the\n * confirmation from its popup's Delete button, or from Delete or Backspace on a focused event, is accepted,\n * or straight away by `removeEvent()`. Call `preventDefault()` to keep it.\n * @event {{ view: string, date: string, rangeStart: string, rangeEnd: string }} zn-calendar-navigate -\n * Emitted when the view or the date shown changes. `rangeEnd` is exclusive.\n *\n * @csspart base - The component's base wrapper.\n * @csspart header - The navigation bar.\n * @csspart popup - The event popup.\n *\n * @cssproperty --calendar-event-color - The colour of events that don't set their own `color`.\n * @cssproperty --calendar-max-height - The height the week and day views scroll within.\n * @cssproperty --calendar-hour-height - The height of an hour in the week and day views.\n * @cssproperty --calendar-month-row-height - The minimum height of a week in the month view.\n * @cssproperty --calendar-day-min-width - The narrowest a day gets in the week and day views before they scroll\n * sideways. Defaults to 88px.\n */",
+          "documentation": "https://zinc.style/components/calendar",
+          "status": "experimental",
+          "since": "2.0",
+          "dependencies": [
+            "zn-button",
+            "zn-calendar-month",
+            "zn-calendar-time-grid",
+            "zn-checkbox",
+            "zn-datepicker",
+            "zn-icon",
+            "zn-input",
+            "zn-popup",
+            "zn-radio",
+            "zn-radio-group"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "ZnCalendar",
+            "module": "components/calendar/calendar.js"
           }
         }
       ]
@@ -8721,7 +10032,7 @@
                 "text": "object"
               },
               "static": true,
-              "default": "{ 'zn-select': ZnSelect, 'zn-option': ZnOption, }"
+              "default": "{ 'zn-color-picker': ZnColorPicker, 'zn-dropdown': ZnDropdown, 'zn-icon': ZnIcon, 'zn-option': ZnOption, 'zn-select': ZnSelect, }"
             },
             {
               "kind": "field",
@@ -8746,8 +10057,29 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "The selected color (lowercase name, e.g. \"red\"). Used for form submission.",
+              "description": "The selected color: a lowercase name such as \"red\", or with `custom` a `#RRGGBB` colour. Used for form submission.",
               "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "custom",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Picks any colour from a colour picker instead of the named list.",
+              "attribute": "custom",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "With `custom`, the text shown while no colour is set.",
+              "attribute": "placeholder"
             },
             {
               "kind": "field",
@@ -8807,6 +10139,24 @@
               "privacy": "private",
               "readonly": true,
               "default": "new FormControlController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "customValidity",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "pickFormat",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "'hex'"
             },
             {
               "kind": "field",
@@ -8881,6 +10231,26 @@
               "kind": "field",
               "name": "handleClear",
               "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handlePick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handleCustomKeyDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handleCustomClear",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderCustom",
+              "privacy": "private"
             }
           ],
           "events": [
@@ -8908,8 +10278,26 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "The selected color (lowercase name, e.g. \"red\"). Used for form submission.",
+              "description": "The selected color: a lowercase name such as \"red\", or with `custom` a `#RRGGBB` colour. Used for form submission.",
               "fieldName": "value"
+            },
+            {
+              "name": "custom",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Picks any colour from a colour picker instead of the named list.",
+              "fieldName": "custom"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "With `custom`, the text shown while no colour is set.",
+              "fieldName": "placeholder"
             },
             {
               "name": "label",
@@ -8961,17 +10349,20 @@
             "name": "ZincElement",
             "module": "/src/internal/zinc-element"
           },
-          "summary": "A simple color picker. The dropdown lists color swatches with names; the closed control shows only the selected color's swatch.",
+          "summary": "A simple color picker. The dropdown lists color swatches with names, or with `custom` a full colour picker;\nthe closed control shows only the selected color's swatch.",
           "tagNameWithoutPrefix": "color-select",
           "tagName": "zn-color-select",
           "customElement": true,
-          "jsDoc": "/**\n * @summary A simple color picker. The dropdown lists color swatches with names; the closed control shows only the selected color's swatch.\n * @documentation https://zinc.style/components/color-select\n * @status experimental\n * @since 1.0\n *\n * @dependency zn-select\n * @dependency zn-option\n *\n * @event zn-input - Emitted when the selected color changes.\n * @event zn-clear - Emitted when the clear button is activated.\n *\n * @csspart swatch - The color swatch shown in the closed control.\n * @csspart combobox - The container that wraps the swatch and expand button (forwarded from zn-select).\n * @csspart form-control-help-text - The help text's wrapper (forwarded from zn-select).\n * @csspart form-control-input - The select's wrapper (forwarded from zn-select).\n */",
+          "jsDoc": "/**\n * @summary A simple color picker. The dropdown lists color swatches with names, or with `custom` a full colour picker;\n * the closed control shows only the selected color's swatch.\n * @documentation https://zinc.style/components/color-select\n * @status experimental\n * @since 1.0\n *\n * @dependency zn-color-picker\n * @dependency zn-dropdown\n * @dependency zn-icon\n * @dependency zn-option\n * @dependency zn-select\n *\n * @event zn-input - Emitted when the selected color changes.\n * @event zn-clear - Emitted when the clear button is activated.\n *\n * @csspart swatch - The color swatch shown in the closed control.\n * @csspart combobox - The container that wraps the swatch and expand button (forwarded from zn-select).\n * @csspart form-control-help-text - The help text's wrapper (forwarded from zn-select).\n * @csspart form-control-input - The select's wrapper (forwarded from zn-select).\n */",
           "documentation": "https://zinc.style/components/color-select",
           "status": "experimental",
           "since": "1.0",
           "dependencies": [
-            "zn-select",
-            "zn-option"
+            "zn-color-picker",
+            "zn-dropdown",
+            "zn-icon",
+            "zn-option",
+            "zn-select"
           ]
         }
       ],
@@ -15327,6 +16718,16 @@
             },
             {
               "kind": "field",
+              "name": "minutesStep",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The minutes the time selector moves by.",
+              "attribute": "minutes-step"
+            },
+            {
+              "kind": "field",
               "name": "container",
               "type": {
                 "text": "string | HTMLElement | undefined"
@@ -15583,6 +16984,31 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "withTime",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Date | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "date",
+                  "type": {
+                    "text": "Date"
+                  }
+                },
+                {
+                  "name": "time",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Sets a time such as `09:30`, `9:30 pm` or `21:30` on the date, or null when it isn't one."
             },
             {
               "kind": "method",
@@ -15934,6 +17360,15 @@
               "default": "\"hh:mm AA\"",
               "description": "Time format for display and input selector. Uses AirDatepicker format tokens.\nDefault : hh:mm AA\n\nPossible symbols:\nh — hours in 12-hour mode\nhh — hours in 12-hour mode with leading zero\nH — hours in 24-hour mode\nHH — hours in 24-hour mode with leading zero\nm — minutes\nmm — minutes with leading zero\naa — day period lower case\nAA — day period upper case",
               "fieldName": "timeFormat"
+            },
+            {
+              "name": "minutes-step",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The minutes the time selector moves by.",
+              "fieldName": "minutesStep"
             },
             {
               "name": "container",
@@ -49017,7 +50452,7 @@
               "name": "formControlController",
               "privacy": "private",
               "readonly": true,
-              "default": "new FormControlController(this, { assumeInteractionOn: ['zn-change'] })"
+              "default": "new FormControlController(this, { assumeInteractionOn: ['zn-change'], // ElementInternals posts the value; a name here would post it a second time. name: () => '' })"
             },
             {
               "kind": "field",
@@ -50177,6 +51612,37 @@
             },
             {
               "kind": "method",
+              "name": "_commitRangeEdit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "day",
+                  "type": {
+                    "text": "ScheduleDay"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "edge",
+                  "type": {
+                    "text": "'start' | 'end'"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "_handleEditorKeyDown",
               "privacy": "private",
               "parameters": [
@@ -50924,24 +52390,6 @@
               },
               "privacy": "private",
               "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "_formatTime",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "minutes",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
             }
           ],
           "attributes": [
@@ -66557,129 +68005,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "components/well/well.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "",
-          "name": "ZnWell",
-          "slots": [
-            {
-              "description": "The default slot.",
-              "name": ""
-            },
-            {
-              "description": "Content displayed on the right hand side of the well.",
-              "name": "action"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "icon",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "attribute": "icon"
-            },
-            {
-              "kind": "field",
-              "name": "inline",
-              "type": {
-                "text": "boolean"
-              },
-              "attribute": "inline",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "pre",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Renders the default slot inside a `pre` element, preserving whitespace using a monospace font.",
-              "attribute": "pre",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "breakLong",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Breaks long unbroken words, so they wrap instead of forcing the well wider.",
-              "attribute": "break-long",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "hasSlotController",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new HasSlotController(this, '[default]', 'action')"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "icon",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "fieldName": "icon"
-            },
-            {
-              "name": "inline",
-              "type": {
-                "text": "boolean"
-              },
-              "fieldName": "inline"
-            },
-            {
-              "name": "pre",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Renders the default slot inside a `pre` element, preserving whitespace using a monospace font.",
-              "fieldName": "pre"
-            },
-            {
-              "name": "break-long",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Breaks long unbroken words, so they wrap instead of forcing the well wider.",
-              "fieldName": "breakLong"
-            }
-          ],
-          "superclass": {
-            "name": "ZincElement",
-            "module": "/src/internal/zinc-element"
-          },
-          "summary": "Wells display informational content in a subtle, contained box.",
-          "tagNameWithoutPrefix": "well",
-          "tagName": "zn-well",
-          "customElement": true,
-          "jsDoc": "/**\n * @summary Wells display informational content in a subtle, contained box.\n * @documentation https://zinc.style/components/well\n * @status experimental\n * @since 1.0\n *\n * @slot - The default slot.\n * @slot action - Content displayed on the right hand side of the well.\n */",
-          "documentation": "https://zinc.style/components/well",
-          "status": "experimental",
-          "since": "1.0"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "ZnWell",
-            "module": "components/well/well.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "components/vertical-stepper/vertical-stepper.js",
       "declarations": [
         {
@@ -66971,12 +68296,135 @@
           }
         }
       ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/well/well.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ZnWell",
+          "slots": [
+            {
+              "description": "The default slot.",
+              "name": ""
+            },
+            {
+              "description": "Content displayed on the right hand side of the well.",
+              "name": "action"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "inline",
+              "type": {
+                "text": "boolean"
+              },
+              "attribute": "inline",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pre",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders the default slot inside a `pre` element, preserving whitespace using a monospace font.",
+              "attribute": "pre",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "breakLong",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Breaks long unbroken words, so they wrap instead of forcing the well wider.",
+              "attribute": "break-long",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hasSlotController",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, '[default]', 'action')"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "icon"
+            },
+            {
+              "name": "inline",
+              "type": {
+                "text": "boolean"
+              },
+              "fieldName": "inline"
+            },
+            {
+              "name": "pre",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Renders the default slot inside a `pre` element, preserving whitespace using a monospace font.",
+              "fieldName": "pre"
+            },
+            {
+              "name": "break-long",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Breaks long unbroken words, so they wrap instead of forcing the well wider.",
+              "fieldName": "breakLong"
+            }
+          ],
+          "superclass": {
+            "name": "ZincElement",
+            "module": "/src/internal/zinc-element"
+          },
+          "summary": "Wells display informational content in a subtle, contained box.",
+          "tagNameWithoutPrefix": "well",
+          "tagName": "zn-well",
+          "customElement": true,
+          "jsDoc": "/**\n * @summary Wells display informational content in a subtle, contained box.\n * @documentation https://zinc.style/components/well\n * @status experimental\n * @since 1.0\n *\n * @slot - The default slot.\n * @slot action - Content displayed on the right hand side of the well.\n */",
+          "documentation": "https://zinc.style/components/well",
+          "status": "experimental",
+          "since": "1.0"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "ZnWell",
+            "module": "components/well/well.js"
+          }
+        }
+      ]
     }
   ],
   "package": {
     "name": "@kubex/zinc",
     "description": "A collection of web components for building web applications based off of @shoelace-style/Shoelace",
-    "version": "2.0.68",
+    "version": "2.0.69",
     "author": "",
     "license": "MIT"
   }

@@ -14,6 +14,17 @@
       ]
     },
     {
+      "name": "zn-action-bar",
+      "description": "Action bars put menus on the left and action buttons on the right.\n---\n",
+      "attributes": [],
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://zinc.style/components/action-bar"
+        }
+      ]
+    },
+    {
       "name": "zn-alert",
       "description": "Alerts display important messages inline or as toast notifications.\n---\n\n\n### **Slots:**\n - _default_ - The default slot.",
       "attributes": [
@@ -57,17 +68,6 @@
         {
           "name": "Documentation",
           "url": "https://zinc.style/components/alert"
-        }
-      ]
-    },
-    {
-      "name": "zn-action-bar",
-      "description": "Action bars put menus on the left and action buttons on the right.\n---\n",
-      "attributes": [],
-      "references": [
-        {
-          "name": "Documentation",
-          "url": "https://zinc.style/components/action-bar"
         }
       ]
     },
@@ -563,6 +563,99 @@
         {
           "name": "Documentation",
           "url": "https://zinc.style/components/button-menu"
+        }
+      ]
+    },
+    {
+      "name": "zn-calendar",
+      "description": "An event calendar with month, week and day views. Clicking a time or an event opens a popup\nto add, edit or delete it, and events can be moved and resized by dragging. It posts its events as\nJSON with a form.\n---\n\n\n### **Events:**\n - **zn-change** - Emitted after an event is added, edited, moved, resized or deleted.\n- **zn-calendar-select** - Emitted when an event is clicked, before its popup opens. Call `preventDefault()` to open your own editor instead.\n- **zn-calendar-create** - Emitted when empty time is clicked or dragged across, before the new event popup opens. Call `preventDefault()` to add the event your own way instead.\n- **zn-calendar-delete** - Emitted before an event is removed: once the confirmation from its popup's Delete button, or from Delete or Backspace on a focused event, is accepted, or straight away by `removeEvent()`. Call `preventDefault()` to keep it.\n- **zn-calendar-navigate** - Emitted when the view or the date shown changes. `rangeEnd` is exclusive.\n\n### **Methods:**\n - **removeEvent(id: _string_): _boolean_** - Removes the event with this id. Returns false when there is none, or a `zn-calendar-delete` listener kept it.\n\n### **Slots:**\n - **event-field** - Form controls, such as `zn-input` or `zn-select`, added to the event popup. Each edits the event property its `property` attribute names.\n\n### **CSS Properties:**\n - **--calendar-event-color** - The colour of events that don't set their own `color`. _(default: undefined)_\n- **--calendar-max-height** - The height the week and day views scroll within. _(default: undefined)_\n- **--calendar-hour-height** - The height of an hour in the week and day views. _(default: undefined)_\n- **--calendar-month-row-height** - The minimum height of a week in the month view. _(default: undefined)_\n- **--calendar-day-min-width** - The narrowest a day gets in the week and day views before they scroll sideways. Defaults to 88px. _(default: undefined)_\n\n### **CSS Parts:**\n - **base** - The component's base wrapper.\n- **header** - The navigation bar.\n- **popup** - The event popup.",
+      "attributes": [
+        {
+          "name": "name",
+          "description": "The name of the form control, submitted as a name/value pair with form data.",
+          "values": []
+        },
+        {
+          "name": "value",
+          "description": "The events as JSON: `{\"timezone\": \"...\", \"events\": [...]}` or a bare array of events.",
+          "values": []
+        },
+        {
+          "name": "view",
+          "description": "The view shown. Falls back to the first of `views` when that list leaves it out.",
+          "values": [{ "name": "CalendarView" }]
+        },
+        {
+          "name": "views",
+          "description": "The views offered, in the order the switch shows them, such as `month` alone or `week day`. The\nswitch hides when there is only one, and dates open their day only when `day` is offered.",
+          "values": [{ "name": "CalendarView[]" }]
+        },
+        {
+          "name": "date",
+          "description": "The date (`YYYY-MM-DD`) the view is opened on. Defaults to today.",
+          "values": []
+        },
+        {
+          "name": "week-start",
+          "description": "The weekday the week starts on.",
+          "values": [{ "name": "ScheduleDay" }]
+        },
+        {
+          "name": "time-format",
+          "description": "Displays times as 12 or 24 hour.",
+          "values": [{ "name": "12" }, { "name": "24" }]
+        },
+        {
+          "name": "start-hour",
+          "description": "The first hour drawn in the week and day views.",
+          "values": []
+        },
+        {
+          "name": "end-hour",
+          "description": "The last hour drawn in the week and day views.",
+          "values": []
+        },
+        {
+          "name": "snap-minutes",
+          "description": "Drags snap to this many minutes.",
+          "values": []
+        },
+        {
+          "name": "display-timezone",
+          "description": "The IANA timezone events are shown in, or `auto` for the viewer's own. Defaults to the value's\n`timezone`, and to the viewer's own when the value has none.",
+          "values": []
+        },
+        {
+          "name": "show-now",
+          "description": "Marks the current time in the week and day views.",
+          "values": []
+        },
+        {
+          "name": "no-toggle",
+          "description": "Hides the month/week/day switch.",
+          "values": []
+        },
+        {
+          "name": "readonly",
+          "description": "Shows events without letting them be added, edited, moved or resized. Clicking one shows its details.",
+          "values": []
+        },
+        { "name": "disabled", "values": [] },
+        {
+          "name": "required",
+          "description": "Invalid until there is at least one event.",
+          "values": []
+        },
+        {
+          "name": "form",
+          "description": "The id of the form to associate with, when the control sits outside of it.",
+          "values": []
+        }
+      ],
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://zinc.style/components/calendar"
         }
       ]
     },
@@ -1197,7 +1290,7 @@
     },
     {
       "name": "zn-color-select",
-      "description": "A simple color picker. The dropdown lists color swatches with names; the closed control shows only the selected color's swatch.\n---\n\n\n### **Events:**\n - **zn-input** - Emitted when the selected color changes.\n- **zn-clear** - Emitted when the clear button is activated.\n\n### **CSS Parts:**\n - **swatch** - The color swatch shown in the closed control.\n- **combobox** - The container that wraps the swatch and expand button (forwarded from zn-select).\n- **form-control-help-text** - The help text's wrapper (forwarded from zn-select).\n- **form-control-input** - The select's wrapper (forwarded from zn-select).",
+      "description": "A simple color picker. The dropdown lists color swatches with names, or with `custom` a full colour picker;\nthe closed control shows only the selected color's swatch.\n---\n\n\n### **Events:**\n - **zn-input** - Emitted when the selected color changes.\n- **zn-clear** - Emitted when the clear button is activated.\n\n### **CSS Parts:**\n - **swatch** - The color swatch shown in the closed control.\n- **combobox** - The container that wraps the swatch and expand button (forwarded from zn-select).\n- **form-control-help-text** - The help text's wrapper (forwarded from zn-select).\n- **form-control-input** - The select's wrapper (forwarded from zn-select).",
       "attributes": [
         {
           "name": "name",
@@ -1206,7 +1299,17 @@
         },
         {
           "name": "value",
-          "description": "The selected color (lowercase name, e.g. \"red\"). Used for form submission.",
+          "description": "The selected color: a lowercase name such as \"red\", or with `custom` a `#RRGGBB` colour. Used for form submission.",
+          "values": []
+        },
+        {
+          "name": "custom",
+          "description": "Picks any colour from a colour picker instead of the named list.",
+          "values": []
+        },
+        {
+          "name": "placeholder",
+          "description": "With `custom`, the text shown while no colour is set.",
           "values": []
         },
         { "name": "label", "description": "The select's label.", "values": [] },
@@ -1855,6 +1958,11 @@
         {
           "name": "format-time",
           "description": "Time format for display and input selector. Uses AirDatepicker format tokens.\nDefault : hh:mm AA\n\nPossible symbols:\nh — hours in 12-hour mode\nhh — hours in 12-hour mode with leading zero\nH — hours in 24-hour mode\nHH — hours in 24-hour mode with leading zero\nm — minutes\nmm — minutes with leading zero\naa — day period lower case\nAA — day period upper case",
+          "values": []
+        },
+        {
+          "name": "minutes-step",
+          "description": "The minutes the time selector moves by.",
           "values": []
         },
         {
@@ -7039,27 +7147,6 @@
       ]
     },
     {
-      "name": "zn-well",
-      "description": "Wells display informational content in a subtle, contained box.\n---\n\n\n### **Slots:**\n - _default_ - The default slot.\n- **action** - Content displayed on the right hand side of the well.",
-      "attributes": [
-        { "name": "icon", "values": [] },
-        { "name": "inline", "values": [] },
-        {
-          "name": "pre",
-          "description": "Renders the default slot inside a `pre` element, preserving whitespace using a monospace font.",
-          "values": []
-        },
-        {
-          "name": "break-long",
-          "description": "Breaks long unbroken words, so they wrap instead of forcing the well wider.",
-          "values": []
-        }
-      ],
-      "references": [
-        { "name": "Documentation", "url": "https://zinc.style/components/well" }
-      ]
-    },
-    {
       "name": "zn-vertical-stepper",
       "description": "Vertical steppers display a sequence of steps in a vertical layout with descriptions and optional icons.\n---\n\n\n### **Slots:**\n - _default_ - Content below the caption and description, such as metadata or chips. Sub-steps wrapped in one element here render in a panel.\n- **icon** - Optional slot for adding an icon or indicator before the step content.\n- **suffix** - Inline content after the caption and description, such as status chips.\n- **actions** - Controls aligned to the end of the step.\n\n### **CSS Parts:**\n - **vs** - The main container for the vertical stepper.\n- **vs__left** - The left section containing the icon and connecting line.\n- **vs__icon** - The icon container.\n- **vs__line** - The vertical connecting line between steps.\n- **vs__right** - The right section containing caption and description text.\n- **vs__caption** - The caption/title text element.\n- **vs__description** - The description text element.\n- **vs__content** - The container for the default slot.\n- **vs__actions** - The container for the actions slot.",
       "attributes": [
@@ -7119,6 +7206,27 @@
           "name": "Documentation",
           "url": "https://zinc.style/components/vertical-stepper"
         }
+      ]
+    },
+    {
+      "name": "zn-well",
+      "description": "Wells display informational content in a subtle, contained box.\n---\n\n\n### **Slots:**\n - _default_ - The default slot.\n- **action** - Content displayed on the right hand side of the well.",
+      "attributes": [
+        { "name": "icon", "values": [] },
+        { "name": "inline", "values": [] },
+        {
+          "name": "pre",
+          "description": "Renders the default slot inside a `pre` element, preserving whitespace using a monospace font.",
+          "values": []
+        },
+        {
+          "name": "break-long",
+          "description": "Breaks long unbroken words, so they wrap instead of forcing the well wider.",
+          "values": []
+        }
+      ],
+      "references": [
+        { "name": "Documentation", "url": "https://zinc.style/components/well" }
       ]
     }
   ]

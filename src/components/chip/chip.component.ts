@@ -36,6 +36,12 @@ export default class ZnChip extends ZincElement {
   /** Leads the label with a dot in the type colour. */
   @property({type: Boolean}) dot = false;
 
+  /** `small` fits a chip inline with body text or in a dense table row. */
+  @property({reflect: true}) size: 'small' | 'medium' = 'medium';
+
+  /** Sets the label in the monospace font, for identifiers such as subjects, channels and types. */
+  @property({type: Boolean, reflect: true}) mono = false;
+
   @property({attribute: 'flush', type: Boolean, reflect: true}) flush: boolean = false;
   @property({attribute: 'flush-x', type: Boolean, reflect: true}) flushX: boolean = false;
   @property({attribute: 'flush-y', type: Boolean, reflect: true}) flushY: boolean = false;
@@ -64,6 +70,8 @@ export default class ZnChip extends ZincElement {
         'chip--ai': this.type === 'ai',
         'chip--solid': this.solid,
         'chip--dot': this.dot,
+        'chip--small': this.size === 'small',
+        'chip--mono': this.mono,
       })}">
         ${this.icon ? html`
           <zn-icon src="${this.icon}" size="${this.iconSize}"></zn-icon>` : ''}

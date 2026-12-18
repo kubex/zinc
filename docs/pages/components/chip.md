@@ -77,6 +77,16 @@ Use the `caption` attribute to prepend a label, giving the chip a "Key: Value" s
 <zn-chip caption="Priority" type="warning" icon="flag">High</zn-chip>
 ```
 
+### Size and Monospace
+
+Use `size="small"` to fit a chip in a dense row or beside body text. Add `mono` to set the label in the monospace font, for identifiers such as subjects, channels and types.
+
+```html:preview
+<zn-chip size="small">Small</zn-chip>
+<zn-chip size="small" mono>orders.created</zn-chip>
+<zn-chip mono type="info">mysql</zn-chip>
+```
+
 ### Icon Size
 
 Use the `icon-size` attribute to control the size of the icon within the chip.

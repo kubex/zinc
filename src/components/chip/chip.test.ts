@@ -41,4 +41,12 @@ describe('<zn-chip>', () => {
 
     expect(getComputedStyle(base).backgroundColor).to.equal('rgb(15, 118, 110)');
   });
+
+  it('sizes a small chip at 18px and sets a mono chip in the monospace font', async () => {
+    const el = await fixture<HTMLElement>(html`<zn-chip size="small" mono>orders.created</zn-chip>`);
+    const base = (chip: HTMLElement) => getComputedStyle(chip.shadowRoot!.querySelector('[part="base"]')!);
+
+    expect(base(el).height).to.equal('18px');
+    expect(base(el).fontFamily).to.contain('monospace');
+  });
 });

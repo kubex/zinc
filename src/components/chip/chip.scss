@@ -113,6 +113,23 @@
   background: currentColor;
 }
 
+.chip--small {
+  height: var(--zn-chip-height-small, 18px);
+  padding-inline: var(--zn-chip-padding-inline-small, 6px);
+  font-size: 11px;
+  gap: 4px;
+}
+
+.chip--mono {
+  font-family: var(--zn-font-family-mono, monospace);
+  font-weight: 500;
+  letter-spacing: 0;
+
+  .chip__value {
+    text-transform: none;
+  }
+}
+
 .chip__value {
   overflow: hidden;
   text-overflow: ellipsis;

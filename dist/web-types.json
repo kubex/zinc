@@ -1,11 +1,19 @@
 {
   "$schema": "https://raw.githubusercontent.com/JetBrains/web-types/master/schema/web-types.json",
   "name": "@kubex/zinc",
-  "version": "2.0.73",
+  "version": "2.0.74",
   "description-markup": "markdown",
   "contributions": {
     "html": {
       "elements": [
+        {
+          "name": "zn-action-bar",
+          "description": "Action bars put menus on the left and action buttons on the right.\n\n---\n",
+          "doc-url": "",
+          "attributes": [],
+          "events": [],
+          "js": { "properties": [], "events": [] }
+        },
         {
           "name": "zn-absolute-container",
           "description": "The absolute container will take the total inner height of the content (positioned absolute), and set that\nas it's min height, Creating enough space to show the content.\n\n---\n\n\n### **Slots:**\n - _default_ - The default slot",
@@ -84,14 +92,6 @@
             ],
             "events": []
           }
-        },
-        {
-          "name": "zn-action-bar",
-          "description": "Action bars put menus on the left and action buttons on the right.\n\n---\n",
-          "doc-url": "",
-          "attributes": [],
-          "events": [],
-          "js": { "properties": [], "events": [] }
         },
         {
           "name": "zn-animated-button",
@@ -4851,6 +4851,55 @@
           }
         },
         {
+          "name": "zn-empty-state",
+          "description": "Empty states explain that there is nothing to show and what users can do next.\n\n---\n\n\n### **Slots:**\n - _default_ - The default slot.",
+          "doc-url": "",
+          "attributes": [
+            { "name": "icon", "value": { "type": "string", "default": "''" } },
+            {
+              "name": "caption",
+              "value": { "type": "string", "default": "''" }
+            },
+            {
+              "name": "description",
+              "value": { "type": "string", "default": "''" }
+            },
+            {
+              "name": "type",
+              "value": {
+                "type": "'error' | 'info' | 'primary' | ''",
+                "default": "''"
+              }
+            },
+            {
+              "name": "padded",
+              "value": { "type": "boolean", "default": "false" }
+            },
+            {
+              "name": "tile",
+              "description": "Draws the icon small inside a tinted, rounded tile rather than as a large glyph.",
+              "value": { "type": "boolean", "default": "false" }
+            }
+          ],
+          "slots": [{ "name": "", "description": "The default slot." }],
+          "events": [],
+          "js": {
+            "properties": [
+              { "name": "icon", "type": "string" },
+              { "name": "caption", "type": "string" },
+              { "name": "description", "type": "string" },
+              { "name": "type", "type": "'error' | 'info' | 'primary' | ''" },
+              { "name": "padded", "type": "boolean" },
+              {
+                "name": "tile",
+                "description": "Draws the icon small inside a tinted, rounded tile rather than as a large glyph.",
+                "type": "boolean"
+              }
+            ],
+            "events": []
+          }
+        },
+        {
           "name": "zn-editor",
           "description": "Editors are Quill-based rich text fields for formatted content, images, attachments and more.\n\n---\n\n\n### **Slots:**\n - **help-text** - Text under the editor. Alternatively, use the `help-text` attribute.",
           "doc-url": "",
@@ -5043,55 +5092,6 @@
               },
               { "name": "validity", "type": "ValidityState" },
               { "name": "validationMessage", "type": "string" }
-            ],
-            "events": []
-          }
-        },
-        {
-          "name": "zn-empty-state",
-          "description": "Empty states explain that there is nothing to show and what users can do next.\n\n---\n\n\n### **Slots:**\n - _default_ - The default slot.",
-          "doc-url": "",
-          "attributes": [
-            { "name": "icon", "value": { "type": "string", "default": "''" } },
-            {
-              "name": "caption",
-              "value": { "type": "string", "default": "''" }
-            },
-            {
-              "name": "description",
-              "value": { "type": "string", "default": "''" }
-            },
-            {
-              "name": "type",
-              "value": {
-                "type": "'error' | 'info' | 'primary' | ''",
-                "default": "''"
-              }
-            },
-            {
-              "name": "padded",
-              "value": { "type": "boolean", "default": "false" }
-            },
-            {
-              "name": "tile",
-              "description": "Draws the icon small inside a tinted, rounded tile rather than as a large glyph.",
-              "value": { "type": "boolean", "default": "false" }
-            }
-          ],
-          "slots": [{ "name": "", "description": "The default slot." }],
-          "events": [],
-          "js": {
-            "properties": [
-              { "name": "icon", "type": "string" },
-              { "name": "caption", "type": "string" },
-              { "name": "description", "type": "string" },
-              { "name": "type", "type": "'error' | 'info' | 'primary' | ''" },
-              { "name": "padded", "type": "boolean" },
-              {
-                "name": "tile",
-                "description": "Draws the icon small inside a tinted, rounded tile rather than as a large glyph.",
-                "type": "boolean"
-              }
             ],
             "events": []
           }

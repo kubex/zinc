@@ -73,13 +73,13 @@
   background-repeat: repeat;
   background-position: center top;
   background-size: var(--zn-page-texture-size);
+  // Holds the divider's room until it has faded out, so it doesn't jump up as it goes
+  transition: padding-bottom 0s 180ms, margin-bottom 0s 180ms;
 
   &::after {
     content: '';
     position: absolute;
-    right: var(--zn-base-gap);
-    bottom: 0;
-    left: var(--zn-base-gap);
+    inset: auto 0 0;
     height: 1px;
     background: rgb(var(--zn-border-color));
     opacity: 0;
@@ -87,8 +87,15 @@
     pointer-events: none;
   }
 
-  &--scrolled-no-navigation::after {
-    opacity: 1;
+  // Room under the description for the divider; the negative margin keeps the content from shifting
+  &--scrolled-no-navigation {
+    padding-bottom: var(--zn-base-gap);
+    margin-bottom: calc(-1 * var(--zn-base-gap));
+    transition: none;
+
+    &::after {
+      opacity: 1;
+    }
   }
 }
 

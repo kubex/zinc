@@ -566,7 +566,7 @@ export default class ZnPage extends ZnTabs {
       <div class="page" part="base" @scroll="${this.handlePageScroll}">
         <div class="${classMap({
           'page__header': true,
-          'page__header--scrolled-no-navigation': this.scrolled && !hasNavigation,
+          'page__header--scrolled-no-navigation': this.scrolled && !(hasNavigation && !externalNavigation),
           'page__header--headless': !hasHeader && hasNavigation
         })}" part="header">
           <div class="${classMap({

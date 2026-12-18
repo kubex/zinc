@@ -1922,6 +1922,10 @@ declare module "components/chip/chip.component" {
         solid: boolean;
         /** Leads the label with a dot in the type colour. */
         dot: boolean;
+        /** `small` fits a chip inline with body text or in a dense table row. */
+        size: 'small' | 'medium';
+        /** Sets the label in the monospace font, for identifiers such as subjects, channels and types. */
+        mono: boolean;
         flush: boolean;
         flushX: boolean;
         flushY: boolean;
@@ -1970,6 +1974,51 @@ declare module "components/well/index" {
     global {
         interface HTMLElementTagNameMap {
             'zn-well': ZnWell;
+        }
+    }
+}
+declare module "components/code-viewer/code-viewer.component" {
+    import { type CSSResultGroup, type TemplateResult } from 'lit';
+    import ZincElement from "internal/zinc-element";
+    /**
+     * @summary Code viewers show a block of text or JSON with line numbers, JSON highlighting and a copy button.
+     * @documentation https://zinc.style/components/code-viewer
+     * @status experimental
+     * @since 2.0
+     *
+     * @csspart base - The viewer's wrapper.
+     * @csspart bar - The bar above the code.
+     * @csspart code - The `<pre>` holding the lines.
+     *
+     * @cssproperty --zn-code-viewer-background - The block's fill; dark in every theme by default.
+     * @cssproperty --zn-code-viewer-max-height - The height the code scrolls past.
+     */
+    export default class ZnCodeViewer extends ZincElement {
+        static styles: CSSResultGroup;
+        /** The text to show. A JSON object or array gets the Formatted/Raw switch and highlighting. */
+        value: string;
+        /** The bar's caption for text that is not JSON. */
+        label: string;
+        /** Shows JSON on one line, as it arrived, instead of pretty-printed. */
+        raw: boolean;
+        private copied;
+        private copiedTimer;
+        private get json();
+        /** The text as shown, which is also what Copy copies. */
+        get formatted(): string;
+        disconnectedCallback(): void;
+        private setRaw;
+        private copy;
+        render(): TemplateResult<1>;
+    }
+}
+declare module "components/code-viewer/index" {
+    import ZnCodeViewer from "components/code-viewer/code-viewer.component";
+    export * from "components/code-viewer/code-viewer.component";
+    export default ZnCodeViewer;
+    global {
+        interface HTMLElementTagNameMap {
+            'zn-code-viewer': ZnCodeViewer;
         }
     }
 }
@@ -17296,6 +17345,7 @@ declare module "zinc" {
     export { default as ChatMessageAttachment } from "components/chat-message-attachment/index";
     export { default as Chip } from "components/chip/index";
     export { default as Well } from "components/well/index";
+    export { default as CodeViewer } from "components/code-viewer/index";
     export { default as CopyButton } from "components/copy-button/index";
     export { default as DataTable } from "components/data-table/index";
     export { default as ReportTable } from "components/report-table/index";

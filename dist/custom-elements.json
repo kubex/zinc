@@ -9220,6 +9220,28 @@
             },
             {
               "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'small' | 'medium'"
+              },
+              "default": "'medium'",
+              "description": "`small` fits a chip inline with body text or in a dense table row.",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "mono",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Sets the label in the monospace font, for identifiers such as subjects, channels and types.",
+              "attribute": "mono",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "flush",
               "type": {
                 "text": "boolean"
@@ -9309,6 +9331,24 @@
               "fieldName": "dot"
             },
             {
+              "name": "size",
+              "type": {
+                "text": "'small' | 'medium'"
+              },
+              "default": "'medium'",
+              "description": "`small` fits a chip inline with body text or in a dense table row.",
+              "fieldName": "size"
+            },
+            {
+              "name": "mono",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Sets the label in the monospace font, for identifiers such as subjects, channels and types.",
+              "fieldName": "mono"
+            },
+            {
               "name": "flush",
               "type": {
                 "text": "boolean"
@@ -9354,6 +9394,179 @@
           "declaration": {
             "name": "ZnChip",
             "module": "components/chip/chip.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/code-viewer/code-viewer.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ZnCodeViewer",
+          "cssProperties": [
+            {
+              "description": "The block's fill; dark in every theme by default.",
+              "name": "--zn-code-viewer-background"
+            },
+            {
+              "description": "The height the code scrolls past.",
+              "name": "--zn-code-viewer-max-height"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The viewer's wrapper.",
+              "name": "base"
+            },
+            {
+              "description": "The bar above the code.",
+              "name": "bar"
+            },
+            {
+              "description": "The `<pre>` holding the lines.",
+              "name": "code"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The text to show. A JSON object or array gets the Formatted/Raw switch and highlighting.",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Text'",
+              "description": "The bar's caption for text that is not JSON.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "raw",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows JSON on one line, as it arrived, instead of pretty-printed.",
+              "attribute": "raw",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "copied",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "copiedTimer",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "json",
+              "type": {
+                "text": "unknown"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "formatted",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text as shown, which is also what Copy copies.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "setRaw",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "raw",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "copy",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The text to show. A JSON object or array gets the Formatted/Raw switch and highlighting.",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Text'",
+              "description": "The bar's caption for text that is not JSON.",
+              "fieldName": "label"
+            },
+            {
+              "name": "raw",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows JSON on one line, as it arrived, instead of pretty-printed.",
+              "fieldName": "raw"
+            }
+          ],
+          "superclass": {
+            "name": "ZincElement",
+            "module": "/src/internal/zinc-element"
+          },
+          "summary": "Code viewers show a block of text or JSON with line numbers, JSON highlighting and a copy button.",
+          "tagNameWithoutPrefix": "code-viewer",
+          "tagName": "zn-code-viewer",
+          "customElement": true,
+          "jsDoc": "/**\n * @summary Code viewers show a block of text or JSON with line numbers, JSON highlighting and a copy button.\n * @documentation https://zinc.style/components/code-viewer\n * @status experimental\n * @since 2.0\n *\n * @csspart base - The viewer's wrapper.\n * @csspart bar - The bar above the code.\n * @csspart code - The `<pre>` holding the lines.\n *\n * @cssproperty --zn-code-viewer-background - The block's fill; dark in every theme by default.\n * @cssproperty --zn-code-viewer-max-height - The height the code scrolls past.\n */",
+          "documentation": "https://zinc.style/components/code-viewer",
+          "status": "experimental",
+          "since": "2.0"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "ZnCodeViewer",
+            "module": "components/code-viewer/code-viewer.js"
           }
         }
       ]
@@ -68492,7 +68705,7 @@
   "package": {
     "name": "@kubex/zinc",
     "description": "A collection of web components for building web applications based off of @shoelace-style/Shoelace",
-    "version": "2.0.76",
+    "version": "2.0.77",
     "author": "",
     "license": "MIT"
   }

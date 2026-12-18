@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/JetBrains/web-types/master/schema/web-types.json",
   "name": "@kubex/zinc",
-  "version": "2.0.76",
+  "version": "2.0.77",
   "description-markup": "markdown",
   "contributions": {
     "html": {
@@ -2523,6 +2523,16 @@
               "value": { "type": "boolean", "default": "false" }
             },
             {
+              "name": "size",
+              "description": "`small` fits a chip inline with body text or in a dense table row.",
+              "value": { "type": "'small' | 'medium'", "default": "'medium'" }
+            },
+            {
+              "name": "mono",
+              "description": "Sets the label in the monospace font, for identifiers such as subjects, channels and types.",
+              "value": { "type": "boolean", "default": "false" }
+            },
+            {
               "name": "flush",
               "value": { "type": "boolean", "default": "false" }
             },
@@ -2557,9 +2567,67 @@
                 "description": "Leads the label with a dot in the type colour.",
                 "type": "boolean"
               },
+              {
+                "name": "size",
+                "description": "`small` fits a chip inline with body text or in a dense table row.",
+                "type": "'small' | 'medium'"
+              },
+              {
+                "name": "mono",
+                "description": "Sets the label in the monospace font, for identifiers such as subjects, channels and types.",
+                "type": "boolean"
+              },
               { "name": "flush", "type": "boolean" },
               { "name": "flushX", "type": "boolean" },
               { "name": "flushY", "type": "boolean" }
+            ],
+            "events": []
+          }
+        },
+        {
+          "name": "zn-code-viewer",
+          "description": "Code viewers show a block of text or JSON with line numbers, JSON highlighting and a copy button.\n\n---\n\n\n### **CSS Properties:**\n - **--zn-code-viewer-background** - The block's fill; dark in every theme by default. _(default: undefined)_\n- **--zn-code-viewer-max-height** - The height the code scrolls past. _(default: undefined)_\n\n### **CSS Parts:**\n - **base** - The viewer's wrapper.\n- **bar** - The bar above the code.\n- **code** - The `<pre>` holding the lines.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "value",
+              "description": "The text to show. A JSON object or array gets the Formatted/Raw switch and highlighting.",
+              "value": { "type": "string", "default": "''" }
+            },
+            {
+              "name": "label",
+              "description": "The bar's caption for text that is not JSON.",
+              "value": { "type": "string", "default": "'Text'" }
+            },
+            {
+              "name": "raw",
+              "description": "Shows JSON on one line, as it arrived, instead of pretty-printed.",
+              "value": { "type": "boolean", "default": "false" }
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "value",
+                "description": "The text to show. A JSON object or array gets the Formatted/Raw switch and highlighting.",
+                "type": "string"
+              },
+              {
+                "name": "label",
+                "description": "The bar's caption for text that is not JSON.",
+                "type": "string"
+              },
+              {
+                "name": "raw",
+                "description": "Shows JSON on one line, as it arrived, instead of pretty-printed.",
+                "type": "boolean"
+              },
+              {
+                "name": "formatted",
+                "description": "The text as shown, which is also what Copy copies.",
+                "type": "string"
+              }
             ],
             "events": []
           }

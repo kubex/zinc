@@ -1231,12 +1231,49 @@
           "description": "Leads the label with a dot in the type colour.",
           "values": []
         },
+        {
+          "name": "size",
+          "description": "`small` fits a chip inline with body text or in a dense table row.",
+          "values": [{ "name": "small" }, { "name": "medium" }]
+        },
+        {
+          "name": "mono",
+          "description": "Sets the label in the monospace font, for identifiers such as subjects, channels and types.",
+          "values": []
+        },
         { "name": "flush", "values": [] },
         { "name": "flush-x", "values": [] },
         { "name": "flush-y", "values": [] }
       ],
       "references": [
         { "name": "Documentation", "url": "https://zinc.style/components/chip" }
+      ]
+    },
+    {
+      "name": "zn-code-viewer",
+      "description": "Code viewers show a block of text or JSON with line numbers, JSON highlighting and a copy button.\n---\n\n\n### **CSS Properties:**\n - **--zn-code-viewer-background** - The block's fill; dark in every theme by default. _(default: undefined)_\n- **--zn-code-viewer-max-height** - The height the code scrolls past. _(default: undefined)_\n\n### **CSS Parts:**\n - **base** - The viewer's wrapper.\n- **bar** - The bar above the code.\n- **code** - The `<pre>` holding the lines.",
+      "attributes": [
+        {
+          "name": "value",
+          "description": "The text to show. A JSON object or array gets the Formatted/Raw switch and highlighting.",
+          "values": []
+        },
+        {
+          "name": "label",
+          "description": "The bar's caption for text that is not JSON.",
+          "values": []
+        },
+        {
+          "name": "raw",
+          "description": "Shows JSON on one line, as it arrived, instead of pretty-printed.",
+          "values": []
+        }
+      ],
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://zinc.style/components/code-viewer"
+        }
       ]
     },
     {

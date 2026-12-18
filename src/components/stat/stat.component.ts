@@ -3,6 +3,7 @@ import {type CSSResultGroup, html, type PropertyValues, unsafeCSS} from 'lit';
 import {ifDefined} from "lit/directives/if-defined.js";
 import {keyed} from "lit/directives/keyed.js";
 import {property, state} from 'lit/decorators.js';
+import {repeat} from "lit/directives/repeat.js";
 import ZincElement from '../../internal/zinc-element';
 import type {IconColor} from '../icon';
 
@@ -84,6 +85,8 @@ export default class ZnStatsTile extends ZincElement {
   @property({type: Boolean, reflect: true}) loading = false;
 
   @state() private loaded = false;
+
+  private static readonly reel = [...'0123456789'].map(n => html`<span>${n}</span>`);
 
   private static readonly loadableKeys = ['caption', 'amount', 'description', 'previous', 'spark', 'sparkColor', 'tone'] as const;
 
@@ -208,8 +211,20 @@ export default class ZnStatsTile extends ZincElement {
     return html`<span class="neutral">No change</span>`;
   }
 
+  // Each digit is a reel of 0–9 shifted to its value, so a changed amount rolls into place
+  private renderRoll(text: string) {
+    const chars = [...text];
+    // Keyed from the right so units stay units when the amount gains or loses a digit
+    return html`<span class="roll" aria-hidden="true">${repeat(chars, (_, i) => chars.length - i, (char, i) => /\d/.test(char)
+      ? html`<span class="roll__digit"><span class="roll__reel"
+          style="transform: translateY(-${Number(char) * 10}%); transition-delay: ${Math.min(chars.length - 1 - i, 5) * 30}ms"
+        >${ZnStatsTile.reel}</span></span>`
+      : html`<span>${char}</span>`)}</span>`;
+  }
+
   private renderAmount() {
-    return html`<span class="value">${this.getDisplayAmount()}${this.icon ? html`
+    const text = String(this.getDisplayAmount());
+    return html`<span class="value"><span class="visually-hidden">${text}</span>${this.renderRoll(text)}${this.icon ? html`
       <zn-icon class="icon" src="${this.icon}" size="20" color="${ifDefined(this.iconColor)}"></zn-icon>` : null}</span>`;
   }
 

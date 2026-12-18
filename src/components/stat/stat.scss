@@ -461,3 +461,34 @@
     }
   }
 }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.roll {
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.roll__digit {
+  height: 1lh;
+  overflow: clip;
+}
+
+.roll__reel {
+  display: flex;
+  flex-direction: column;
+  transition: transform 500ms var(--zn-ease-out);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

@@ -95,6 +95,26 @@ describe('<zn-stat>', () => {
     expect(el.selected).to.be.true;
     expect(button.getAttribute('aria-pressed')).to.equal('true');
   });
+
+  it('rolls each changed digit to its new value and keeps the amount readable', async () => {
+    const el = await fixture<ZnStatsTile>(html`<zn-stat amount="$2,941" style="--zn-ease-out: ease-out"></zn-stat>`);
+    const reels = () => [...el.shadowRoot!.querySelectorAll<HTMLElement>('.roll__reel')];
+
+    expect(el.shadowRoot!.querySelector('.visually-hidden')!.textContent).to.equal('$2,941');
+    expect(el.shadowRoot!.querySelector('.roll')!.getAttribute('aria-hidden')).to.equal('true');
+    expect(reels().map(r => r.style.transform)).to.deep.equal(
+      ['translateY(-20%)', 'translateY(-90%)', 'translateY(-40%)', 'translateY(-10%)']);
+    const units = reels()[3];
+    // A transition needs a computed style to start from
+    units.getBoundingClientRect();
+
+    el.amount = '$2,945';
+    await el.updateComplete;
+
+    expect(reels()[3]).to.equal(units);
+    expect(units.style.transform).to.equal('translateY(-50%)');
+    expect(units.getAnimations().length).to.equal(1);
+  });
 });
 
 describe('<zn-stat> data-url', () => {

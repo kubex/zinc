@@ -173,6 +173,24 @@ Use `layout="tile"` for a self-contained stat card: the caption, the amount, a f
 </zn-cols>
 ```
 
+### Changing Values
+
+When `amount` changes, each digit rolls to its new value. Separators and symbols stay still, and the amount appears instantly when reduced motion is preferred.
+
+```html:preview
+<zn-stat id="rolling-stat" layout="tile" caption="Orders today" amount="1,204"></zn-stat>
+<br>
+<zn-button id="rolling-stat-bump" size="small">Add orders</zn-button>
+
+<script>
+  document.getElementById('rolling-stat-bump').addEventListener('click', () => {
+    const stat = document.getElementById('rolling-stat');
+    const next = parseInt(stat.amount.replace(/,/g, '')) + Math.ceil(Math.random() * 400);
+    stat.amount = next.toLocaleString('en-GB');
+  });
+</script>
+```
+
 ### Selectable Tiles
 
 Add `selectable` to make a tile a toggle button, for tiles that filter the content below them, and `tone` for a coloured dot before the caption. `selected` sets the pressed state.

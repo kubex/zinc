@@ -1,3 +1,5 @@
+import {EASE_OUT, prefersReducedMotion} from './animate';
+
 export interface Point {
   x: number;
   y: number;
@@ -31,6 +33,8 @@ const TOUCH_HOLD = 300;
 // The band at a scroller's edge that scrolls it while dragging
 const SCROLL_EDGE = 40;
 const SCROLL_SPEED = 12;
+// How much a copied row grows as it's picked up
+const LIFT_SCALE = 1.02;
 
 /**
  * Drags with pointer events and a copy of the row following the pointer, rather than native drag and drop, which hands
@@ -44,6 +48,8 @@ export class PointerDrag<T> {
   private press: { source: T; pointerId: number; touch: boolean; origin: Point; hold?: number } | null = null;
   private ghost: HTMLElement | null = null;
   private ghostOffset: Point = {x: 0, y: 0};
+  // A copy of the row, which lifts as it's picked up and settles into the row's place when dropped
+  private copied = false;
   private shield: HTMLElement | null = null;
   private scroller: Element | null = null;
   private scrollFrame = 0;
@@ -171,7 +177,9 @@ export class PointerDrag<T> {
     if (ghost) container.append(ghost);
     this.ghost = ghost;
     this.shield = shield;
+    this.copied = !!ghost && !custom;
     this.placeGhost();
+    if (this.copied) this.lift(ghost!, row);
 
     getSelection()?.removeAllRanges();
     this.isDragging = true;
@@ -210,7 +218,41 @@ export class PointerDrag<T> {
 
   private placeGhost() {
     if (!this.ghost) return;
-    this.ghost.style.transform = `translate(${this.point.x - this.ghostOffset.x}px, ${this.point.y - this.ghostOffset.y}px)`;
+    // The translate property rather than transform, so the lift's scale doesn't scale the position with it
+    this.ghost.style.translate = `${this.point.x - this.ghostOffset.x}px ${this.point.y - this.ghostOffset.y}px`;
+  }
+
+  private lift(ghost: HTMLElement, row: HTMLElement) {
+    // Grows about the point held, so it stays under the pointer
+    ghost.style.transformOrigin = `${this.ghostOffset.x}px ${this.ghostOffset.y}px`;
+    ghost.style.scale = String(LIFT_SCALE);
+    if (prefersReducedMotion()) return;
+    ghost.animate(
+      [{scale: 1, boxShadow: getComputedStyle(row).boxShadow}, {scale: LIFT_SCALE, boxShadow: ghost.style.boxShadow}],
+      {duration: 150, easing: EASE_OUT}
+    );
+  }
+
+  // Flies the copy into the row's place, with the row hidden under it until it lands
+  private settle(ghost: HTMLElement) {
+    const source = this.press?.source;
+    const row = source === undefined ? null : this.handlers.row(source);
+    const rect = row?.isConnected ? row.getBoundingClientRect() : null;
+    if (!row || !rect?.width || prefersReducedMotion()) {
+      ghost.remove();
+      return;
+    }
+    // Where the row comes to rest, if it's still sliding into place
+    const slide = new DOMMatrixReadOnly(getComputedStyle(row).transform);
+    const to = `${rect.left - slide.m41}px ${rect.top - slide.m42}px`;
+    const hide = row.animate([{opacity: 0}, {opacity: 0}], {duration: 200});
+    ghost.animate(
+      [{}, {translate: to, scale: 1, boxShadow: getComputedStyle(row).boxShadow, opacity: 1}],
+      {duration: 200, easing: EASE_OUT, fill: 'forwards'}
+    ).finished.then(() => {
+      ghost.remove();
+      hide.cancel();
+    }, () => ghost.remove());
   }
 
   // Scrolls the scroller while the pointer sits in the band at either end of it
@@ -242,12 +284,15 @@ export class PointerDrag<T> {
     this.isDragging = false;
     cancelAnimationFrame(this.scrollFrame);
     window.removeEventListener('keydown', this.onKeyDown, true);
-    this.ghost?.remove();
     this.shield?.remove();
-    this.ghost = null;
     this.shield = null;
     this.scroller = null;
     this.handlers.end(this.point, cancel);
+    // After end, which puts the row where it was dropped
+    const ghost = this.ghost;
+    this.ghost = null;
+    if (ghost && this.copied) this.settle(ghost);
+    else ghost?.remove();
   }
 
   // Stops tracking the press, whether or not it became a drag

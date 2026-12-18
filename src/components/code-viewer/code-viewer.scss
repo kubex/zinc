@@ -1,0 +1,148 @@
+@use "../../wc";
+
+:host {
+  display: block;
+  min-height: 0;
+}
+
+.code {
+  --code-bg: var(--zn-code-viewer-background, rgb(13, 23, 56));
+  --code-text: #e8eef7;
+  --code-muted: #a9b7cb;
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  color: var(--code-text);
+  background: var(--code-bg);
+}
+
+.code__bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 6px 0 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.code__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--zn-font-family-mono, monospace);
+  font-size: 11px;
+  color: var(--code-muted);
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font: inherit;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+.code__format {
+  display: flex;
+  padding: 2px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+
+  button {
+    height: 20px;
+    padding: 0 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--code-muted);
+
+    &[aria-pressed="true"] {
+      color: var(--code-bg);
+      background: var(--code-text);
+    }
+  }
+}
+
+.code__copy {
+  display: flex;
+  margin-left: auto;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--code-text);
+  outline-offset: 1px;
+}
+
+pre {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: var(--zn-code-viewer-max-height, none);
+  margin: 0;
+  padding: 10px 12px;
+  overflow: auto;
+  font-family: var(--zn-font-family-mono, monospace);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  counter-reset: line;
+}
+
+.line {
+  display: block;
+  padding-left: 36px;
+  text-indent: -36px;
+
+  &::before {
+    counter-increment: line;
+    content: counter(line);
+    display: inline-block;
+    width: 28px;
+    margin-right: 8px;
+    text-indent: 0;
+    text-align: right;
+    color: rgba(255, 255, 255, 0.3);
+    user-select: none;
+  }
+}
+
+.t-key {
+  color: #9abffe;
+}
+
+.t-str {
+  color: #3ddc97;
+}
+
+.t-num {
+  color: #ffc857;
+}
+
+.t-null {
+  color: var(--code-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .code__copy:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .code__format button:not([aria-pressed="true"]):hover {
+    color: var(--code-text);
+  }
+}

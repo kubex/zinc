@@ -11,6 +11,7 @@ export { default as ChatMessage } from './components/chat-message';
 export { default as ChatMessageAttachment } from './components/chat-message-attachment';
 export { default as Chip } from './components/chip';
 export { default as Well } from './components/well';
+export { default as CodeViewer } from './components/code-viewer';
 export { default as CopyButton } from './components/copy-button';
 export { default as DataTable } from './components/data-table';
 export { default as ReportTable } from './components/report-table';

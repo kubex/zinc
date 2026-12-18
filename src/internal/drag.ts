@@ -233,7 +233,7 @@ export class PointerDrag<T> {
     );
   }
 
-  // Flies the copy into the row's place, with the row hidden under it until it lands
+  // Flies the copy into the row's place, with the row hidden under it until it nearly lands
   private settle(ghost: HTMLElement) {
     const source = this.press?.source;
     const row = source === undefined ? null : this.handlers.row(source);
@@ -245,10 +245,12 @@ export class PointerDrag<T> {
     // Where the row comes to rest, if it's still sliding into place
     const slide = new DOMMatrixReadOnly(getComputedStyle(row).transform);
     const to = `${rect.left - slide.m41}px ${rect.top - slide.m42}px`;
-    const hide = row.animate([{opacity: 0}, {opacity: 0}], {duration: 200});
+    // Crossfades into the row as it lands, as the copy can be out of date, such as a priority list's old number
+    const timing = {duration: 240, easing: EASE_OUT};
+    const hide = row.animate([{opacity: 0}, {opacity: 0, offset: 0.85}, {opacity: 1}], timing);
     ghost.animate(
-      [{}, {translate: to, scale: 1, boxShadow: getComputedStyle(row).boxShadow, opacity: 1}],
-      {duration: 200, easing: EASE_OUT, fill: 'forwards'}
+      [{}, {opacity: getComputedStyle(ghost).opacity, offset: 0.85}, {translate: to, scale: 1, boxShadow: getComputedStyle(row).boxShadow, opacity: 0}],
+      {...timing, fill: 'forwards'}
     ).finished.then(() => {
       ghost.remove();
       hide.cancel();

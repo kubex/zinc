@@ -1,4 +1,5 @@
 import {classMap} from 'lit/directives/class-map.js';
+import {collapseOut} from '../../internal/animate';
 import {type CSSResultGroup, html, unsafeCSS} from 'lit';
 import {OverlayScrollbarController} from '../../internal/overlay-scrollbar';
 import {type Point, PointerDrag} from '../../internal/drag';
@@ -79,6 +80,12 @@ export default class ZnKanban extends ZincElement {
 
   get columns() {
     return [...this.querySelectorAll<ZnKanbanColumn>(':scope > zn-kanban-column')];
+  }
+
+  /** Collapses a card out of its column, then removes it. */
+  async removeItem(item: ZnKanbanItem) {
+    await collapseOut(item);
+    item.remove();
   }
 
   private _syncScrollEdges = () => {

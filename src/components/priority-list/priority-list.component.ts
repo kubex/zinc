@@ -1,5 +1,6 @@
 import {classMap} from "lit/directives/class-map.js";
 import {clipCornerRadius, ReorderController} from '../../internal/reorder';
+import {collapseOut} from '../../internal/animate';
 import {type CSSResultGroup, html, type PropertyValues, unsafeCSS} from 'lit';
 import {
   FormControlController,
@@ -320,6 +321,16 @@ export default class ZnPriorityList extends ZincElement implements ZincFormContr
   applyReorder(keys: string[]) {
     this._value = keys;
     this._assignSlotNames();
+    this._syncHiddenInputs();
+    this.requestUpdate();
+  }
+
+  /** Collapses an item's row out of the list, then removes the item. */
+  async removeItem(key: string) {
+    const row = this.reorderRow(key);
+    if (row) await collapseOut(row);
+    this._item(key)?.remove();
+    this._value = this._value.filter(k => k !== key);
     this._syncHiddenInputs();
     this.requestUpdate();
   }

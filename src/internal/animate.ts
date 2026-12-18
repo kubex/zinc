@@ -32,6 +32,23 @@ function reduceKeyframes(keyframes: Keyframe[]): Keyframe[] {
   return keyframes.map(keyframe => Object.fromEntries(Object.entries(keyframe).filter(([key]) => kept.includes(key))));
 }
 
+/** Fades a list item out, then closes the space it held. It stays collapsed until the caller removes it. */
+export function collapseOut(el: HTMLElement) {
+  // A slotted item's gap comes from the slot's container, not its light DOM parent
+  const list = el.assignedSlot?.parentElement ?? el.parentElement;
+  const gap = list ? parseFloat(getComputedStyle(list).rowGap) || 0 : 0;
+  // Takes the flex gap with it, or the list closes all but that and then jumps
+  const margin = el.previousElementSibling ? 'marginTop' : 'marginBottom';
+  el.style.overflow = 'clip';
+  el.style.boxSizing = 'border-box';
+  el.style.pointerEvents = 'none';
+  return animateTo(el, [
+    {opacity: 1, height: `${el.offsetHeight}px`},
+    {opacity: 0, offset: 0.4},
+    {opacity: 0, height: '0px', paddingBlock: '0px', borderBlockWidth: '0px', [margin]: `${-gap}px`},
+  ], {duration: 240, easing: EASE_OUT, fill: 'forwards'});
+}
+
 /** Parses a CSS duration and returns the number of milliseconds. */
 export function parseDuration(delay: number | string) {
   delay = delay.toString().toLowerCase();

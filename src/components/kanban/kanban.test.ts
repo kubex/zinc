@@ -51,6 +51,20 @@ describe('<zn-kanban>', () => {
     expect(count(done)).to.equal('1');
   });
 
+  it('collapses a removed card out of its column', async () => {
+    const el = await board();
+    const [todo] = el.columns;
+    const item = todo.items[0] as ZnKanbanItem;
+
+    const removing = el.removeItem(item);
+    expect(item.isConnected).to.be.true;
+    await removing;
+    await todo.updateComplete;
+
+    expect(item.isConnected).to.be.false;
+    expect(count(todo)).to.equal('1');
+  });
+
   it('puts the item back when zn-move is cancelled', async () => {
     const el = await board();
     const [todo, done] = el.columns;

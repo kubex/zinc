@@ -21,6 +21,23 @@ describe('<zn-priority-list>', () => {
     expect(el.value).to.deep.equal(['alpha', 'beta', 'gamma']);
   });
 
+  it('collapses a removed item out of the list and drops it from the value', async () => {
+    const el = await fixture(html`
+      <zn-priority-list name="p">
+        <div value="alpha">Alpha</div>
+        <div value="beta">Beta</div>
+      </zn-priority-list>
+    `) as any;
+    await el.updateComplete;
+
+    await el.removeItem('alpha');
+    await el.updateComplete;
+
+    expect(el.querySelector('[value="alpha"]')).to.be.null;
+    expect(el.value).to.deep.equal(['beta']);
+    expect(el.shadowRoot.querySelectorAll('.priority-list__item').length).to.equal(1);
+  });
+
   it('should assign slot names to children based on value attribute', async () => {
     const el = await fixture(html`
       <zn-priority-list>

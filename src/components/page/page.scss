@@ -420,6 +420,26 @@ zn-navbar.page__navbar[hidden], .header[hidden] {
 // The tab content's zn-sp padding spaces the tabs from the content. Without a header, as with pills, the tabs take
 // the same gap from whatever sits above the page, and line up with that padding.
 .page__header--headless {
+  padding-top: var(--zn-page-headless-gap, var(--zn-base-gap, 0));
+}
+
+// Set on each page's own tabs, so they reach only the pages directly inside. A headless page in a sidebar page's tab
+// spaces its tabs from the heading as a page's own tab bar is, and a nested page's tab bar lines up with the
+// panels in it rather than overhanging them.
+.page__tabs {
+  --zn-page-headless-gap: var(--zn-base-gap, 0);
+  --zn-page-nested-tabs-inset: 0px;
+}
+
+:host([navigation-style="sidebar"]) .page__tabs {
+  --zn-page-nested-tabs-inset: var(--zn-base-gap, 0px);
+}
+
+:host([navigation-style="sidebar"]) .page__header:not(.page__header--headless) + .page__tabs {
+  --zn-page-headless-gap: var(--zn-page-header-padding-block, calc(var(--zn-base-px) * 3));
+}
+
+:host([navigation-style="pills"]) .page__header--headless {
   padding-top: var(--zn-base-gap, 0);
 }
 
@@ -581,12 +601,13 @@ zn-navbar.page__navbar:not([pill]) {
 
   // The tab bar is one fixed height too, whether or not it has expanding actions.
   zn-navbar.page__navbar:not([pill])::part(container) {
-    width: 100%;
+    width: calc(100% - 2 * var(--zn-page-nested-tabs-inset, 0px));
+    margin-inline: auto;
     height: var(--zn-page-nested-navbar-height, 40px);
   }
 
   zn-navbar.page__navbar:not([pill])::part(navbar) {
-    padding-inline: var(--zn-base-gap, 0);
+    padding-inline: calc(var(--zn-base-gap, 0px) - var(--zn-page-nested-tabs-inset, 0px));
   }
 }
 

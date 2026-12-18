@@ -1,5 +1,5 @@
 import {classMap} from 'lit/directives/class-map.js';
-import {collapseOut} from '../../internal/animate';
+import {collapseOut, EASE_OUT, prefersReducedMotion} from '../../internal/animate';
 import {type CSSResultGroup, html, unsafeCSS} from 'lit';
 import {OverlayScrollbarController} from '../../internal/overlay-scrollbar';
 import {type Point, PointerDrag} from '../../internal/drag';
@@ -88,6 +88,32 @@ export default class ZnKanban extends ZincElement {
     item.remove();
   }
 
+  // Cards a move shifts slide to their new places rather than jumping there. The dragged card's slot is left out, so
+  // it opens in place rather than sliding across from the column it left.
+  private _slide(move: () => void) {
+    if (prefersReducedMotion()) {
+      move();
+      return;
+    }
+    const cards = this.columns.flatMap(column => column.items).filter(card => card !== this._dragItem);
+    const before = new Map(cards.map(card => [card, card.getBoundingClientRect()]));
+    move();
+    for (const [card, was] of before) {
+      // Measured from rest, so a slide that interrupts another carries on from where the card is
+      this._slides.get(card)?.cancel();
+      const now = card.getBoundingClientRect();
+      const dx = was.left - now.left;
+      const dy = was.top - now.top;
+      if (!dx && !dy) continue;
+      this._slides.set(card, card.animate(
+        [{transform: `translate(${dx}px, ${dy}px)`}, {transform: 'none'}],
+        {duration: 150, easing: EASE_OUT}
+      ));
+    }
+  }
+
+  private _slides = new WeakMap<Element, Animation>();
+
   private _syncScrollEdges = () => {
     const scroller = this._scroller;
     if (!scroller) return;
@@ -115,16 +141,18 @@ export default class ZnKanban extends ZincElement {
     this._setTarget(column);
 
     const others = column.items.filter(other => other !== item);
+    // Hit-tests where each card rests, not where its slide has it, or a card sliding under the pointer swaps back
     const before = others.find(other => {
       const rect = other.getBoundingClientRect();
-      return point.y < rect.top + rect.height / 2;
+      const top = rect.top - new DOMMatrixReadOnly(getComputedStyle(other).transform).m42;
+      return point.y < top + rect.height / 2;
     });
     if (before) {
-      if (item.nextElementSibling !== before) before.before(item);
+      if (item.nextElementSibling !== before) this._slide(() => before.before(item));
     } else if (others.length === 0) {
-      if (item.parentElement !== column.container) column.container.append(item);
+      if (item.parentElement !== column.container) this._slide(() => column.container.append(item));
     } else if (others[others.length - 1].nextElementSibling !== item) {
-      others[others.length - 1].after(item);
+      this._slide(() => others[others.length - 1].after(item));
     }
   }
 
@@ -140,7 +168,7 @@ export default class ZnKanban extends ZincElement {
 
     const to = columnOf(item)!;
     if (cancel || !contains(this, point)) {
-      origin.container.insertBefore(item, origin.next);
+      this._slide(() => origin.container.insertBefore(item, origin.next));
       return;
     }
     if (item.parentElement === origin.container && item.nextElementSibling === origin.next) return;
@@ -148,7 +176,7 @@ export default class ZnKanban extends ZincElement {
     const index = to.items.indexOf(item);
     const event = this.emit('zn-move', {detail: {item, from: origin.column, to, index}});
     if (event.defaultPrevented) {
-      origin.container.insertBefore(item, origin.next);
+      this._slide(() => origin.container.insertBefore(item, origin.next));
     } else if (this.moveUri) {
       this._saveMove(item, origin, to, index);
     }
@@ -178,7 +206,7 @@ export default class ZnKanban extends ZincElement {
         || (response?.actions ?? []).some(action => action.action === 'alert' && action.style === 'error');
       if (!refused) return;
       // Its old neighbour may have moved meanwhile, leaving the end of its old place
-      origin.container.insertBefore(item, origin.next?.parentElement === origin.container ? origin.next : null);
+      this._slide(() => origin.container.insertBefore(item, origin.next?.parentElement === origin.container ? origin.next : null));
       this.emit('zn-error', {detail: {status: response?.status, message: 'The move was not saved'}});
     };
     form.addEventListener('complete', settle, {once: true});
@@ -209,7 +237,7 @@ export default class ZnKanban extends ZincElement {
   }
 }
 
-type Origin = {column: ZnKanbanColumn; container: Element; next: Element | null};
+interface Origin {column: ZnKanbanColumn; container: Element; next: Element | null}
 
 interface PageletResponse {
   status?: number;

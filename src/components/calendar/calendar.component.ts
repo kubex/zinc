@@ -547,7 +547,12 @@ export default class ZnCalendar extends ZincElement implements ZincFormControl {
 
   private _handleFocusOut = (event: FocusEvent) => {
     const next = event.relatedTarget as Node | null;
-    if (this._draft && next && !this.contains(next) && !this.shadowRoot!.contains(next)) this._closePopup();
+    if (!this._draft || !next || this.contains(next) || this.shadowRoot!.contains(next)) return;
+    // Safari doesn't focus a clicked button: focus falls back to the nearest focusable ancestor instead.
+    for (let node: Node | null = this.parentNode; node; node = node.parentNode ?? (node as ShadowRoot).host ?? null) {
+      if (node === next) return;
+    }
+    this._closePopup();
   };
 
   private _handleDocumentPointerDown = (event: PointerEvent) => {

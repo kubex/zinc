@@ -789,6 +789,25 @@ describe('<zn-calendar>', () => {
     expect(popup(el)).to.equal(null);
   });
 
+  it('should keep the popup open when focus falls back to an ancestor, as Safari does clicking a button', async () => {
+    const wrapper = await fixture(html`
+      <div tabindex="-1">
+        <zn-calendar view="day" date="2026-12-16" value=${value}></zn-calendar>
+      </div>`);
+    const el = wrapper.querySelector<ZnCalendar>('zn-calendar')!;
+    const grid = view(el, 'zn-calendar-time-grid') as HTMLElement & { updateComplete: Promise<boolean> };
+    await grid.updateComplete;
+
+    grid.shadowRoot!.querySelector<HTMLElement>('.block')!.click();
+    await el.updateComplete;
+    await aTimeout(50);
+    expect(popup(el)).to.not.equal(null);
+
+    (wrapper as HTMLElement).focus();
+    await el.updateComplete;
+    expect(popup(el)).to.not.equal(null);
+  });
+
   it('should remove an event by id', async () => {
     const el: ZnCalendar = await fixture(html`
       <zn-calendar value=${value}></zn-calendar>`);

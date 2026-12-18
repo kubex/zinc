@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="zn-cloak" lang="en" data-layout="component" data-zinc-version="2.0.72" data-build-id="1797587228780">
+<html class="zn-cloak" lang="en" data-layout="component" data-zinc-version="2.0.73" data-build-id="1797590059659">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -57,7 +57,7 @@
       <a class="topbar__logo" href="/">
         <img src="/assets/images/watermark.svg" alt="zinc" />
       </a>
-      <zn-badge class="sidebar-version">2.0.72</zn-badge>
+      <zn-badge class="sidebar-version">2.0.73</zn-badge>
 
       <button class="search-box" type="button" title="Press / to search" data-plugin="search">
         <zn-icon src="search" library="lucide" size="16"></zn-icon>
@@ -110,6 +110,7 @@
               <li><a href="/getting-started/example-layout">Example Layout</a></li>
               <li><a href="/getting-started/example-page">Example Page</a></li>
               <li><a href="/getting-started/shimmer-text">Shimmer Text</a></li>
+              <li><a href="/getting-started/motion">Motion</a></li>
             </ul>
           </li>
           <li>
@@ -737,9 +738,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-1154">
+            <div class="code-preview__source-group" id="code-preview-source-group-1158">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-1211"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
+                <pre><code class="language-html" id="code-block-1215"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
   <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>opening-hours<span class="token punctuation">"</span></span>
   <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>{
     "timezone": "Europe/London",
@@ -759,7 +760,7 @@
     ]
   }<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-schedule-builder</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-1211"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-1215"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -768,7 +769,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-1154"
+                aria-controls="code-preview-source-group-1158"
               >
                 Source
                 <svg
@@ -802,7 +803,7 @@
             <li>as the <code>schedule</code> property — the same data as a plain object;</li>
             <li>as the <code>zn-change</code> event, emitted whenever the schedule changes.</li>
           </ul>
-          <pre><code class="language-json" id="code-block-1212"><span class="token punctuation">{</span>
+          <pre><code class="language-json" id="code-block-1216"><span class="token punctuation">{</span>
   <span class="token property">"timezone"</span><span class="token operator">:</span> <span class="token string">"UTC"</span><span class="token punctuation">,</span>
   <span class="token property">"days"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
     <span class="token property">"mon"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token punctuation">{</span> <span class="token property">"start"</span><span class="token operator">:</span> <span class="token string">"08:00"</span><span class="token punctuation">,</span> <span class="token property">"end"</span><span class="token operator">:</span> <span class="token string">"18:00"</span> <span class="token punctuation">}</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
@@ -813,7 +814,7 @@
     <span class="token punctuation">{</span> <span class="token property">"label"</span><span class="token operator">:</span> <span class="token string">"Christmas Eve — early close"</span><span class="token punctuation">,</span> <span class="token property">"date"</span><span class="token operator">:</span> <span class="token string">"2026-12-24"</span><span class="token punctuation">,</span> <span class="token property">"ranges"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token punctuation">{</span> <span class="token property">"start"</span><span class="token operator">:</span> <span class="token string">"08:00"</span><span class="token punctuation">,</span> <span class="token property">"end"</span><span class="token operator">:</span> <span class="token string">"13:00"</span> <span class="token punctuation">}</span><span class="token punctuation">]</span> <span class="token punctuation">}</span>
   <span class="token punctuation">]</span>
 <span class="token punctuation">}</span>
-</code><zn-copy-button class="copy-code-button" from="code-block-1212"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-1216"></zn-copy-button></pre>
           <p>
             Ranges are always sorted, and overlapping or touching ranges are merged, so <code>08:00–12:00</code> plus
             <code>12:00–18:00</code> becomes a single <code>08:00–18:00</code>. Times are 24 hour
@@ -846,13 +847,13 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-1155">
+            <div class="code-preview__source-group" id="code-preview-source-group-1159">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-1213"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
+                <pre><code class="language-html" id="code-block-1217"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
   <span class="token attr-name">view</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>form<span class="token punctuation">"</span></span>
   <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>{"mon":["08:00-18:00"],"tue":["08:00-18:00"],"wed":["08:00-12:00","13:30-18:00"],"thu":["08:00-18:00"],"fri":["08:00-16:00"],"sat":["09:00-13:00"],"sun":[]}<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-schedule-builder</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-1213"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-1217"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -861,7 +862,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-1155"
+                aria-controls="code-preview-source-group-1159"
               >
                 Source
                 <svg
@@ -897,13 +898,13 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-1156">
+            <div class="code-preview__source-group" id="code-preview-source-group-1160">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-1214"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
+                <pre><code class="language-html" id="code-block-1218"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
   <span class="token attr-name">view</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>timeline<span class="token punctuation">"</span></span>
   <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>{"mon":["09:00-12:30","13:30-17:30"],"tue":["09:00-12:30","13:30-17:30"],"wed":["09:00-12:30","13:30-17:30"],"thu":["09:00-12:30","13:30-17:30"],"fri":["09:00-12:30","13:30-17:30"],"sat":["10:00-14:00"],"sun":[]}<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-schedule-builder</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-1214"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-1218"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -912,7 +913,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-1156"
+                aria-controls="code-preview-source-group-1160"
               >
                 Source
                 <svg
@@ -985,9 +986,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-1157">
+            <div class="code-preview__source-group" id="code-preview-source-group-1161">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-1215"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
+                <pre><code class="language-html" id="code-block-1219"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
   <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>tz-demo<span class="token punctuation">"</span></span>
   <span class="token attr-name">show-timezone</span>
   <span class="token attr-name">display-timezone</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Europe/London<span class="token punctuation">"</span></span>
@@ -1008,7 +1009,7 @@
   tzBuilder<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'zn-change'</span><span class="token punctuation">,</span> printTz<span class="token punctuation">)</span><span class="token punctuation">;</span>
   <span class="token function">printTz</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 </span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-1215"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-1219"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1017,7 +1018,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-1157"
+                aria-controls="code-preview-source-group-1161"
               >
                 Source
                 <svg
@@ -1110,16 +1111,16 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-1158">
+            <div class="code-preview__source-group" id="code-preview-source-group-1162">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-1216"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
+                <pre><code class="language-html" id="code-block-1220"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
   <span class="token attr-name">show-timezone</span>
   <span class="token attr-name">timezones</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>en<span class="token punctuation">"</span></span>
   <span class="token attr-name">display-timezone</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Europe/London<span class="token punctuation">"</span></span>
   <span class="token attr-name">view</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>form<span class="token punctuation">"</span></span>
   <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>{"timezone":"UTC","days":{"mon":["13:00-21:00"],"tue":["13:00-21:00"]}}<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-schedule-builder</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-1216"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-1220"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1128,7 +1129,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-1158"
+                aria-controls="code-preview-source-group-1162"
               >
                 Source
                 <svg
@@ -1164,16 +1165,16 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-1160">
+            <div class="code-preview__source-group" id="code-preview-source-group-1164">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-1217"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
+                <pre><code class="language-html" id="code-block-1221"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
   <span class="token attr-name">show-timezone</span>
   <span class="token attr-name">display-timezone</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>America/New_York<span class="token punctuation">"</span></span>
   <span class="token attr-name">timezones</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>UTC Europe/London America/New_York Asia/Tokyo<span class="token punctuation">"</span></span>
   <span class="token attr-name">view</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>form<span class="token punctuation">"</span></span>
   <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>{"timezone":"UTC","days":{"mon":["13:00-21:00"],"tue":["13:00-21:00"]}}<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-schedule-builder</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-1217"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-1221"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1182,7 +1183,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-1160"
+                aria-controls="code-preview-source-group-1164"
               >
                 Source
                 <svg
@@ -1236,9 +1237,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-1161">
+            <div class="code-preview__source-group" id="code-preview-source-group-1165">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-1218"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
+                <pre><code class="language-html" id="code-block-1222"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
   <span class="token attr-name">open-label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>On call<span class="token punctuation">"</span></span>
   <span class="token attr-name">closed-label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Off<span class="token punctuation">"</span></span>
   <span class="token attr-name">start-hour</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>8<span class="token punctuation">"</span></span>
@@ -1246,7 +1247,7 @@
   <span class="token attr-name">hide-summary</span>
   <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>{"mon":["09:00-17:00"],"tue":["09:00-17:00"],"wed":["09:00-17:00"],"thu":["09:00-17:00"],"fri":["09:00-13:00"]}<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-schedule-builder</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-1218"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-1222"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1255,7 +1256,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-1161"
+                aria-controls="code-preview-source-group-1165"
               >
                 Source
                 <svg
@@ -1287,15 +1288,15 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-1162">
+            <div class="code-preview__source-group" id="code-preview-source-group-1166">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-1219"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
+                <pre><code class="language-html" id="code-block-1223"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
   <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Opening hours<span class="token punctuation">"</span></span>
   <span class="token attr-name">help-text</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Customers can only book appointments during these hours.<span class="token punctuation">"</span></span>
   <span class="token attr-name">view</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>form<span class="token punctuation">"</span></span>
   <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>{"mon":["09:00-17:00"],"tue":["09:00-17:00"],"wed":["09:00-17:00"],"thu":["09:00-17:00"],"fri":["09:00-17:00"]}<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-schedule-builder</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-1219"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-1223"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1304,7 +1305,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-1162"
+                aria-controls="code-preview-source-group-1166"
               >
                 Source
                 <svg
@@ -1346,16 +1347,16 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-1163">
+            <div class="code-preview__source-group" id="code-preview-source-group-1167">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-1220"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
+                <pre><code class="language-html" id="code-block-1224"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
   <span class="token attr-name">start-hour</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>7<span class="token punctuation">"</span></span>
   <span class="token attr-name">end-hour</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>13<span class="token punctuation">"</span></span>
   <span class="token attr-name">interval</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>15<span class="token punctuation">"</span></span>
   <span class="token attr-name">hide-summary</span>
   <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>{"mon":["08:00-12:00"],"tue":["08:15-11:45"],"wed":["08:00-12:00"],"thu":["08:00-12:00"],"fri":["08:00-11:00"]}<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-schedule-builder</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-1220"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-1224"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1364,7 +1365,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-1163"
+                aria-controls="code-preview-source-group-1167"
               >
                 Source
                 <svg
@@ -1424,9 +1425,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-1164">
+            <div class="code-preview__source-group" id="code-preview-source-group-1168">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-1221"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
+                <pre><code class="language-html" id="code-block-1225"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
   <span class="token attr-name">view</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>form<span class="token punctuation">"</span></span>
   <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>{
     "days": {
@@ -1444,7 +1445,7 @@
     ]
   }<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-schedule-builder</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-1221"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-1225"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1453,7 +1454,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-1164"
+                aria-controls="code-preview-source-group-1168"
               >
                 Source
                 <svg
@@ -1488,15 +1489,15 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-1165">
+            <div class="code-preview__source-group" id="code-preview-source-group-1169">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-1222"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
+                <pre><code class="language-html" id="code-block-1226"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
   <span class="token attr-name">week-start</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>sun<span class="token punctuation">"</span></span>
   <span class="token attr-name">time-format</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>12<span class="token punctuation">"</span></span>
   <span class="token attr-name">view</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>form<span class="token punctuation">"</span></span>
   <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>{"mon":["08:00-18:00"],"sat":["09:00-13:00"],"sun":["10:00-16:00"]}<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-schedule-builder</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-1222"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-1226"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1505,7 +1506,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-1165"
+                aria-controls="code-preview-source-group-1169"
               >
                 Source
                 <svg
@@ -1543,14 +1544,14 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-1166">
+            <div class="code-preview__source-group" id="code-preview-source-group-1170">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-1223"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
+                <pre><code class="language-html" id="code-block-1227"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
   <span class="token attr-name">readonly</span>
   <span class="token attr-name">view</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>form<span class="token punctuation">"</span></span>
   <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>{"mon":["08:00-18:00"],"tue":["08:00-18:00"],"wed":["08:00-18:00"],"thu":["08:00-18:00"],"fri":["08:00-18:00"],"sat":["09:00-13:00"]}<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-schedule-builder</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-1223"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-1227"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1559,7 +1560,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-1166"
+                aria-controls="code-preview-source-group-1170"
               >
                 Source
                 <svg
@@ -1603,9 +1604,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-1167">
+            <div class="code-preview__source-group" id="code-preview-source-group-1171">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-1224"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
+                <pre><code class="language-html" id="code-block-1228"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
   <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>schedule-demo<span class="token punctuation">"</span></span>
   <span class="token attr-name">view</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>form<span class="token punctuation">"</span></span>
   <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">'</span>{"mon":["09:00-17:00"],"tue":["09:00-17:00"]}<span class="token punctuation">'</span></span><span class="token punctuation">&gt;</span></span>
@@ -1622,7 +1623,7 @@
   builder<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">'zn-change'</span><span class="token punctuation">,</span> print<span class="token punctuation">)</span><span class="token punctuation">;</span>
   <span class="token function">print</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 </span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-1224"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-1228"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1631,7 +1632,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-1167"
+                aria-controls="code-preview-source-group-1171"
               >
                 Source
                 <svg
@@ -1682,9 +1683,9 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-1168">
+            <div class="code-preview__source-group" id="code-preview-source-group-1172">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-1225"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>form</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>schedule-form<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+                <pre><code class="language-html" id="code-block-1229"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>form</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>schedule-form<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
   <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-schedule-builder</span>
     <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>opening-hours<span class="token punctuation">"</span></span>
     <span class="token attr-name">label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Opening hours<span class="token punctuation">"</span></span>
@@ -1706,7 +1707,7 @@
     <span class="token function">alert</span><span class="token punctuation">(</span>data<span class="token punctuation">.</span><span class="token function">get</span><span class="token punctuation">(</span><span class="token string">'opening-hours'</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
   <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 </span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-1225"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-1229"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1715,7 +1716,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-1168"
+                aria-controls="code-preview-source-group-1172"
               >
                 Source
                 <svg

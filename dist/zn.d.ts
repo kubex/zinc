@@ -1474,6 +1474,8 @@ declare module "internal/animate" {
      * Animates an element using keyframes. Returns a promise that resolves after the animation completes or gets canceled.
      */
     export function animateTo(el: Element, keyframes: Keyframe[], options?: KeyframeAnimationOptions): Promise<unknown>;
+    /** Fades a list item out, then closes the space it held. It stays collapsed until the caller removes it. */
+    export function collapseOut(el: HTMLElement): Promise<unknown>;
     /** Parses a CSS duration and returns the number of milliseconds. */
     export function parseDuration(delay: number | string): number;
     /** Tells if the user has enabled the "reduced motion" setting in their browser or OS. */
@@ -2081,6 +2083,7 @@ declare module "internal/drag" {
         private press;
         private ghost;
         private ghostOffset;
+        private copied;
         private shield;
         private scroller;
         private scrollFrame;
@@ -2102,6 +2105,8 @@ declare module "internal/drag" {
         private begin;
         private makeGhost;
         private placeGhost;
+        private lift;
+        private settle;
         private autoScroll;
         private finish;
         private release;
@@ -8475,6 +8480,7 @@ declare module "components/stat/stat.component" {
         /** Shows a `tile` as a placeholder. Set while `data-url` loads; the sparkline draws in once it clears. */
         loading: boolean;
         private loaded;
+        private static readonly reel;
         private static readonly loadableKeys;
         protected willUpdate(changed: PropertyValues): void;
         protected updated(changed: PropertyValues): void;
@@ -8486,6 +8492,7 @@ declare module "components/stat/stat.component" {
         diffText(): import("lit-html").TemplateResult<1> | null;
         private fromZero;
         private pointsDelta;
+        private renderRoll;
         private renderAmount;
         private renderValueFirst;
         private percentDelta;
@@ -11446,6 +11453,10 @@ declare module "components/kanban/kanban.component" {
         disconnectedCallback(): void;
         firstUpdated(): void;
         get columns(): ZnKanbanColumn[];
+        /** Collapses a card out of its column, then removes it. */
+        removeItem(item: ZnKanbanItem): Promise<void>;
+        private _slide;
+        private _slides;
         private _syncScrollEdges;
         private _handlePointerDown;
         private _startDrag;
@@ -12752,6 +12763,8 @@ declare module "components/priority-list/priority-list.component" {
         reorderKeys(): string[];
         /** @internal ReorderHost: renders the items in a new order. */
         applyReorder(keys: string[]): void;
+        /** Collapses an item's row out of the list, then removes the item. */
+        removeItem(key: string): Promise<void>;
         /** @internal ReorderHost: the row drawn for an item. */
         reorderRow(key: string): HTMLElement | null;
         /** @internal ReorderHost: whether an item is pinned where it is. */

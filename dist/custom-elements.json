@@ -29591,6 +29591,38 @@
               "readonly": true
             },
             {
+              "kind": "method",
+              "name": "removeItem",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "ZnKanbanItem"
+                  }
+                }
+              ],
+              "description": "Collapses a card out of its column, then removes it."
+            },
+            {
+              "kind": "method",
+              "name": "_slide",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "move",
+                  "type": {
+                    "text": "() => void"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "_slides",
+              "privacy": "private",
+              "default": "new WeakMap<Element, Animation>()"
+            },
+            {
               "kind": "field",
               "name": "_syncScrollEdges",
               "privacy": "private"
@@ -43000,6 +43032,19 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "removeItem",
+              "parameters": [
+                {
+                  "name": "key",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Collapses an item's row out of the list, then removes the item."
             },
             {
               "kind": "method",
@@ -58018,6 +58063,13 @@
             },
             {
               "kind": "field",
+              "name": "reel",
+              "privacy": "private",
+              "static": true,
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "loadableKeys",
               "privacy": "private",
               "static": true,
@@ -58083,6 +58135,19 @@
                 {
                   "name": "unit",
                   "default": "' pts'"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderRoll",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
                 }
               ]
             },
@@ -68456,7 +68521,7 @@
   "package": {
     "name": "@kubex/zinc",
     "description": "A collection of web components for building web applications based off of @shoelace-style/Shoelace",
-    "version": "2.0.72",
+    "version": "2.0.73",
     "author": "",
     "license": "MIT"
   }

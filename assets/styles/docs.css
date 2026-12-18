@@ -1259,3 +1259,10 @@ body[data-page^='/tokens/'] .table-wrapper td:first-child code {
 zn-container::part(base) {
   background-color: var(--zn-color-primary-50);
 }
+
+/* The theme wipe clips the new snapshot over the old one, so neither crossfades */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

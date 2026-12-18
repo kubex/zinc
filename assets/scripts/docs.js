@@ -127,10 +127,40 @@
 
     const root = document.documentElement;
     const mode = isDark() ? 'dark' : 'light';
-    root.setAttribute('t', 'openbyte');
-    root.setAttribute('m', mode);
-    root.setAttribute('data-density', density);
-    window.dispatchEvent(new CustomEvent('theme-change', {detail: {theme: 'openbyte', mode}}));
+    const apply = () =>
+    {
+      root.setAttribute('t', 'openbyte');
+      root.setAttribute('m', mode);
+      root.setAttribute('data-density', density);
+      window.dispatchEvent(new CustomEvent('theme-change', {detail: {theme: 'openbyte', mode}}));
+    };
+
+    const flipping = root.hasAttribute('m') && root.getAttribute('m') !== mode;
+    if(flipping && document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    {
+      wipe(apply);
+    }
+    else
+    {
+      apply();
+    }
+  }
+
+  // The new theme spreads out in a circle from the theme selector
+  function wipe(apply)
+  {
+    const rect = document.querySelector('#theme-selector')?.getBoundingClientRect();
+    const x = rect ? rect.left + rect.width / 2 : window.innerWidth;
+    const y = rect ? rect.top + rect.height / 2 : 0;
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+    document.startViewTransition(apply).ready.then(() =>
+    {
+      document.documentElement.animate(
+        {clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`]},
+        {duration: 500, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', pseudoElement: '::view-transition-new(root)'},
+      );
+    });
   }
 
   function updateSelection()

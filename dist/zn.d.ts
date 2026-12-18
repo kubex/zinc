@@ -16732,8 +16732,6 @@ declare module "components/key-value/key-value.component" {
         private _serialise;
         private _update;
         private _edit;
-        private get _reduceMotion();
-        private _easing;
         private _add;
         private _remove;
         private _renderValue;

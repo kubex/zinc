@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/JetBrains/web-types/master/schema/web-types.json",
   "name": "@kubex/zinc",
-  "version": "2.0.75",
+  "version": "2.0.76",
   "description-markup": "markdown",
   "contributions": {
     "html": {
@@ -8255,6 +8255,49 @@
           }
         },
         {
+          "name": "zn-menu-label",
+          "description": "A heading for a group of items in a `zn-menu`, or a section of an app sidebar. It is skipped by the menu's keyboard\nnavigation.\n\n---\n\n\n### **Slots:**\n - _default_ - The label text.\n- **actions** - Controls at the end of the heading, such as a settings dropdown's trigger. They stay faint until the heading is hovered or focused, or a dropdown among them is open.\n\n### **CSS Properties:**\n - **--zn-menu-label-padding** - Space around the label. _(default: undefined)_\n- **--zn-menu-label-color** - The label's text colour. _(default: undefined)_\n\n### **CSS Parts:**\n - **base** - The component's base wrapper.\n- **label** - The label text.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "variant",
+              "description": "The heading's look: a menu's, or an app sidebar's section heading.",
+              "value": {
+                "type": "'default' | 'navigation'",
+                "default": "'default'"
+              }
+            },
+            {
+              "name": "collapsed",
+              "description": "Draws a `navigation` heading as a dot, following the shell's sidebar (see setNavigationCollapsed).",
+              "value": { "type": "boolean", "default": "false" }
+            }
+          ],
+          "slots": [
+            { "name": "", "description": "The label text." },
+            {
+              "name": "actions",
+              "description": "Controls at the end of the heading, such as a settings dropdown's trigger. They stay faint until the heading is hovered or focused, or a dropdown among them is open."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "variant",
+                "description": "The heading's look: a menu's, or an app sidebar's section heading.",
+                "type": "'default' | 'navigation'"
+              },
+              {
+                "name": "collapsed",
+                "description": "Draws a `navigation` heading as a dot, following the shell's sidebar (see setNavigationCollapsed).",
+                "type": "boolean"
+              }
+            ],
+            "events": []
+          }
+        },
+        {
           "name": "zn-message-item",
           "description": "A row in a message list, such as an inbox: who it's from, when, a subject and a preview of the latest message.\n\n---\n\n\n### **Slots:**\n - **avatar** - An image or avatar shown at the start of the row.\n\n### **CSS Properties:**\n - **--zn-message-item-padding** - The row's padding. _(default: undefined)_\n\n### **CSS Parts:**\n - **base** - The component's base wrapper.\n- **caption** - Who the message is from, cut off with an ellipsis.\n- **meta** - The time or other detail at the end of the first line.\n- **subject** - The subject line.\n- **preview** - The preview of the latest message.",
           "doc-url": "",
@@ -8360,49 +8403,6 @@
               {
                 "name": "selected",
                 "description": "Whether zn-tabs has this row's panel open."
-              }
-            ],
-            "events": []
-          }
-        },
-        {
-          "name": "zn-menu-label",
-          "description": "A heading for a group of items in a `zn-menu`, or a section of an app sidebar. It is skipped by the menu's keyboard\nnavigation.\n\n---\n\n\n### **Slots:**\n - _default_ - The label text.\n- **actions** - Controls at the end of the heading, such as a settings dropdown's trigger. They stay faint until the heading is hovered or focused, or a dropdown among them is open.\n\n### **CSS Properties:**\n - **--zn-menu-label-padding** - Space around the label. _(default: undefined)_\n- **--zn-menu-label-color** - The label's text colour. _(default: undefined)_\n\n### **CSS Parts:**\n - **base** - The component's base wrapper.\n- **label** - The label text.",
-          "doc-url": "",
-          "attributes": [
-            {
-              "name": "variant",
-              "description": "The heading's look: a menu's, or an app sidebar's section heading.",
-              "value": {
-                "type": "'default' | 'navigation'",
-                "default": "'default'"
-              }
-            },
-            {
-              "name": "collapsed",
-              "description": "Draws a `navigation` heading as a dot, following the shell's sidebar (see setNavigationCollapsed).",
-              "value": { "type": "boolean", "default": "false" }
-            }
-          ],
-          "slots": [
-            { "name": "", "description": "The label text." },
-            {
-              "name": "actions",
-              "description": "Controls at the end of the heading, such as a settings dropdown's trigger. They stay faint until the heading is hovered or focused, or a dropdown among them is open."
-            }
-          ],
-          "events": [],
-          "js": {
-            "properties": [
-              {
-                "name": "variant",
-                "description": "The heading's look: a menu's, or an app sidebar's section heading.",
-                "type": "'default' | 'navigation'"
-              },
-              {
-                "name": "collapsed",
-                "description": "Draws a `navigation` heading as a dot, following the shell's sidebar (see setNavigationCollapsed).",
-                "type": "boolean"
               }
             ],
             "events": []
@@ -15037,62 +15037,6 @@
           }
         },
         {
-          "name": "zn-translation-field",
-          "description": "A field's source text beside the control that translates it.\n\n---\n\n\n### **Slots:**\n - _default_ - The control the translation is written in, such as a `zn-input` with the language code as its prefix.\n- **source** - The source text, shown read-only.\n- **actions** - Actions beside the label.\n\n### **CSS Parts:**\n - **base** - The component's base wrapper.\n- **source** - The box holding the source.",
-          "doc-url": "",
-          "attributes": [
-            { "name": "label", "value": { "type": "string", "default": "''" } },
-            {
-              "name": "source-code",
-              "description": "The source's language code, shown beside it.",
-              "value": { "type": "string", "default": "''" }
-            },
-            {
-              "name": "multiline",
-              "description": "For source text that runs over several lines, such as a message body.",
-              "value": { "type": "boolean", "default": "false" }
-            },
-            {
-              "name": "offset",
-              "description": "Lines the source up with a control that has a toolbar above it, such as a compact `zn-editor`.",
-              "value": { "type": "boolean", "default": "false" }
-            }
-          ],
-          "slots": [
-            {
-              "name": "",
-              "description": "The control the translation is written in, such as a `zn-input` with the language code as its prefix."
-            },
-            {
-              "name": "source",
-              "description": "The source text, shown read-only."
-            },
-            { "name": "actions", "description": "Actions beside the label." }
-          ],
-          "events": [],
-          "js": {
-            "properties": [
-              { "name": "label", "type": "string" },
-              {
-                "name": "sourceCode",
-                "description": "The source's language code, shown beside it.",
-                "type": "string"
-              },
-              {
-                "name": "multiline",
-                "description": "For source text that runs over several lines, such as a message body.",
-                "type": "boolean"
-              },
-              {
-                "name": "offset",
-                "description": "Lines the source up with a control that has a toolbar above it, such as a compact `zn-editor`.",
-                "type": "boolean"
-              }
-            ],
-            "events": []
-          }
-        },
-        {
           "name": "zn-tooltip",
           "description": "The Tooltip component is used to display additional information when a user hovers over or clicks\non an element.\n\n---\n\n\n### **Events:**\n - **zn-show** - Emitted when the tooltip is shown.\n- **zn-after-show** - Emitted after the tooltip is shown.\n- **zn-hide** - Emitted when the tooltip is hidden.\n- **zn-after-hide** - Emitted after the tooltip is hidden.\n\n### **Slots:**\n - _default_ - The content of the tooltip\n- **anchor** - The anchor the tooltip is attached to.",
           "doc-url": "",
@@ -15193,6 +15137,62 @@
                 "description": "Emitted after the tooltip is hidden."
               }
             ]
+          }
+        },
+        {
+          "name": "zn-translation-field",
+          "description": "A field's source text beside the control that translates it.\n\n---\n\n\n### **Slots:**\n - _default_ - The control the translation is written in, such as a `zn-input` with the language code as its prefix.\n- **source** - The source text, shown read-only.\n- **actions** - Actions beside the label.\n\n### **CSS Parts:**\n - **base** - The component's base wrapper.\n- **source** - The box holding the source.",
+          "doc-url": "",
+          "attributes": [
+            { "name": "label", "value": { "type": "string", "default": "''" } },
+            {
+              "name": "source-code",
+              "description": "The source's language code, shown beside it.",
+              "value": { "type": "string", "default": "''" }
+            },
+            {
+              "name": "multiline",
+              "description": "For source text that runs over several lines, such as a message body.",
+              "value": { "type": "boolean", "default": "false" }
+            },
+            {
+              "name": "offset",
+              "description": "Lines the source up with a control that has a toolbar above it, such as a compact `zn-editor`.",
+              "value": { "type": "boolean", "default": "false" }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The control the translation is written in, such as a `zn-input` with the language code as its prefix."
+            },
+            {
+              "name": "source",
+              "description": "The source text, shown read-only."
+            },
+            { "name": "actions", "description": "Actions beside the label." }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              { "name": "label", "type": "string" },
+              {
+                "name": "sourceCode",
+                "description": "The source's language code, shown beside it.",
+                "type": "string"
+              },
+              {
+                "name": "multiline",
+                "description": "For source text that runs over several lines, such as a message body.",
+                "type": "boolean"
+              },
+              {
+                "name": "offset",
+                "description": "Lines the source up with a control that has a toolbar above it, such as a compact `zn-editor`.",
+                "type": "boolean"
+              }
+            ],
+            "events": []
           }
         },
         {

@@ -33037,6 +33037,132 @@
     },
     {
       "kind": "javascript-module",
+      "path": "components/menu-label/menu-label.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ZnMenuLabel",
+          "cssProperties": [
+            {
+              "description": "Space around the label.",
+              "name": "--zn-menu-label-padding"
+            },
+            {
+              "description": "The label's text colour.",
+              "name": "--zn-menu-label-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The component's base wrapper.",
+              "name": "base"
+            },
+            {
+              "description": "The label text.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The label text.",
+              "name": ""
+            },
+            {
+              "description": "Controls at the end of the heading, such as a settings dropdown's trigger. They stay faint until the heading is hovered or focused, or a dropdown among them is open.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "variant",
+              "type": {
+                "text": "'default' | 'navigation'"
+              },
+              "default": "'default'",
+              "description": "The heading's look: a menu's, or an app sidebar's section heading.",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "collapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Draws a `navigation` heading as a dot, following the shell's sidebar (see setNavigationCollapsed).",
+              "attribute": "collapsed",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hasSlotController",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, 'actions')"
+            },
+            {
+              "kind": "field",
+              "name": "stopFollowingNavigation",
+              "type": {
+                "text": "() => void | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleVariantChange"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "'default' | 'navigation'"
+              },
+              "default": "'default'",
+              "description": "The heading's look: a menu's, or an app sidebar's section heading.",
+              "fieldName": "variant"
+            },
+            {
+              "name": "collapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Draws a `navigation` heading as a dot, following the shell's sidebar (see setNavigationCollapsed).",
+              "fieldName": "collapsed"
+            }
+          ],
+          "superclass": {
+            "name": "ZincElement",
+            "module": "/src/internal/zinc-element"
+          },
+          "summary": "A heading for a group of items in a `zn-menu`, or a section of an app sidebar. It is skipped by the menu's keyboard\nnavigation.",
+          "tagNameWithoutPrefix": "menu-label",
+          "tagName": "zn-menu-label",
+          "customElement": true,
+          "jsDoc": "/**\n * @summary A heading for a group of items in a `zn-menu`, or a section of an app sidebar. It is skipped by the menu's keyboard\n * navigation.\n * @documentation https://zinc.style/components/menu\n * @status experimental\n * @since 1.0\n *\n * @slot - The label text.\n * @slot actions - Controls at the end of the heading, such as a settings dropdown's trigger. They stay faint until the\n * heading is hovered or focused, or a dropdown among them is open.\n *\n * @csspart base - The component's base wrapper.\n * @csspart label - The label text.\n *\n * @cssproperty --zn-menu-label-padding - Space around the label.\n * @cssproperty --zn-menu-label-color - The label's text colour.\n */",
+          "documentation": "https://zinc.style/components/menu",
+          "status": "experimental",
+          "since": "1.0"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "ZnMenuLabel",
+            "module": "components/menu-label/menu-label.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "components/message-item/message-item.js",
       "declarations": [
         {
@@ -33326,132 +33452,6 @@
           "declaration": {
             "name": "ZnMessageItem",
             "module": "components/message-item/message-item.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "components/menu-label/menu-label.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "",
-          "name": "ZnMenuLabel",
-          "cssProperties": [
-            {
-              "description": "Space around the label.",
-              "name": "--zn-menu-label-padding"
-            },
-            {
-              "description": "The label's text colour.",
-              "name": "--zn-menu-label-color"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The component's base wrapper.",
-              "name": "base"
-            },
-            {
-              "description": "The label text.",
-              "name": "label"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The label text.",
-              "name": ""
-            },
-            {
-              "description": "Controls at the end of the heading, such as a settings dropdown's trigger. They stay faint until the heading is hovered or focused, or a dropdown among them is open.",
-              "name": "actions"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "variant",
-              "type": {
-                "text": "'default' | 'navigation'"
-              },
-              "default": "'default'",
-              "description": "The heading's look: a menu's, or an app sidebar's section heading.",
-              "attribute": "variant",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "collapsed",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Draws a `navigation` heading as a dot, following the shell's sidebar (see setNavigationCollapsed).",
-              "attribute": "collapsed",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "hasSlotController",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new HasSlotController(this, 'actions')"
-            },
-            {
-              "kind": "field",
-              "name": "stopFollowingNavigation",
-              "type": {
-                "text": "() => void | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "handleVariantChange"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "variant",
-              "type": {
-                "text": "'default' | 'navigation'"
-              },
-              "default": "'default'",
-              "description": "The heading's look: a menu's, or an app sidebar's section heading.",
-              "fieldName": "variant"
-            },
-            {
-              "name": "collapsed",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Draws a `navigation` heading as a dot, following the shell's sidebar (see setNavigationCollapsed).",
-              "fieldName": "collapsed"
-            }
-          ],
-          "superclass": {
-            "name": "ZincElement",
-            "module": "/src/internal/zinc-element"
-          },
-          "summary": "A heading for a group of items in a `zn-menu`, or a section of an app sidebar. It is skipped by the menu's keyboard\nnavigation.",
-          "tagNameWithoutPrefix": "menu-label",
-          "tagName": "zn-menu-label",
-          "customElement": true,
-          "jsDoc": "/**\n * @summary A heading for a group of items in a `zn-menu`, or a section of an app sidebar. It is skipped by the menu's keyboard\n * navigation.\n * @documentation https://zinc.style/components/menu\n * @status experimental\n * @since 1.0\n *\n * @slot - The label text.\n * @slot actions - Controls at the end of the heading, such as a settings dropdown's trigger. They stay faint until the\n * heading is hovered or focused, or a dropdown among them is open.\n *\n * @csspart base - The component's base wrapper.\n * @csspart label - The label text.\n *\n * @cssproperty --zn-menu-label-padding - Space around the label.\n * @cssproperty --zn-menu-label-color - The label's text colour.\n */",
-          "documentation": "https://zinc.style/components/menu",
-          "status": "experimental",
-          "since": "1.0"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "ZnMenuLabel",
-            "module": "components/menu-label/menu-label.js"
           }
         }
       ]
@@ -65086,143 +65086,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "components/translation-field/translation-field.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "",
-          "name": "ZnTranslationField",
-          "cssParts": [
-            {
-              "description": "The component's base wrapper.",
-              "name": "base"
-            },
-            {
-              "description": "The box holding the source.",
-              "name": "source"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The control the translation is written in, such as a `zn-input` with the language code as its prefix.",
-              "name": ""
-            },
-            {
-              "description": "The source text, shown read-only.",
-              "name": "source"
-            },
-            {
-              "description": "Actions beside the label.",
-              "name": "actions"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "sourceCode",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The source's language code, shown beside it.",
-              "attribute": "source-code"
-            },
-            {
-              "kind": "field",
-              "name": "multiline",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "For source text that runs over several lines, such as a message body.",
-              "attribute": "multiline",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "offset",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Lines the source up with a control that has a toolbar above it, such as a compact `zn-editor`.",
-              "attribute": "offset",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "fieldName": "label"
-            },
-            {
-              "name": "source-code",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The source's language code, shown beside it.",
-              "fieldName": "sourceCode"
-            },
-            {
-              "name": "multiline",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "For source text that runs over several lines, such as a message body.",
-              "fieldName": "multiline"
-            },
-            {
-              "name": "offset",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Lines the source up with a control that has a toolbar above it, such as a compact `zn-editor`.",
-              "fieldName": "offset"
-            }
-          ],
-          "superclass": {
-            "name": "ZincElement",
-            "module": "/src/internal/zinc-element"
-          },
-          "summary": "A field's source text beside the control that translates it.",
-          "tagNameWithoutPrefix": "translation-field",
-          "tagName": "zn-translation-field",
-          "customElement": true,
-          "jsDoc": "/**\n * @summary A field's source text beside the control that translates it.\n * @documentation https://zinc.style/components/translation-field\n * @status experimental\n * @since 1.0\n *\n * @slot - The control the translation is written in, such as a `zn-input` with the language code as its prefix.\n * @slot source - The source text, shown read-only.\n * @slot actions - Actions beside the label.\n *\n * @csspart base - The component's base wrapper.\n * @csspart source - The box holding the source.\n */",
-          "documentation": "https://zinc.style/components/translation-field",
-          "status": "experimental",
-          "since": "1.0"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "ZnTranslationField",
-            "module": "components/translation-field/translation-field.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "components/tooltip/tooltip.js",
       "declarations": [
         {
@@ -65531,6 +65394,143 @@
           "declaration": {
             "name": "ZnTooltip",
             "module": "components/tooltip/tooltip.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/translation-field/translation-field.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ZnTranslationField",
+          "cssParts": [
+            {
+              "description": "The component's base wrapper.",
+              "name": "base"
+            },
+            {
+              "description": "The box holding the source.",
+              "name": "source"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The control the translation is written in, such as a `zn-input` with the language code as its prefix.",
+              "name": ""
+            },
+            {
+              "description": "The source text, shown read-only.",
+              "name": "source"
+            },
+            {
+              "description": "Actions beside the label.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "sourceCode",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The source's language code, shown beside it.",
+              "attribute": "source-code"
+            },
+            {
+              "kind": "field",
+              "name": "multiline",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "For source text that runs over several lines, such as a message body.",
+              "attribute": "multiline",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "offset",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Lines the source up with a control that has a toolbar above it, such as a compact `zn-editor`.",
+              "attribute": "offset",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "source-code",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The source's language code, shown beside it.",
+              "fieldName": "sourceCode"
+            },
+            {
+              "name": "multiline",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "For source text that runs over several lines, such as a message body.",
+              "fieldName": "multiline"
+            },
+            {
+              "name": "offset",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Lines the source up with a control that has a toolbar above it, such as a compact `zn-editor`.",
+              "fieldName": "offset"
+            }
+          ],
+          "superclass": {
+            "name": "ZincElement",
+            "module": "/src/internal/zinc-element"
+          },
+          "summary": "A field's source text beside the control that translates it.",
+          "tagNameWithoutPrefix": "translation-field",
+          "tagName": "zn-translation-field",
+          "customElement": true,
+          "jsDoc": "/**\n * @summary A field's source text beside the control that translates it.\n * @documentation https://zinc.style/components/translation-field\n * @status experimental\n * @since 1.0\n *\n * @slot - The control the translation is written in, such as a `zn-input` with the language code as its prefix.\n * @slot source - The source text, shown read-only.\n * @slot actions - Actions beside the label.\n *\n * @csspart base - The component's base wrapper.\n * @csspart source - The box holding the source.\n */",
+          "documentation": "https://zinc.style/components/translation-field",
+          "status": "experimental",
+          "since": "1.0"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "ZnTranslationField",
+            "module": "components/translation-field/translation-field.js"
           }
         }
       ]
@@ -68492,7 +68492,7 @@
   "package": {
     "name": "@kubex/zinc",
     "description": "A collection of web components for building web applications based off of @shoelace-style/Shoelace",
-    "version": "2.0.75",
+    "version": "2.0.76",
     "author": "",
     "license": "MIT"
   }

@@ -717,3 +717,15 @@ zn-page-section-card.dragging,
   pointer-events: none;
   filter: drop-shadow(0 6px 16px rgba(var(--zn-shadow), 0.35));
 }
+
+@keyframes inspector-fade {
+  from {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inspector {
+    animation-name: inspector-fade;
+  }
+}

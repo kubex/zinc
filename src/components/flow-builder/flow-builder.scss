@@ -635,3 +635,15 @@
     cursor: pointer;
   }
 }
+
+@keyframes inspector-fade {
+  from {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inspector {
+    animation-name: inspector-fade;
+  }
+}

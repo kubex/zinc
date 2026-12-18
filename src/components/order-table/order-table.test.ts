@@ -22,7 +22,7 @@ describe('<zn-order-table>', () => {
     `);
 
     const titles = [...el.shadowRoot!.querySelectorAll('.summary-item-title')].map(t => t.textContent?.trim());
-    expect(titles).to.deep.equal(['Subtotal', 'Shipping', 'Tax', 'Discount', 'Grand Total']);
+    expect(titles).to.deep.equal(['Subtotal', 'Shipping', 'Tax', 'Discount', 'Grand total']);
   });
 
   it('should leave out a subtotal or shipping it is not given', async () => {
@@ -31,6 +31,6 @@ describe('<zn-order-table>', () => {
     `);
 
     const titles = [...el.shadowRoot!.querySelectorAll('.summary-item-title')].map(t => t.textContent?.trim());
-    expect(titles).to.deep.equal(['Tax', 'Grand Total']);
+    expect(titles).to.deep.equal(['Tax', 'Grand total']);
   });
 });

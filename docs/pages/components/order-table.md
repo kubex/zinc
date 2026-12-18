@@ -95,4 +95,4 @@ Pass the order as JSON, either in the `data` attribute or as the element's text 
 - An item with `sub` lines is a group: its own row is a heading, and the `sub` lines are listed under it.
 - `subtotal`, `shipping`, `tax`, `discount`, `total`, `paid` and `remaining` are shown as summary rows under the table when set. They are display strings, so format the currency yourself.
 
-Below 768px wide, each line is shown as a stacked card instead of a table row.
+Every column after the first is right-aligned and sized to its content, and the summary rows line up under the last column. On a screen too narrow for every column, the table scrolls sideways.

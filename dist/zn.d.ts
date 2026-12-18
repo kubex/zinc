@@ -8655,18 +8655,16 @@ declare module "components/progress-bar/index" {
 declare module "components/order-table/order-table.component" {
     import { type CSSResultGroup } from 'lit';
     import ZincElement from "internal/zinc-element";
+    interface OrderTableLine {
+        caption?: string;
+        summary?: string;
+        data: string[];
+    }
     interface OrderTableData {
         headers: string[];
-        items: {
-            caption?: string;
-            summary?: string;
-            data: string[];
-            sub?: {
-                caption?: string;
-                summary?: string;
-                data: string[];
-            }[];
-        }[];
+        items: (OrderTableLine & {
+            sub?: OrderTableLine[];
+        })[];
         subtotal?: string;
         shipping?: string;
         tax?: string;
@@ -8684,20 +8682,11 @@ declare module "components/order-table/order-table.component" {
     export default class ZnOrderTable extends ZincElement {
         static styles: CSSResultGroup;
         data: OrderTableData;
-        private isMobile;
-        private modifiedData;
         connectedCallback(): void;
-        disconnectedCallback(): void;
-        resizeEventHandler: () => void;
         render(): import("lit-html").TemplateResult<1>;
-        getHeaders(): import("lit-html").TemplateResult<1>;
-        getRows(): import("lit-html").TemplateResult<1>;
-        getCaption(item: any): import("lit-html").TemplateResult<1>;
-        getSubItems(item: any): import("lit-html").TemplateResult<1>;
-        getSummary(): import("lit-html").TemplateResult<1>;
-        private getMobileRows;
-        getMobileSubItems(item: any): import("lit-html").TemplateResult<1>;
-        getMobileCaption(item: any, extra: any): import("lit-html").TemplateResult<1>;
+        private renderGroup;
+        private renderLine;
+        private renderSummary;
     }
 }
 declare module "components/order-table/index" {

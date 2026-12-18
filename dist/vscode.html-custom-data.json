@@ -3,17 +3,6 @@
   "version": 1.1,
   "tags": [
     {
-      "name": "zn-action-bar",
-      "description": "Action bars put menus on the left and action buttons on the right.\n---\n",
-      "attributes": [],
-      "references": [
-        {
-          "name": "Documentation",
-          "url": "https://zinc.style/components/action-bar"
-        }
-      ]
-    },
-    {
       "name": "zn-absolute-container",
       "description": "The absolute container will take the total inner height of the content (positioned absolute), and set that\nas it's min height, Creating enough space to show the content.\n---\n\n\n### **Slots:**\n - _default_ - The default slot",
       "attributes": [],
@@ -68,6 +57,17 @@
         {
           "name": "Documentation",
           "url": "https://zinc.style/components/alert"
+        }
+      ]
+    },
+    {
+      "name": "zn-action-bar",
+      "description": "Action bars put menus on the left and action buttons on the right.\n---\n",
+      "attributes": [],
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://zinc.style/components/action-bar"
         }
       ]
     },
@@ -2235,36 +2235,6 @@
       ]
     },
     {
-      "name": "zn-empty-state",
-      "description": "Empty states explain that there is nothing to show and what users can do next.\n---\n\n\n### **Slots:**\n - _default_ - The default slot.",
-      "attributes": [
-        { "name": "icon", "values": [] },
-        { "name": "caption", "values": [] },
-        { "name": "description", "values": [] },
-        {
-          "name": "type",
-          "values": [
-            { "name": "error" },
-            { "name": "info" },
-            { "name": "primary" },
-            { "name": "''" }
-          ]
-        },
-        { "name": "padded", "values": [] },
-        {
-          "name": "tile",
-          "description": "Draws the icon small inside a tinted, rounded tile rather than as a large glyph.",
-          "values": []
-        }
-      ],
-      "references": [
-        {
-          "name": "Documentation",
-          "url": "https://zinc.style/components/empty-state"
-        }
-      ]
-    },
-    {
       "name": "zn-editor",
       "description": "Editors are Quill-based rich text fields for formatted content, images, attachments and more.\n---\n\n\n### **Slots:**\n - **help-text** - Text under the editor. Alternatively, use the `help-text` attribute.",
       "attributes": [
@@ -2343,6 +2313,36 @@
         {
           "name": "Documentation",
           "url": "https://zinc.style/components/editor"
+        }
+      ]
+    },
+    {
+      "name": "zn-empty-state",
+      "description": "Empty states explain that there is nothing to show and what users can do next.\n---\n\n\n### **Slots:**\n - _default_ - The default slot.",
+      "attributes": [
+        { "name": "icon", "values": [] },
+        { "name": "caption", "values": [] },
+        { "name": "description", "values": [] },
+        {
+          "name": "type",
+          "values": [
+            { "name": "error" },
+            { "name": "info" },
+            { "name": "primary" },
+            { "name": "''" }
+          ]
+        },
+        { "name": "padded", "values": [] },
+        {
+          "name": "tile",
+          "description": "Draws the icon small inside a tinted, rounded tile rather than as a large glyph.",
+          "values": []
+        }
+      ],
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://zinc.style/components/empty-state"
         }
       ]
     },
@@ -3714,28 +3714,6 @@
       ]
     },
     {
-      "name": "zn-menu-label",
-      "description": "A heading for a group of items in a `zn-menu`, or a section of an app sidebar. It is skipped by the menu's keyboard\nnavigation.\n---\n\n\n### **Slots:**\n - _default_ - The label text.\n- **actions** - Controls at the end of the heading, such as a settings dropdown's trigger. They stay faint until the heading is hovered or focused, or a dropdown among them is open.\n\n### **CSS Properties:**\n - **--zn-menu-label-padding** - Space around the label. _(default: undefined)_\n- **--zn-menu-label-color** - The label's text colour. _(default: undefined)_\n\n### **CSS Parts:**\n - **base** - The component's base wrapper.\n- **label** - The label text.",
-      "attributes": [
-        {
-          "name": "variant",
-          "description": "The heading's look: a menu's, or an app sidebar's section heading.",
-          "values": [{ "name": "default" }, { "name": "navigation" }]
-        },
-        {
-          "name": "collapsed",
-          "description": "Draws a `navigation` heading as a dot, following the shell's sidebar (see setNavigationCollapsed).",
-          "values": []
-        }
-      ],
-      "references": [
-        {
-          "name": "Documentation",
-          "url": "https://zinc.style/components/menu-label"
-        }
-      ]
-    },
-    {
       "name": "zn-message-item",
       "description": "A row in a message list, such as an inbox: who it's from, when, a subject and a preview of the latest message.\n---\n\n\n### **Slots:**\n - **avatar** - An image or avatar shown at the start of the row.\n\n### **CSS Properties:**\n - **--zn-message-item-padding** - The row's padding. _(default: undefined)_\n\n### **CSS Parts:**\n - **base** - The component's base wrapper.\n- **caption** - Who the message is from, cut off with an ellipsis.\n- **meta** - The time or other detail at the end of the first line.\n- **subject** - The subject line.\n- **preview** - The preview of the latest message.",
       "attributes": [
@@ -3792,6 +3770,28 @@
         {
           "name": "Documentation",
           "url": "https://zinc.style/components/message-item"
+        }
+      ]
+    },
+    {
+      "name": "zn-menu-label",
+      "description": "A heading for a group of items in a `zn-menu`, or a section of an app sidebar. It is skipped by the menu's keyboard\nnavigation.\n---\n\n\n### **Slots:**\n - _default_ - The label text.\n- **actions** - Controls at the end of the heading, such as a settings dropdown's trigger. They stay faint until the heading is hovered or focused, or a dropdown among them is open.\n\n### **CSS Properties:**\n - **--zn-menu-label-padding** - Space around the label. _(default: undefined)_\n- **--zn-menu-label-color** - The label's text colour. _(default: undefined)_\n\n### **CSS Parts:**\n - **base** - The component's base wrapper.\n- **label** - The label text.",
+      "attributes": [
+        {
+          "name": "variant",
+          "description": "The heading's look: a menu's, or an app sidebar's section heading.",
+          "values": [{ "name": "default" }, { "name": "navigation" }]
+        },
+        {
+          "name": "collapsed",
+          "description": "Draws a `navigation` heading as a dot, following the shell's sidebar (see setNavigationCollapsed).",
+          "values": []
+        }
+      ],
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://zinc.style/components/menu-label"
         }
       ]
     },
@@ -6750,6 +6750,34 @@
       ]
     },
     {
+      "name": "zn-translation-field",
+      "description": "A field's source text beside the control that translates it.\n---\n\n\n### **Slots:**\n - _default_ - The control the translation is written in, such as a `zn-input` with the language code as its prefix.\n- **source** - The source text, shown read-only.\n- **actions** - Actions beside the label.\n\n### **CSS Parts:**\n - **base** - The component's base wrapper.\n- **source** - The box holding the source.",
+      "attributes": [
+        { "name": "label", "values": [] },
+        {
+          "name": "source-code",
+          "description": "The source's language code, shown beside it.",
+          "values": []
+        },
+        {
+          "name": "multiline",
+          "description": "For source text that runs over several lines, such as a message body.",
+          "values": []
+        },
+        {
+          "name": "offset",
+          "description": "Lines the source up with a control that has a toolbar above it, such as a compact `zn-editor`.",
+          "values": []
+        }
+      ],
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://zinc.style/components/translation-field"
+        }
+      ]
+    },
+    {
       "name": "zn-tooltip",
       "description": "The Tooltip component is used to display additional information when a user hovers over or clicks\non an element.\n---\n\n\n### **Events:**\n - **zn-show** - Emitted when the tooltip is shown.\n- **zn-after-show** - Emitted after the tooltip is shown.\n- **zn-hide** - Emitted when the tooltip is hidden.\n- **zn-after-hide** - Emitted after the tooltip is hidden.\n\n### **Slots:**\n - _default_ - The content of the tooltip\n- **anchor** - The anchor the tooltip is attached to.",
       "attributes": [
@@ -6783,34 +6811,6 @@
         {
           "name": "Documentation",
           "url": "https://zinc.style/components/tooltip"
-        }
-      ]
-    },
-    {
-      "name": "zn-translation-field",
-      "description": "A field's source text beside the control that translates it.\n---\n\n\n### **Slots:**\n - _default_ - The control the translation is written in, such as a `zn-input` with the language code as its prefix.\n- **source** - The source text, shown read-only.\n- **actions** - Actions beside the label.\n\n### **CSS Parts:**\n - **base** - The component's base wrapper.\n- **source** - The box holding the source.",
-      "attributes": [
-        { "name": "label", "values": [] },
-        {
-          "name": "source-code",
-          "description": "The source's language code, shown beside it.",
-          "values": []
-        },
-        {
-          "name": "multiline",
-          "description": "For source text that runs over several lines, such as a message body.",
-          "values": []
-        },
-        {
-          "name": "offset",
-          "description": "Lines the source up with a control that has a toolbar above it, such as a compact `zn-editor`.",
-          "values": []
-        }
-      ],
-      "references": [
-        {
-          "name": "Documentation",
-          "url": "https://zinc.style/components/translation-field"
         }
       ]
     },

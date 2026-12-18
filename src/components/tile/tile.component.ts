@@ -1,3 +1,4 @@
+import {animateTo, EASE_OUT} from '../../internal/animate';
 import {classMap} from "lit/directives/class-map.js";
 import {type CSSResultGroup, type PropertyValues, unsafeCSS} from 'lit';
 import {HasSlotController} from "../../internal/slot";
@@ -78,10 +79,8 @@ export default class ZnTile extends ZincElement {
 
   protected updated(changed: PropertyValues<this>) {
     if (changed.get('loading') && !this.loading) {
-      this.shadowRoot!.querySelector('.tile__left')?.animate(
-        [{opacity: 0}, {opacity: 1}],
-        {duration: 200, easing: 'cubic-bezier(0.23, 1, 0.32, 1)'}
-      );
+      const left = this.shadowRoot!.querySelector('.tile__left');
+      if (left) animateTo(left, [{opacity: 0}, {opacity: 1}], {duration: 200, easing: EASE_OUT});
     }
   }
 

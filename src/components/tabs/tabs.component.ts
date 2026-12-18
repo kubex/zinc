@@ -1,3 +1,4 @@
+import {animateTo, EASE_OUT} from '../../internal/animate';
 import {type CSSResultGroup, html, type PropertyValues, unsafeCSS} from 'lit';
 import {deepQuerySelectorAll} from "../../utilities/query";
 import {
@@ -666,13 +667,8 @@ export default class ZnTabs extends ZincElement {
   // Started here rather than as a CSS animation, which would replay in every nested tab panel whenever an ancestor
   // panel is shown again. Opacity and translate only, so the compositor runs it without restyling the page.
   private _enterPanel(panel: Element) {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // keep in sync with --zn-ease-out
     // Offset upward: overflow past the top edge isn't scrollable, so a panel that just fits never flashes a scrollbar
-    panel.animate(reduceMotion ? [{opacity: 0}, {}] : [{opacity: 0, translate: '0 -4px'}, {}], {
-      duration: reduceMotion ? 150 : 160,
-      easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
-    });
+    animateTo(panel, [{opacity: 0, translate: '0 -4px'}, {}], {duration: 160, easing: EASE_OUT});
   }
 
   getActiveTab(): Element[] {

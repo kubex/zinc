@@ -1,3 +1,4 @@
+import {animateTo, EASE_OUT} from '../../internal/animate';
 import {classMap} from 'lit/directives/class-map.js';
 import {type CSSResultGroup, html, type PropertyValues, unsafeCSS} from 'lit';
 import {defaultValue} from '../../internal/default-value';
@@ -14,8 +15,6 @@ interface KeyValueRow {
   key: string;
   value: string;
 }
-
-const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
 
 /**
  * @summary Edits a list of name and value pairs, submitted as a JSON object.
@@ -168,14 +167,6 @@ export default class ZnKeyValue extends ZincElement implements ZincFormControl {
     this._update(rows);
   }
 
-  private get _reduceMotion(): boolean {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }
-
-  private _easing(): string {
-    return getComputedStyle(this).getPropertyValue('--zn-ease-out').trim() || EASE_OUT;
-  }
-
   private async _add() {
     this._update([...this._rows, this._emptyRow()]);
     await this.updateComplete;
@@ -183,11 +174,8 @@ export default class ZnKeyValue extends ZincElement implements ZincFormControl {
     const row = rows[rows.length - 1];
     if (!row) return;
     // Opacity and transform only: the new inputs render for the first time during these frames
-    row.animate(
-      this._reduceMotion
-        ? [{opacity: 0}, {opacity: 1}]
-        : [{opacity: 0, transform: 'translateY(-4px)'}, {opacity: 1, transform: 'translateY(0)'}],
-      {duration: this._reduceMotion ? 150 : 180, easing: this._easing()});
+    animateTo(row, [{opacity: 0, transform: 'translateY(-4px)'}, {opacity: 1, transform: 'translateY(0)'}],
+      {duration: 180, easing: EASE_OUT});
     const input = row.querySelector<ZnInput>('.key-value__key');
     await input?.updateComplete;
     input?.focus();
@@ -201,11 +189,9 @@ export default class ZnKeyValue extends ZincElement implements ZincFormControl {
     rowElement.style.pointerEvents = 'none';
     rowElement.style.overflow = 'hidden';
     const height = rowElement.getBoundingClientRect().height;
-    await rowElement.animate(
-      this._reduceMotion
-        ? [{opacity: 1}, {opacity: 0}]
-        : [{opacity: 1, transform: 'scale(1)', height: `${height}px`}, {opacity: 0, transform: 'scale(0.98)', height: '0px'}],
-      {duration: this._reduceMotion ? 150 : 220, easing: this._easing()}).finished.catch(() => undefined);
+    await animateTo(rowElement,
+      [{opacity: 1, transform: 'scale(1)', height: `${height}px`}, {opacity: 0, transform: 'scale(0.98)', height: '0px'}],
+      {duration: 220, easing: EASE_OUT});
     rowElement.style.pointerEvents = '';
     rowElement.style.overflow = '';
     this._update(this._rows.filter(r => r !== row));

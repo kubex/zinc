@@ -1,3 +1,4 @@
+import {animateTo, EASE_OUT} from '../../internal/animate';
 import {type CSSResultGroup, html, nothing, unsafeCSS} from 'lit';
 import {property, query, state} from 'lit/decorators.js';
 import {watch} from '../../internal/watch';
@@ -158,7 +159,7 @@ export default class ZnInfiniteScroll extends ZincElement {
   private fadeIn(from: Element | null) {
     for (let el = from; el; el = el.nextElementSibling) {
       if (el.slot) continue;
-      el.animate([{opacity: 0}, {opacity: 1}], {duration: 200, easing: 'cubic-bezier(0.23, 1, 0.32, 1)'});
+      animateTo(el, [{opacity: 0}, {opacity: 1}], {duration: 200, easing: EASE_OUT});
     }
   }
 

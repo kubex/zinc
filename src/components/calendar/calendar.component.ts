@@ -18,6 +18,7 @@ import {
   toDay,
   viewDays
 } from './calendar';
+import {animateTo, EASE_OUT} from '../../internal/animate';
 import {type CSSResultGroup, html, nothing, unsafeCSS} from 'lit';
 import {defaultValue} from '../../internal/default-value';
 import {formatClock, localTimezone, MINUTES_IN_DAY, type ScheduleDay} from '../schedule-builder/schedule';
@@ -522,10 +523,11 @@ export default class ZnCalendar extends ZincElement implements ZincFormControl {
     if (!this._revealPopup) return;
     this._revealPopup = false;
 
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.shadowRoot?.querySelector('.event-popup')?.animate(
-      still ? [{opacity: 0}, {opacity: 1}] : [{opacity: 0, transform: 'scale(0.96)'}, {opacity: 1, transform: 'none'}],
-      {duration: 150, easing: 'cubic-bezier(0.23, 1, 0.32, 1)'});
+    const popup = this.shadowRoot?.querySelector('.event-popup');
+    if (popup) {
+      animateTo(popup, [{opacity: 0, transform: 'scale(0.96)'}, {opacity: 1, transform: 'none'}],
+        {duration: 150, easing: EASE_OUT});
+    }
     this.shadowRoot?.querySelector<ZnInput | ZnButton>('.event-popup zn-input, .event-popup zn-button')?.focus();
   }
 

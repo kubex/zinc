@@ -927,7 +927,7 @@ describe('<zn-page>', () => {
     const header = page.shadowRoot!.querySelector<HTMLElement>('.page__header')!;
 
     expect(getComputedStyle(content).backgroundColor).to.equal('rgb(12, 34, 56)');
-    expect(getComputedStyle(header).backgroundColor).to.equal('rgba(12, 34, 56, 0.95)');
+    expect(getComputedStyle(header).backgroundColor).to.equal('rgb(12, 34, 56)');
   });
 
   it('uses the panel background for a page flagged as sitting in a panel', async () => {
@@ -947,7 +947,7 @@ describe('<zn-page>', () => {
     const header = page.shadowRoot!.querySelector<HTMLElement>('.page__header')!;
 
     expect(getComputedStyle(content).backgroundColor).to.equal('rgb(1, 2, 3)');
-    expect(getComputedStyle(header).backgroundColor).to.equal('rgba(1, 2, 3, 0.95)');
+    expect(getComputedStyle(header).backgroundColor).to.equal('rgb(1, 2, 3)');
   });
 
   it('uses the page surface background for active navigation items', async () => {

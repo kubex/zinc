@@ -82,6 +82,12 @@ export default class ZnChatMessage extends ZincElement {
   /** Marks the message as initiated by an agent (affects styling and grouping). */
   @property({type: Boolean, reflect: true, attribute: 'agent-initiated'}) agentInitiated = false;
 
+  /**
+   * Renders as a conversation bubble: no avatar, the sender and time inside the bubble, and
+   * agent messages aligned to the end.
+   */
+  @property({type: Boolean, reflect: true}) bubble = false;
+
   /** Hides the sender's name in the message header. */
   @property({type: Boolean, reflect: true, attribute: 'hide-sender'}) hideSender = false;
 
@@ -125,13 +131,15 @@ export default class ZnChatMessage extends ZincElement {
 
     return html`
       <div part="base" class="message">
-        <div part="avatar" class="message__avatar">
-          <zn-icon library="avatar" src="${this.avatar || this.sender}" size="36" round></zn-icon>
-        </div>
+        ${this.bubble ? nothing : html`
+          <div part="avatar" class="message__avatar">
+            <zn-icon library="avatar" src="${this.avatar || this.sender}" size="36" round></zn-icon>
+          </div>`}
         <div part="body" class="message__body">
-          ${sending ? null : this.renderHeader()}
+          ${sending || this.bubble ? null : this.renderHeader()}
           <div part="bubble" class="message__bubble ${sending ? 'message__bubble--sending' : ''}">
             <div class="message__main">
+              ${this.bubble && !sending ? this.renderHeader() : nothing}
               <div part="content" class="message__content">${this.renderContent()}</div>
               <slot
                 name="attachments"

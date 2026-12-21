@@ -118,6 +118,18 @@ the same side within a minute are grouped (the avatar and header are hidden on t
                  message="Can you take a look?"></zn-chat-message>
 ```
 
+### Bubble Layout
+
+Add `bubble` for a compact conversation layout: no avatar, the sender and time inside the bubble, and
+agent messages aligned to the end.
+
+```html:preview
+<zn-chat-message bubble sender="Customer" time="1718193420" customer-initiated
+                 message="I cancelled 3 weeks ago and you said I would get a refund."></zn-chat-message>
+<zn-chat-message bubble sender="J. Rivera" time="1718193540" agent-initiated
+                 message="Thanks. I can see the refund was approved but not sent. I have sent it now."></zn-chat-message>
+```
+
 ### Internal Note
 
 `action-type="internal"` tints the bubble and adds an INTERNAL badge to the header.

@@ -203,6 +203,49 @@
   background: var(--message-background, rgba(var(--zn-color-error), 0.12));
 }
 
+// Conversation layout: header inside the bubble, agent messages on the end side.
+:host([bubble]) {
+  --message-bubble-agent: rgba(var(--zn-text), 0.03);
+  --message-bubble-customer: rgba(var(--zn-text), 0.06);
+
+  .message__body {
+    flex: 0 1 auto;
+    max-width: 80%;
+  }
+
+  .message__header {
+    min-height: 0;
+  }
+
+  .message__sender {
+    @include wc.text-style(subheading-small);
+  }
+
+  .message__sender + .message__time::before {
+    content: '·';
+    margin-inline-end: var(--zn-spacing-x-small);
+  }
+
+  .message__main {
+    gap: var(--zn-spacing-2x-small);
+  }
+
+  .message__content,
+  .message__content ::slotted(*) {
+    @include wc.text-style(paragraph);
+  }
+
+  .message__bubble {
+    min-height: 0;
+    padding: calc(var(--zn-spacing-unit) * 1.5) var(--zn-spacing-small);
+    border-radius: calc(var(--zn-border-radius) * 2);
+  }
+}
+
+:host([bubble][agent-initiated]) .message {
+  justify-content: flex-end;
+}
+
 // Consecutive messages from the same participant are grouped together.
 :host(.message-continued) {
   .message {

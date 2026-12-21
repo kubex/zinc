@@ -25,6 +25,14 @@ describe('<zn-chat-message>', () => {
     expect(filled.shadowRoot!.querySelector('.message__footer--visible')).to.exist;
   });
 
+  it('should put the header inside the bubble and drop the avatar in the bubble layout', async () => {
+    const el = await fixture<LitElement>('<zn-chat-message bubble sender="Sam" time="1718193420">Hi</zn-chat-message>');
+    const root = el.shadowRoot!;
+
+    expect(root.querySelector('.message__avatar')).to.be.null;
+    expect(root.querySelector('.message__bubble .message__sender')?.textContent).to.equal('Sam');
+  });
+
   it('should render formatting and blocks chat styles', async () => {
     const content = await messageContent('<p><strong>Hi</strong></p><pre>code</pre><blockquote>quoted</blockquote>');
 

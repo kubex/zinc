@@ -499,6 +499,11 @@ $padding: 8px;
   --resizer-line: rgb(var(--zn-border-color));
 }
 
+// Gapped panes are already apart, so the grip alone marks the divider
+:host([gap]) #resizer::before {
+  display: none;
+}
+
 #split-nav li:focus-visible {
   outline: var(--zn-focus-ring);
   outline-offset: calc(-1 * var(--zn-focus-ring-width));

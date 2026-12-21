@@ -95,14 +95,12 @@ export default class ZnTypewriter extends ZincElement {
     this.emit('zn-finish');
   }
 
+  // No whitespace between top-level nodes: a consumer's inherited white-space: pre-* would render it as blank lines.
   render() {
-    return html`
-      <span part="base" class="typewriter">
+    return html`<span part="base" class="typewriter">
         <span class="typewriter__label">${this._text}</span>
-        <span aria-hidden="true">${this._text.slice(0, this._shown)}${this.done ? '' : html`<span part="caret" class="typewriter__caret"></span>`}</span>
-      </span>
-      <slot class="typewriter__source" @slotchange=${this._handleSlotChange}></slot>
-      <div class="typewriter__after" ?hidden=${!this.done}><slot name="after"></slot></div>
-    `;
+        <span aria-hidden="true" class="typewriter__typed">${this._text.slice(0, this._shown)}${this.done ? '' : html`<span part="caret" class="typewriter__caret"></span>`}</span>
+        <span aria-hidden="true" class="typewriter__space">${this._text}</span>
+      </span><slot class="typewriter__source" @slotchange=${this._handleSlotChange}></slot><div class="typewriter__after" ?hidden=${!this.done}><slot name="after"></slot></div>`;
   }
 }

@@ -4,9 +4,22 @@
   display: block;
 }
 
+.typewriter {
+  display: grid;
+}
+
 :host([padded]) .typewriter {
-  display: block;
   padding: var(--zn-base-gap);
+}
+
+// The full text, invisible under the typed text, holds the final size so the layout never reflows while typing
+.typewriter__typed,
+.typewriter__space {
+  grid-area: 1 / 1;
+}
+
+.typewriter__space {
+  visibility: hidden;
 }
 
 .typewriter__label {
@@ -23,6 +36,7 @@
   width: 2px;
   height: 1em;
   margin-inline-start: 1px;
+  margin-inline-end: -3px; // takes no inline space, so typed lines wrap where the full text does
   vertical-align: text-bottom;
   background: currentColor;
   animation: typewriter-caret 1s steps(1) infinite;

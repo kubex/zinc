@@ -21,6 +21,21 @@ describe('<zn-typewriter>', () => {
     expect(afterSlot(el).hidden).to.be.false;
   });
 
+  it('holds the size of the full text while typing', async () => {
+    const el = await fixture<ZnTypewriter>(html`
+      <zn-typewriter speed="5" max-duration="100" style="display: inline-block; max-width: 120px; white-space: pre-line">A sentence long enough to wrap onto more lines</zn-typewriter>
+    `);
+    await el.updateComplete;
+    const typing = el.getBoundingClientRect();
+
+    await oneEvent(el, 'zn-finish');
+    await el.updateComplete;
+    const finished = el.getBoundingClientRect();
+
+    expect([typing.width, typing.height]).to.deep.equal([finished.width, finished.height]);
+    expect(finished.height).to.equal(el.shadowRoot!.querySelector('.typewriter')!.getBoundingClientRect().height);
+  });
+
   it('gives assistive technology the full text straight away', async () => {
     const el = await fixture<ZnTypewriter>(html`<zn-typewriter speed="1000">Full sentence</zn-typewriter>`);
     await el.updateComplete;

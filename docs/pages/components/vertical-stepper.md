@@ -341,6 +341,27 @@ Tighten the space between steps with `--zn-vertical-stepper-gap`.
 </style>
 ```
 
+### Small
+
+Set `size="small"` for a dense sequence such as a log or trace: 20px markers, smaller text, tighter spacing, and the
+description set apart by space instead of a dash. Content below the caption drops to the small text size too.
+
+```html:preview
+<zn-vertical-stepper size="small" type="success" caption="Session" description="No active playbook" first>
+  <zn-icon slot="icon" src="check@lu" size="12"></zn-icon>
+  <zn-well size="small">
+    <zn-item key-value size="small" caption="Earlier messages">0</zn-item>
+  </zn-well>
+</zn-vertical-stepper>
+<zn-vertical-stepper size="small" type="success" caption="Playbook evaluator" description="No match">
+  <zn-icon slot="icon" src="check@lu" size="12"></zn-icon>
+  <div>No enabled playbooks</div>
+</zn-vertical-stepper>
+<zn-vertical-stepper size="small" caption="Post-turn triggers" description="No post-turn triggers configured" dashed last>
+  <zn-icon slot="icon" src="minus@lu" size="12"></zn-icon>
+</zn-vertical-stepper>
+```
+
 ## Integration Patterns
 
 ### Combined with Horizontal Stepper

@@ -290,6 +290,29 @@
     }
   }
 
+  // A dense label/value list, such as inside a well: rows sized by their text, values read on from the label
+  &--key-value.item--small {
+    min-height: 0;
+    padding: var(--zn-spacing-2x-small) 0;
+    gap: var(--zn-spacing-small);
+    align-items: center;
+
+    .item__headings {
+      width: 10rem;
+    }
+
+    .item__caption,
+    .item__content,
+    .item__content-inner {
+      font-size: inherit;
+      line-height: inherit;
+    }
+
+    .item__content-inner {
+      text-align: start;
+    }
+  }
+
   &--mono .item__content-inner {
     font-family: var(--zn-font-mono);
     font-size: 0.92em;

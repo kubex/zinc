@@ -85,6 +85,16 @@ panel so the dividers run edge to edge.
 </zn-panel>
 ```
 
+Add `size="small"` for a dense list nested in other content, such as a well: rows sized by their text, with the
+value reading on from the caption.
+
+```html:preview
+<zn-well size="small">
+  <zn-item key-value size="small" caption="Earlier messages">0</zn-item>
+  <zn-item key-value size="small" mono caption="custom_var">super string</zn-item>
+</zn-well>
+```
+
 ### Icons
 
 ```html:preview

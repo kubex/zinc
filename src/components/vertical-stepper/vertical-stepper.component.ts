@@ -22,6 +22,7 @@ import styles from './vertical-stepper.scss';
  * @property {boolean} dashed - When true, draws the marker's border dashed, for a step that is not yet final.
  * @property {boolean} highlightLine - When true, colours the line below this step's marker, joining it to the next step.
  * @property {boolean} stacked - When true, puts the description on its own line below the caption. Steps with sub-steps, and the sub-steps themselves, stack automatically.
+ * @property {string} size - `small` for dense sequences such as a log: smaller markers and text, tighter spacing, and the description set apart by space instead of a dash.
  *
  * @slot - Content below the caption and description, such as metadata or chips. Sub-steps wrapped in one element here render in a panel.
  * @slot icon - Optional slot for adding an icon or indicator before the step content.
@@ -53,6 +54,7 @@ export default class ZnVerticalStepper extends ZincElement {
   @property({ type: Boolean, reflect: true }) dashed = false;
   @property({ attribute: 'highlight-line', type: Boolean, reflect: true }) highlightLine = false;
   @property({ type: Boolean, reflect: true }) stacked = false;
+  @property({ reflect: true }) size: 'small' | 'medium' = 'medium';
 
   private readonly hasSlotController = new HasSlotController(this, '[default]', 'suffix', 'actions');
 

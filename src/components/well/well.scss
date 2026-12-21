@@ -18,9 +18,11 @@
   display: inline-flex;
 }
 
-// Without this the content's max-content width becomes the well's minimum size,
+// Without min-width the content's max-content width becomes the well's minimum size,
 // so a single long unbroken string (a token, a URL) widens the whole well.
+// Grows to fill, so the action slot sits at the end and size-contained children (zn-item) get a width.
 .well__content {
+  flex: 1 1 auto;
   min-width: 0;
 }
 
@@ -40,4 +42,9 @@
 .well__content--pre.well__content--break-long {
   white-space: pre-wrap;
   overflow-x: visible;
+}
+
+:host([size="small"]) .well {
+  padding: var(--zn-spacing-x-small) calc(var(--zn-spacing-unit) * 1.5);
+  border-radius: var(--zn-border-radius-medium, var(--zn-border-radius));
 }

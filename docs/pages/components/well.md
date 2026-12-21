@@ -33,6 +33,14 @@ Use the `icon` attribute to add an icon to the left side of the well content. Th
 <zn-well icon="cloud_upload">Automatically syncs to cloud storage</zn-well>
 ```
 
+### Small
+
+Set `size="small"` for tighter padding, for a well nested in dense content such as a step's details.
+
+```html:preview
+<zn-well size="small">Sorry, I'm not able to help with that request.</zn-well>
+```
+
 ### Inline Display
 
 Use the `inline` attribute to display the well as an inline-flex element, allowing it to flow with surrounding content.

@@ -84,7 +84,9 @@
     color: rgb(var(--zn-color-muted-text));
   }
 
+  // Pinned to the caption's line: stretched to a tall step's height, it would centre its controls mid-content
   &__actions {
+    align-self: flex-start;
     display: flex;
     flex-shrink: 0;
     flex-wrap: wrap;
@@ -107,6 +109,46 @@
 
   &__caption:not(:empty) + &__description:not(:empty)::before {
     content: " — ";
+  }
+}
+
+// Declared before the stacked rules, so a stacked small step still puts its description on its own line
+:host([size="small"]) {
+  --zn-vertical-stepper-marker-size: 20px;
+  --zn-vertical-stepper-gap: var(--zn-spacing-medium);
+  --zn-vertical-stepper-caption-font-size: var(--zn-font-size-small);
+  --zn-vertical-stepper-description-color: rgb(var(--zn-color-muted-text));
+
+  .vs {
+    gap: calc(var(--zn-spacing-unit) * 1.5);
+  }
+
+  .vs__icon {
+    font-size: 11px;
+  }
+
+  .vs__caption:not(:empty) + .vs__description:not(:empty) {
+    margin-inline-start: var(--zn-spacing-x-small);
+
+    &::before {
+      content: none;
+    }
+  }
+
+  .vs__content {
+    margin-top: var(--zn-spacing-x-small);
+    gap: calc(var(--zn-spacing-unit) * 1.5);
+    font-size: var(--zn-font-size-x-small);
+    line-height: 18px;
+  }
+
+  // Inline controls share the caption's 20px line instead of making it taller
+  .vs__suffix {
+    height: 20px;
+    margin-inline-start: var(--zn-spacing-small);
+    align-items: center;
+    align-content: center;
+    vertical-align: top;
   }
 }
 

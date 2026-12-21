@@ -28,6 +28,9 @@ export default class ZnWell extends ZincElement {
   /** Breaks long unbroken words, so they wrap instead of forcing the well wider. */
   @property({attribute: 'break-long', type: Boolean, reflect: true}) breakLong: boolean;
 
+  /** `small` tightens the padding, for a well nested in dense content such as a step's details. */
+  @property({reflect: true}) size: 'small' | 'medium' = 'medium';
+
   private readonly hasSlotController = new HasSlotController(this, '[default]', 'action');
 
   render() {

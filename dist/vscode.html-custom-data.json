@@ -14,17 +14,6 @@
       ]
     },
     {
-      "name": "zn-action-bar",
-      "description": "Action bars put menus on the left and action buttons on the right.\n---\n",
-      "attributes": [],
-      "references": [
-        {
-          "name": "Documentation",
-          "url": "https://zinc.style/components/action-bar"
-        }
-      ]
-    },
-    {
       "name": "zn-alert",
       "description": "Alerts display important messages inline or as toast notifications.\n---\n\n\n### **Slots:**\n - _default_ - The default slot.",
       "attributes": [
@@ -68,6 +57,17 @@
         {
           "name": "Documentation",
           "url": "https://zinc.style/components/alert"
+        }
+      ]
+    },
+    {
+      "name": "zn-action-bar",
+      "description": "Action bars put menus on the left and action buttons on the right.\n---\n",
+      "attributes": [],
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://zinc.style/components/action-bar"
         }
       ]
     },
@@ -881,43 +881,6 @@
       ]
     },
     {
-      "name": "zn-chat-message-attachment",
-      "description": "A single file or link attachment for a `zn-chat-message` or `zn-content-block`.\nRenders an icon and a label as a link, styled to match the message's attachments row. It is\nintended to be used only inside a `zn-chat-message` or `zn-content-block` and is automatically\nplaced in that component's `attachments` slot.\n---\n\n\n### **Slots:**\n - _default_ - The attachment label. Falls back to the `name` attribute when empty.\n\n### **CSS Parts:**\n - **base** - The attachment link.\n- **icon** - The leading icon.\n- **label** - The attachment label.",
-      "attributes": [
-        {
-          "name": "href",
-          "description": "The URL the attachment links to.",
-          "values": []
-        },
-        {
-          "name": "name",
-          "description": "The attachment label (e.g. the file name). Used when the default slot is empty.",
-          "values": []
-        },
-        {
-          "name": "icon",
-          "description": "The leading icon name.",
-          "values": []
-        },
-        {
-          "name": "target",
-          "description": "Where to open the link. Defaults to a new tab. Reflected so the console's\npagelet link interception (`[href]:not([target])`) skips the host and the\nbrowser handles the click natively (download / new tab) instead of\nloading the file URL as a pagelet.",
-          "values": []
-        },
-        {
-          "name": "download",
-          "description": "Prompt a download rather than navigating to the link.",
-          "values": []
-        }
-      ],
-      "references": [
-        {
-          "name": "Documentation",
-          "url": "https://zinc.style/components/chat-message-attachment"
-        }
-      ]
-    },
-    {
       "name": "zn-chat-message",
       "description": "A single message in a chat-style conversation: avatar, sender,\ntime, optional badge, and a message bubble with optional actions. Also renders\nsystem events (connections, transfers, etc.) as a centred card.\n---\n\n\n### **Slots:**\n - _default_ - The message content. Ignored when the `message` attribute is set.\n- **badge** - Rendered in the header after the sender and time (e.g. an INTERNAL NOTE chip).\n- **attachments** - Attachments displayed beneath the message content. Use `zn-chat-message-attachment`, which auto-assigns itself to this slot.\n- **footer** - Content beneath the bubble, such as reactions or a thread summary.\n- **edit-dialog-trigger** - Action rendered at the end of the bubble (e.g. a remove icon button).\n- **edit-dialog** - Pass-through for an associated dialog element.\n\n### **CSS Properties:**\n - **--message-background** - The bubble's background color. _(default: undefined)_\n\n### **CSS Parts:**\n - **base** - The component's base wrapper.\n- **avatar** - The avatar column.\n- **body** - The header and bubble column.\n- **header** - The sender/time/badge row.\n- **bubble** - The message bubble.\n- **content** - The message content within the bubble.\n- **attachments** - The attachments row beneath the message content.\n- **footer** - The row beneath the bubble.\n- **system-card** - The card rendered for system action types.",
       "attributes": [
@@ -971,6 +934,43 @@
         {
           "name": "Documentation",
           "url": "https://zinc.style/components/chat-message"
+        }
+      ]
+    },
+    {
+      "name": "zn-chat-message-attachment",
+      "description": "A single file or link attachment for a `zn-chat-message` or `zn-content-block`.\nRenders an icon and a label as a link, styled to match the message's attachments row. It is\nintended to be used only inside a `zn-chat-message` or `zn-content-block` and is automatically\nplaced in that component's `attachments` slot.\n---\n\n\n### **Slots:**\n - _default_ - The attachment label. Falls back to the `name` attribute when empty.\n\n### **CSS Parts:**\n - **base** - The attachment link.\n- **icon** - The leading icon.\n- **label** - The attachment label.",
+      "attributes": [
+        {
+          "name": "href",
+          "description": "The URL the attachment links to.",
+          "values": []
+        },
+        {
+          "name": "name",
+          "description": "The attachment label (e.g. the file name). Used when the default slot is empty.",
+          "values": []
+        },
+        {
+          "name": "icon",
+          "description": "The leading icon name.",
+          "values": []
+        },
+        {
+          "name": "target",
+          "description": "Where to open the link. Defaults to a new tab. Reflected so the console's\npagelet link interception (`[href]:not([target])`) skips the host and the\nbrowser handles the click natively (download / new tab) instead of\nloading the file URL as a pagelet.",
+          "values": []
+        },
+        {
+          "name": "download",
+          "description": "Prompt a download rather than navigating to the link.",
+          "values": []
+        }
+      ],
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://zinc.style/components/chat-message-attachment"
         }
       ]
     },
@@ -1411,28 +1411,6 @@
       ]
     },
     {
-      "name": "zn-content-block",
-      "description": "Content blocks show a message from a sender, switchable between its text and HTML versions, with attachments.\n---\n\n\n### **Slots:**\n - **attachments** - Attachments displayed at the bottom of the content when the block is expanded. Use `zn-chat-message-attachment`, which auto-assigns itself to this slot.\n\n### **CSS Parts:**\n - **attachments** - The attachments row at the bottom of the content.\n- **header-attachments** - The attachment count indicator in the header.",
-      "attributes": [
-        { "name": "time", "values": [] },
-        { "name": "sender", "values": [] },
-        { "name": "avatar", "values": [] },
-        { "name": "outbound", "values": [] },
-        { "name": "no-collapse", "values": [] },
-        { "name": "short", "values": [] },
-        {
-          "name": "default-display",
-          "values": [{ "name": "text" }, { "name": "html" }]
-        }
-      ],
-      "references": [
-        {
-          "name": "Documentation",
-          "url": "https://zinc.style/components/content-block"
-        }
-      ]
-    },
-    {
       "name": "zn-confirm",
       "description": "Confirms ask users to confirm before a critical action runs.\n---\n\n\n### **Slots:**\n - _default_ - The default slot.",
       "attributes": [
@@ -1501,6 +1479,28 @@
         {
           "name": "Documentation",
           "url": "https://zinc.style/components/confirm"
+        }
+      ]
+    },
+    {
+      "name": "zn-content-block",
+      "description": "Content blocks show a message from a sender, switchable between its text and HTML versions, with attachments.\n---\n\n\n### **Slots:**\n - **attachments** - Attachments displayed at the bottom of the content when the block is expanded. Use `zn-chat-message-attachment`, which auto-assigns itself to this slot.\n\n### **CSS Parts:**\n - **attachments** - The attachments row at the bottom of the content.\n- **header-attachments** - The attachment count indicator in the header.",
+      "attributes": [
+        { "name": "time", "values": [] },
+        { "name": "sender", "values": [] },
+        { "name": "avatar", "values": [] },
+        { "name": "outbound", "values": [] },
+        { "name": "no-collapse", "values": [] },
+        { "name": "short", "values": [] },
+        {
+          "name": "default-display",
+          "values": [{ "name": "text" }, { "name": "html" }]
+        }
+      ],
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://zinc.style/components/content-block"
         }
       ]
     },
@@ -2277,36 +2277,6 @@
       ]
     },
     {
-      "name": "zn-empty-state",
-      "description": "Empty states explain that there is nothing to show and what users can do next.\n---\n\n\n### **Slots:**\n - _default_ - The default slot.",
-      "attributes": [
-        { "name": "icon", "values": [] },
-        { "name": "caption", "values": [] },
-        { "name": "description", "values": [] },
-        {
-          "name": "type",
-          "values": [
-            { "name": "error" },
-            { "name": "info" },
-            { "name": "primary" },
-            { "name": "''" }
-          ]
-        },
-        { "name": "padded", "values": [] },
-        {
-          "name": "tile",
-          "description": "Draws the icon small inside a tinted, rounded tile rather than as a large glyph.",
-          "values": []
-        }
-      ],
-      "references": [
-        {
-          "name": "Documentation",
-          "url": "https://zinc.style/components/empty-state"
-        }
-      ]
-    },
-    {
       "name": "zn-editor",
       "description": "Editors are Quill-based rich text fields for formatted content, images, attachments and more.\n---\n\n\n### **Slots:**\n - **help-text** - Text under the editor. Alternatively, use the `help-text` attribute.",
       "attributes": [
@@ -2385,6 +2355,36 @@
         {
           "name": "Documentation",
           "url": "https://zinc.style/components/editor"
+        }
+      ]
+    },
+    {
+      "name": "zn-empty-state",
+      "description": "Empty states explain that there is nothing to show and what users can do next.\n---\n\n\n### **Slots:**\n - _default_ - The default slot.",
+      "attributes": [
+        { "name": "icon", "values": [] },
+        { "name": "caption", "values": [] },
+        { "name": "description", "values": [] },
+        {
+          "name": "type",
+          "values": [
+            { "name": "error" },
+            { "name": "info" },
+            { "name": "primary" },
+            { "name": "''" }
+          ]
+        },
+        { "name": "padded", "values": [] },
+        {
+          "name": "tile",
+          "description": "Draws the icon small inside a tinted, rounded tile rather than as a large glyph.",
+          "values": []
+        }
+      ],
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://zinc.style/components/empty-state"
         }
       ]
     },
@@ -4790,102 +4790,6 @@
       ]
     },
     {
-      "name": "zn-radio-group",
-      "description": "Radio groups combine radios into a single form control.\n---\n\n\n### **Methods:**\n - **checkValidity()** - Checks for validity but does not show a validation message. Returns `true` when valid and `false` when invalid.\n- **getForm(): _HTMLFormElement | null_** - Gets the associated form, if one exists.\n- **reportValidity(): _boolean_** - Checks for validity and shows the browser's validation message if the control is invalid.\n- **setCustomValidity(message)** - Sets a custom validation message. Pass an empty string to restore validity.\n\n### **Slots:**\n - _default_ - The default slot.\n\n### **CSS Properties:**\n - **--zn-radio-group-column-width** - Minimum column width used by the horizontal contained grid, or the card basis when `wrap` is set. _(default: undefined)_",
-      "attributes": [
-        {
-          "name": "label",
-          "description": "The radio group's label. Required for proper accessibility. If you need to display HTML, use the `label` slot\ninstead.",
-          "values": []
-        },
-        {
-          "name": "label-tooltip",
-          "description": "Text that appears in a tooltip next to the label. If you need to display HTML in the tooltip, use the `label-tooltip` slot instead.",
-          "values": []
-        },
-        {
-          "name": "help-text",
-          "description": "The radio groups' help text. If you need to display HTML, use the `help-text` slot instead.",
-          "values": []
-        },
-        {
-          "name": "name",
-          "description": "The name of the radio group, submitted as a name/value pair with form data.",
-          "values": []
-        },
-        {
-          "name": "value",
-          "description": "The current value of the radio group, submitted as a name/value pair with form data.",
-          "values": []
-        },
-        {
-          "name": "size",
-          "description": "The radio group's size. This size will be applied to all child radios",
-          "values": [
-            { "name": "small" },
-            { "name": "medium" },
-            { "name": "large" }
-          ]
-        },
-        {
-          "name": "horizontal",
-          "description": "The radio group's orientation. Changes the group's layout from the default (vertical) to horizontal.",
-          "values": []
-        },
-        {
-          "name": "contained",
-          "description": "The radio group's style. Changes the group's style from the default (plain) style to the 'contained' style. This style will be applied to all child radios.",
-          "values": []
-        },
-        {
-          "name": "square",
-          "description": "Squares off the corners of every contained radio in the group, which are rounded by default.",
-          "values": []
-        },
-        {
-          "name": "centered",
-          "description": "Centres the text of every contained radio in the group.",
-          "values": []
-        },
-        {
-          "name": "wrap",
-          "description": "Lays horizontal contained radios out as a wrapping row instead of an equal-width grid, so each one sizes from\n`--zn-radio-group-column-width` (set it to `auto` to size from content) and wraps onto a new line when needed.",
-          "values": []
-        },
-        {
-          "name": "scale",
-          "description": "Lays the radios out as a segmented scale, in document order, filling every segment up to the checked one. Suits\nordered answers such as 1 to 10, and unlike a range input it has no value until one is picked.",
-          "values": []
-        },
-        {
-          "name": "segmented",
-          "description": "Lays the radios out as a segmented control: one row of label-width segments on a track, the checked one raised.\nSuits a short set of exclusive options, such as a view or a mode.",
-          "values": []
-        },
-        {
-          "name": "menu",
-          "description": "Lays the radios out as menu rows, the checked one ticked at the end. Suits a choice inside a `panel` dropdown; `--zn-radio-menu-inset` sets the rows' inset.",
-          "values": []
-        },
-        {
-          "name": "form",
-          "description": "By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.",
-          "values": []
-        },
-        {
-          "name": "required",
-          "description": "Ensures a child radio is checked before allowing the containing form to submit.",
-          "values": []
-        }
-      ],
-      "references": [
-        {
-          "name": "Documentation",
-          "url": "https://zinc.style/components/radio-group"
-        }
-      ]
-    },
-    {
       "name": "zn-rating",
       "description": "Ratings let users view and give feedback with stars.\n---\n\n\n### **Methods:**\n - **checkValidity(): _boolean_** - Checks the validity but does not show a validation message. Returns `true` when valid and `false` when invalid.\n- **getForm(): _HTMLFormElement | null_** - Gets the associated form, if one exists.\n- **reportValidity()** - Checks for validity and shows the browser's validation message if the control is invalid.\n- **setCustomValidity()** - Sets a custom validation message. Pass an empty string to restore validity.\n\n### **Slots:**\n - **help-text** - Text that describes how to use the rating. Alternatively, you can use the `help-text` attribute.\n\n### **CSS Properties:**\n - **--preview-color** - The color of the preview value. _(default: undefined)_\n- **--preview-size** - The font size of the preview value. _(default: undefined)_\n\n### **CSS Parts:**\n - **form-control** - The form control that wraps the symbols and help text.\n- **form-control-help-text** - The help text's wrapper.\n- **base** - The component's base wrapper.\n- **preview** - The value shown next to the symbols when `preview` is enabled.",
       "attributes": [
@@ -4995,6 +4899,102 @@
         {
           "name": "Documentation",
           "url": "https://zinc.style/components/remarkd-editor"
+        }
+      ]
+    },
+    {
+      "name": "zn-radio-group",
+      "description": "Radio groups combine radios into a single form control.\n---\n\n\n### **Methods:**\n - **checkValidity()** - Checks for validity but does not show a validation message. Returns `true` when valid and `false` when invalid.\n- **getForm(): _HTMLFormElement | null_** - Gets the associated form, if one exists.\n- **reportValidity(): _boolean_** - Checks for validity and shows the browser's validation message if the control is invalid.\n- **setCustomValidity(message)** - Sets a custom validation message. Pass an empty string to restore validity.\n\n### **Slots:**\n - _default_ - The default slot.\n\n### **CSS Properties:**\n - **--zn-radio-group-column-width** - Minimum column width used by the horizontal contained grid, or the card basis when `wrap` is set. _(default: undefined)_",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "The radio group's label. Required for proper accessibility. If you need to display HTML, use the `label` slot\ninstead.",
+          "values": []
+        },
+        {
+          "name": "label-tooltip",
+          "description": "Text that appears in a tooltip next to the label. If you need to display HTML in the tooltip, use the `label-tooltip` slot instead.",
+          "values": []
+        },
+        {
+          "name": "help-text",
+          "description": "The radio groups' help text. If you need to display HTML, use the `help-text` slot instead.",
+          "values": []
+        },
+        {
+          "name": "name",
+          "description": "The name of the radio group, submitted as a name/value pair with form data.",
+          "values": []
+        },
+        {
+          "name": "value",
+          "description": "The current value of the radio group, submitted as a name/value pair with form data.",
+          "values": []
+        },
+        {
+          "name": "size",
+          "description": "The radio group's size. This size will be applied to all child radios",
+          "values": [
+            { "name": "small" },
+            { "name": "medium" },
+            { "name": "large" }
+          ]
+        },
+        {
+          "name": "horizontal",
+          "description": "The radio group's orientation. Changes the group's layout from the default (vertical) to horizontal.",
+          "values": []
+        },
+        {
+          "name": "contained",
+          "description": "The radio group's style. Changes the group's style from the default (plain) style to the 'contained' style. This style will be applied to all child radios.",
+          "values": []
+        },
+        {
+          "name": "square",
+          "description": "Squares off the corners of every contained radio in the group, which are rounded by default.",
+          "values": []
+        },
+        {
+          "name": "centered",
+          "description": "Centres the text of every contained radio in the group.",
+          "values": []
+        },
+        {
+          "name": "wrap",
+          "description": "Lays horizontal contained radios out as a wrapping row instead of an equal-width grid, so each one sizes from\n`--zn-radio-group-column-width` (set it to `auto` to size from content) and wraps onto a new line when needed.",
+          "values": []
+        },
+        {
+          "name": "scale",
+          "description": "Lays the radios out as a segmented scale, in document order, filling every segment up to the checked one. Suits\nordered answers such as 1 to 10, and unlike a range input it has no value until one is picked.",
+          "values": []
+        },
+        {
+          "name": "segmented",
+          "description": "Lays the radios out as a segmented control: one row of label-width segments on a track, the checked one raised.\nSuits a short set of exclusive options, such as a view or a mode.",
+          "values": []
+        },
+        {
+          "name": "menu",
+          "description": "Lays the radios out as menu rows, the checked one ticked at the end. Suits a choice inside a `panel` dropdown; `--zn-radio-menu-inset` sets the rows' inset.",
+          "values": []
+        },
+        {
+          "name": "form",
+          "description": "By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.",
+          "values": []
+        },
+        {
+          "name": "required",
+          "description": "Ensures a child radio is checked before allowing the containing form to submit.",
+          "values": []
+        }
+      ],
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://zinc.style/components/radio-group"
         }
       ]
     },
@@ -5828,6 +5828,55 @@
         {
           "name": "Documentation",
           "url": "https://zinc.style/components/split-button"
+        }
+      ]
+    },
+    {
+      "name": "zn-split-input",
+      "description": "A value and its unit, e.g. `30 | days`, edited side by side and submitted as one field.\n---\n\n\n### **Events:**\n - **zn-input** - Emitted when the amount or unit receives input.\n- **zn-change** - Emitted when the amount or unit is committed.\n\n### **Slots:**\n - **label** - The label. Alternatively, you can use the `label` attribute.\n- **help-text** - Help text below the control. Alternatively, you can use the `help-text` attribute.\n\n### **CSS Properties:**\n - **--zn-split-input-unit-width** - The width of the unit select. Defaults to fit the widest unit label. _(default: undefined)_\n\n### **CSS Parts:**\n - **amount** - The amount's `zn-input`.\n- **unit** - The unit's `zn-select`.",
+      "attributes": [
+        { "name": "name", "values": [] },
+        {
+          "name": "value",
+          "description": "The amount and unit joined by `separator`, e.g. `30d`. Empty while the amount is empty.",
+          "values": []
+        },
+        {
+          "name": "type",
+          "description": "`number` accepts only numbers, honouring `min`, `max` and `step`; `text` accepts any string.",
+          "values": [{ "name": "number" }, { "name": "text" }]
+        },
+        {
+          "name": "units",
+          "description": "The units to choose from, as a value -> label object, an array of values, or space-separated values:\n`units='{\"d\":\"Days\",\"w\":\"Weeks\"}'`, `units=\"px rem %\"`. A single unit shows as a fixed suffix instead of a select.",
+          "values": [{ "name": "SplitInputUnits" }]
+        },
+        {
+          "name": "separator",
+          "description": "Placed between the amount and the unit in `value`, e.g. a space for `30 days`.",
+          "values": []
+        },
+        { "name": "label", "values": [] },
+        { "name": "help-text", "values": [] },
+        { "name": "placeholder", "values": [] },
+        {
+          "name": "size",
+          "values": [
+            { "name": "small" },
+            { "name": "medium" },
+            { "name": "large" }
+          ]
+        },
+        { "name": "disabled", "values": [] },
+        { "name": "required", "values": [] },
+        { "name": "min", "values": [] },
+        { "name": "max", "values": [] },
+        { "name": "step", "values": [{ "name": "any" }] }
+      ],
+      "references": [
+        {
+          "name": "Documentation",
+          "url": "https://zinc.style/components/split-input"
         }
       ]
     },

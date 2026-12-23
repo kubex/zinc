@@ -108,6 +108,7 @@
     'slideout': 'panel-right',
     'sp': 'space',
     'split-button': 'split',
+    'split-input': 'panel-right',
     'split-pane': 'columns-2',
     'stat': 'trending-up',
     'status-indicator': 'circle',

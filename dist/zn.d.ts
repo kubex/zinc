@@ -11048,6 +11048,96 @@ declare module "components/split-button/index" {
         }
     }
 }
+declare module "components/split-input/split-input.component" {
+    import { type CSSResultGroup, type PropertyValues } from 'lit';
+    import ZincElement from "internal/zinc-element";
+    import ZnInput from "components/input/index";
+    import ZnOption from "components/option/index";
+    import ZnSelect from "components/select/index";
+    import type { ZincFormControl } from "internal/zinc-element";
+    /** Unit value -> label. */
+    export type SplitInputUnits = Record<string, string>;
+    /**
+     * @summary A value and its unit, e.g. `30 | days`, edited side by side and submitted as one field.
+     * @documentation https://zinc.style/components/split-input
+     * @status experimental
+     * @since 2.0
+     *
+     * @dependency zn-input
+     * @dependency zn-option
+     * @dependency zn-select
+     *
+     * @slot label - The label. Alternatively, you can use the `label` attribute.
+     * @slot help-text - Help text below the control. Alternatively, you can use the `help-text` attribute.
+     *
+     * @event zn-input - Emitted when the amount or unit receives input.
+     * @event zn-change - Emitted when the amount or unit is committed.
+     *
+     * @csspart amount - The amount's `zn-input`.
+     * @csspart unit - The unit's `zn-select`.
+     *
+     * @cssproperty --zn-split-input-unit-width - The width of the unit select. Defaults to fit the widest unit label.
+     */
+    export default class ZnSplitInput extends ZincElement implements ZincFormControl {
+        static styles: CSSResultGroup;
+        static dependencies: {
+            'zn-input': typeof ZnInput;
+            'zn-option': typeof ZnOption;
+            'zn-select': typeof ZnSelect;
+        };
+        private readonly formControlController;
+        private readonly hasSlotController;
+        input: ZnInput;
+        name: string;
+        /** The amount and unit joined by `separator`, e.g. `30d`. Empty while the amount is empty. */
+        value: string;
+        /** The default value of the form control. Primarily used for resetting the form control. */
+        defaultValue: string;
+        /** `number` accepts only numbers, honouring `min`, `max` and `step`; `text` accepts any string. */
+        type: 'number' | 'text';
+        /**
+         * The units to choose from, as a value -> label object, an array of values, or space-separated values:
+         * `units='{"d":"Days","w":"Weeks"}'`, `units="px rem %"`. A single unit shows as a fixed suffix instead of a select.
+         */
+        units: SplitInputUnits;
+        /** Placed between the amount and the unit in `value`, e.g. a space for `30 days`. */
+        separator: string;
+        label: string;
+        helpText: string;
+        placeholder: string;
+        size: 'small' | 'medium' | 'large';
+        disabled: boolean;
+        required: boolean;
+        min: number | string;
+        max: number | string;
+        step: number | 'any';
+        private amount;
+        private unit;
+        get validity(): ValidityState;
+        get validationMessage(): string;
+        checkValidity(): boolean;
+        reportValidity(): boolean;
+        setCustomValidity(message: string): void;
+        getForm(): HTMLFormElement | null;
+        focus(options?: FocusOptions): void;
+        protected willUpdate(changed: PropertyValues<this>): void;
+        protected updated(changed: PropertyValues<this>): void;
+        private compose;
+        private handleAmount;
+        private handleUnit;
+        render(): import("lit-html").TemplateResult<1>;
+    }
+}
+declare module "components/split-input/index" {
+    import ZnSplitInput from "components/split-input/split-input.component";
+    export * from "components/split-input/split-input.component";
+    export default ZnSplitInput;
+    global {
+        interface HTMLElementTagNameMap {
+            'zn-split-input': ZnSplitInput;
+        }
+    }
+}
 declare module "components/content-block/html-text" {
     /** Whether a plain-text body is really HTML source. `<br>` alone doesn't count. */
     export function looksLikeHtml(text: string): boolean;
@@ -17437,6 +17527,7 @@ declare module "zinc" {
     export { default as PageNav } from "components/page-nav/index";
     export { default as StatusIndicator } from "components/status-indicator/index";
     export { default as SplitButton } from "components/split-button/index";
+    export { default as SplitInput } from "components/split-input/index";
     export { default as Skeleton } from "components/skeleton/index";
     export { default as Style } from "components/style/index";
     export { default as ContentBlock } from "components/content-block/index";

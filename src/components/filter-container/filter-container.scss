@@ -31,12 +31,14 @@
   padding-top: var(--filter-container-inset);
   background-color: rgb(var(--filter-container-background));
 
+  // Both pseudo-elements sit behind the input, whose focus ring extends past the band
   // A scroll container's padding sits above the sticky line, so the band reaches up to cover it
   &::before {
     content: '';
     position: absolute;
     inset-inline: 0;
     bottom: 100%;
+    z-index: -1;
     height: var(--zn-spacing-small);
     background-color: rgb(var(--filter-container-background));
   }
@@ -47,6 +49,7 @@
     position: absolute;
     inset-inline: 0;
     top: 100%;
+    z-index: -1;
     height: var(--zn-spacing-small);
     background: linear-gradient(rgb(var(--filter-container-background)), rgba(var(--filter-container-background), 0));
     pointer-events: none;

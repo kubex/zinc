@@ -33,6 +33,28 @@ describe('<zn-input>', () => {
     });
   });
 
+  describe('password managers', () => {
+    it('ignores non-login inputs and leaves login inputs to them', async () => {
+      const form = await fixture<HTMLFormElement>(html`
+        <form>
+          <zn-input name="secret" type="password" autocomplete="new-password"></zn-input>
+          <zn-input name="login" type="password" autocomplete="current-password"></zn-input>
+        </form>
+      `);
+      const [secret, login] = form.querySelectorAll<ZnInput>('zn-input');
+      await secret.updateComplete;
+      await login.updateComplete;
+
+      expect(secret.input.hasAttribute('data-1p-ignore')).to.be.true;
+      expect(secret.input.getAttribute('data-lpignore')).to.equal('true');
+      expect(secret.input.hasAttribute('data-bwignore')).to.be.true;
+      expect(secret.input.getAttribute('data-form-type')).to.equal('other');
+      for (const attr of ['data-1p-ignore', 'data-lpignore', 'data-bwignore', 'data-form-type']) {
+        expect(login.input.hasAttribute(attr)).to.be.false;
+      }
+    });
+  });
+
   describe('Escape key', () => {
     it('keeps focus and swallows only the first Escape', async () => {
       const wrapper = await fixture<HTMLDivElement>(html`

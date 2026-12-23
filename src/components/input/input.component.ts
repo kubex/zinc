@@ -838,6 +838,8 @@ export default class ZnInput extends ZincElement implements ZincFormControl {
     const hasHelpText = this.helpText ? true : hasHelpTextSlot;
     const hasClearIcon = this.clearable && !this.disabled && !this.readonly;
     const hasOptionalIcon = this.optionalIcon;
+    // Password managers scan the page on every focus, which can stall large pages; only login fields opt in
+    const passwordManagerIgnore = !/\b(username|current-password|one-time-code)\b/.test(this.autocomplete ?? '');
     const isClearIconVisible = hasClearIcon && (typeof this.value === 'number' || this.value.length > 0)
 
     return html`
@@ -950,6 +952,10 @@ export default class ZnInput extends ZincElement implements ZincFormControl {
               .value=${live(this.value)}
               autocapitalize=${ifDefined(this.autocapitalize)}
               autocomplete=${ifDefined(this.autocomplete)}
+              ?data-1p-ignore=${passwordManagerIgnore}
+              data-lpignore=${ifDefined(passwordManagerIgnore ? 'true' : undefined)}
+              ?data-bwignore=${passwordManagerIgnore}
+              data-form-type=${ifDefined(passwordManagerIgnore ? 'other' : undefined)}
               autocorrect=${ifDefined(this.autocorrect)}
               ?autofocus=${this.autofocus}
               spellcheck=${this.spellcheck}

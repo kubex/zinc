@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/JetBrains/web-types/master/schema/web-types.json",
   "name": "@kubex/zinc",
-  "version": "2.0.77",
+  "version": "2.0.78",
   "description-markup": "markdown",
   "contributions": {
     "html": {
@@ -12,6 +12,14 @@
           "doc-url": "",
           "attributes": [],
           "slots": [{ "name": "", "description": "The default slot" }],
+          "events": [],
+          "js": { "properties": [], "events": [] }
+        },
+        {
+          "name": "zn-action-bar",
+          "description": "Action bars put menus on the left and action buttons on the right.\n\n---\n",
+          "doc-url": "",
+          "attributes": [],
           "events": [],
           "js": { "properties": [], "events": [] }
         },
@@ -84,14 +92,6 @@
             ],
             "events": []
           }
-        },
-        {
-          "name": "zn-action-bar",
-          "description": "Action bars put menus on the left and action buttons on the right.\n\n---\n",
-          "doc-url": "",
-          "attributes": [],
-          "events": [],
-          "js": { "properties": [], "events": [] }
         },
         {
           "name": "zn-animated-button",
@@ -1742,6 +1742,75 @@
           }
         },
         {
+          "name": "zn-chat-message-attachment",
+          "description": "A single file or link attachment for a `zn-chat-message` or `zn-content-block`.\nRenders an icon and a label as a link, styled to match the message's attachments row. It is\nintended to be used only inside a `zn-chat-message` or `zn-content-block` and is automatically\nplaced in that component's `attachments` slot.\n\n---\n\n\n### **Slots:**\n - _default_ - The attachment label. Falls back to the `name` attribute when empty.\n\n### **CSS Parts:**\n - **base** - The attachment link.\n- **icon** - The leading icon.\n- **label** - The attachment label.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "href",
+              "description": "The URL the attachment links to.",
+              "value": { "type": "string", "default": "''" }
+            },
+            {
+              "name": "name",
+              "description": "The attachment label (e.g. the file name). Used when the default slot is empty.",
+              "value": { "type": "string", "default": "''" }
+            },
+            {
+              "name": "icon",
+              "description": "The leading icon name.",
+              "value": { "type": "string", "default": "'paperclip@lu'" }
+            },
+            {
+              "name": "target",
+              "description": "Where to open the link. Defaults to a new tab. Reflected so the console's\npagelet link interception (`[href]:not([target])`) skips the host and the\nbrowser handles the click natively (download / new tab) instead of\nloading the file URL as a pagelet.",
+              "value": { "type": "string", "default": "'_blank'" }
+            },
+            {
+              "name": "download",
+              "description": "Prompt a download rather than navigating to the link.",
+              "value": { "type": "boolean", "default": "false" }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The attachment label. Falls back to the `name` attribute when empty."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "href",
+                "description": "The URL the attachment links to.",
+                "type": "string"
+              },
+              {
+                "name": "name",
+                "description": "The attachment label (e.g. the file name). Used when the default slot is empty.",
+                "type": "string"
+              },
+              {
+                "name": "icon",
+                "description": "The leading icon name.",
+                "type": "string"
+              },
+              {
+                "name": "target",
+                "description": "Where to open the link. Defaults to a new tab. Reflected so the console's\npagelet link interception (`[href]:not([target])`) skips the host and the\nbrowser handles the click natively (download / new tab) instead of\nloading the file URL as a pagelet.",
+                "type": "string"
+              },
+              {
+                "name": "download",
+                "description": "Prompt a download rather than navigating to the link.",
+                "type": "boolean"
+              }
+            ],
+            "events": []
+          }
+        },
+        {
           "name": "zn-chat-message",
           "description": "A single message in a chat-style conversation: avatar, sender,\ntime, optional badge, and a message bubble with optional actions. Also renders\nsystem events (connections, transfers, etc.) as a centred card.\n\n---\n\n\n### **Slots:**\n - _default_ - The message content. Ignored when the `message` attribute is set.\n- **badge** - Rendered in the header after the sender and time (e.g. an INTERNAL NOTE chip).\n- **attachments** - Attachments displayed beneath the message content. Use `zn-chat-message-attachment`, which auto-assigns itself to this slot.\n- **footer** - Content beneath the bubble, such as reactions or a thread summary.\n- **edit-dialog-trigger** - Action rendered at the end of the bubble (e.g. a remove icon button).\n- **edit-dialog** - Pass-through for an associated dialog element.\n\n### **CSS Properties:**\n - **--message-background** - The bubble's background color. _(default: undefined)_\n\n### **CSS Parts:**\n - **base** - The component's base wrapper.\n- **avatar** - The avatar column.\n- **body** - The header and bubble column.\n- **header** - The sender/time/badge row.\n- **bubble** - The message bubble.\n- **content** - The message content within the bubble.\n- **attachments** - The attachments row beneath the message content.\n- **footer** - The row beneath the bubble.\n- **system-card** - The card rendered for system action types.",
           "doc-url": "",
@@ -1779,6 +1848,11 @@
             {
               "name": "agent-initiated",
               "description": "Marks the message as initiated by an agent (affects styling and grouping).",
+              "value": { "type": "boolean", "default": "false" }
+            },
+            {
+              "name": "bubble",
+              "description": "Renders as a conversation bubble: no avatar, the sender and time inside the bubble, and\nagent messages aligned to the end.",
               "value": { "type": "boolean", "default": "false" }
             },
             {
@@ -1852,77 +1926,13 @@
                 "type": "boolean"
               },
               {
+                "name": "bubble",
+                "description": "Renders as a conversation bubble: no avatar, the sender and time inside the bubble, and\nagent messages aligned to the end.",
+                "type": "boolean"
+              },
+              {
                 "name": "hideSender",
                 "description": "Hides the sender's name in the message header.",
-                "type": "boolean"
-              }
-            ],
-            "events": []
-          }
-        },
-        {
-          "name": "zn-chat-message-attachment",
-          "description": "A single file or link attachment for a `zn-chat-message` or `zn-content-block`.\nRenders an icon and a label as a link, styled to match the message's attachments row. It is\nintended to be used only inside a `zn-chat-message` or `zn-content-block` and is automatically\nplaced in that component's `attachments` slot.\n\n---\n\n\n### **Slots:**\n - _default_ - The attachment label. Falls back to the `name` attribute when empty.\n\n### **CSS Parts:**\n - **base** - The attachment link.\n- **icon** - The leading icon.\n- **label** - The attachment label.",
-          "doc-url": "",
-          "attributes": [
-            {
-              "name": "href",
-              "description": "The URL the attachment links to.",
-              "value": { "type": "string", "default": "''" }
-            },
-            {
-              "name": "name",
-              "description": "The attachment label (e.g. the file name). Used when the default slot is empty.",
-              "value": { "type": "string", "default": "''" }
-            },
-            {
-              "name": "icon",
-              "description": "The leading icon name.",
-              "value": { "type": "string", "default": "'paperclip@lu'" }
-            },
-            {
-              "name": "target",
-              "description": "Where to open the link. Defaults to a new tab. Reflected so the console's\npagelet link interception (`[href]:not([target])`) skips the host and the\nbrowser handles the click natively (download / new tab) instead of\nloading the file URL as a pagelet.",
-              "value": { "type": "string", "default": "'_blank'" }
-            },
-            {
-              "name": "download",
-              "description": "Prompt a download rather than navigating to the link.",
-              "value": { "type": "boolean", "default": "false" }
-            }
-          ],
-          "slots": [
-            {
-              "name": "",
-              "description": "The attachment label. Falls back to the `name` attribute when empty."
-            }
-          ],
-          "events": [],
-          "js": {
-            "properties": [
-              {
-                "name": "href",
-                "description": "The URL the attachment links to.",
-                "type": "string"
-              },
-              {
-                "name": "name",
-                "description": "The attachment label (e.g. the file name). Used when the default slot is empty.",
-                "type": "string"
-              },
-              {
-                "name": "icon",
-                "description": "The leading icon name.",
-                "type": "string"
-              },
-              {
-                "name": "target",
-                "description": "Where to open the link. Defaults to a new tab. Reflected so the console's\npagelet link interception (`[href]:not([target])`) skips the host and the\nbrowser handles the click natively (download / new tab) instead of\nloading the file URL as a pagelet.",
-                "type": "string"
-              },
-              {
-                "name": "download",
-                "description": "Prompt a download rather than navigating to the link.",
                 "type": "boolean"
               }
             ],
@@ -2935,6 +2945,59 @@
           }
         },
         {
+          "name": "zn-content-block",
+          "description": "Content blocks show a message from a sender, switchable between its text and HTML versions, with attachments.\n\n---\n\n\n### **Slots:**\n - **attachments** - Attachments displayed at the bottom of the content when the block is expanded. Use `zn-chat-message-attachment`, which auto-assigns itself to this slot.\n\n### **CSS Parts:**\n - **attachments** - The attachments row at the bottom of the content.\n- **header-attachments** - The attachment count indicator in the header.",
+          "doc-url": "",
+          "attributes": [
+            { "name": "time", "value": { "type": "string", "default": "''" } },
+            {
+              "name": "sender",
+              "value": { "type": "string", "default": "''" }
+            },
+            {
+              "name": "avatar",
+              "value": { "type": "string", "default": "''" }
+            },
+            {
+              "name": "outbound",
+              "value": { "type": "boolean", "default": "false" }
+            },
+            {
+              "name": "no-collapse",
+              "value": { "type": "boolean", "default": "false" }
+            },
+            {
+              "name": "short",
+              "value": { "type": "boolean", "default": "false" }
+            },
+            {
+              "name": "default-display",
+              "value": { "type": "'text' | 'html'", "default": "'text'" }
+            }
+          ],
+          "slots": [
+            {
+              "name": "attachments",
+              "description": "Attachments displayed at the bottom of the content when the block is expanded. Use `zn-chat-message-attachment`, which auto-assigns itself to this slot."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              { "name": "time", "type": "string" },
+              { "name": "sender", "type": "string" },
+              { "name": "avatar", "type": "string" },
+              { "name": "outbound", "type": "boolean" },
+              { "name": "noCollapse", "type": "boolean" },
+              { "name": "short", "type": "boolean" },
+              { "name": "defaultDisplay", "type": "'text' | 'html'" },
+              { "name": "htmlNodes", "type": "Node[]" },
+              { "name": "iframe", "type": "Promise<HTMLIFrameElement>" }
+            ],
+            "events": []
+          }
+        },
+        {
           "name": "zn-confirm",
           "description": "Confirms ask users to confirm before a critical action runs.\n\n---\n\n\n### **Slots:**\n - _default_ - The default slot.",
           "doc-url": "",
@@ -3070,59 +3133,6 @@
               },
               { "name": "dialog", "type": "ZnDialog" },
               { "name": "show" }
-            ],
-            "events": []
-          }
-        },
-        {
-          "name": "zn-content-block",
-          "description": "Content blocks show a message from a sender, switchable between its text and HTML versions, with attachments.\n\n---\n\n\n### **Slots:**\n - **attachments** - Attachments displayed at the bottom of the content when the block is expanded. Use `zn-chat-message-attachment`, which auto-assigns itself to this slot.\n\n### **CSS Parts:**\n - **attachments** - The attachments row at the bottom of the content.\n- **header-attachments** - The attachment count indicator in the header.",
-          "doc-url": "",
-          "attributes": [
-            { "name": "time", "value": { "type": "string", "default": "''" } },
-            {
-              "name": "sender",
-              "value": { "type": "string", "default": "''" }
-            },
-            {
-              "name": "avatar",
-              "value": { "type": "string", "default": "''" }
-            },
-            {
-              "name": "outbound",
-              "value": { "type": "boolean", "default": "false" }
-            },
-            {
-              "name": "no-collapse",
-              "value": { "type": "boolean", "default": "false" }
-            },
-            {
-              "name": "short",
-              "value": { "type": "boolean", "default": "false" }
-            },
-            {
-              "name": "default-display",
-              "value": { "type": "'text' | 'html'", "default": "'text'" }
-            }
-          ],
-          "slots": [
-            {
-              "name": "attachments",
-              "description": "Attachments displayed at the bottom of the content when the block is expanded. Use `zn-chat-message-attachment`, which auto-assigns itself to this slot."
-            }
-          ],
-          "events": [],
-          "js": {
-            "properties": [
-              { "name": "time", "type": "string" },
-              { "name": "sender", "type": "string" },
-              { "name": "avatar", "type": "string" },
-              { "name": "outbound", "type": "boolean" },
-              { "name": "noCollapse", "type": "boolean" },
-              { "name": "short", "type": "boolean" },
-              { "name": "defaultDisplay", "type": "'text' | 'html'" },
-              { "name": "htmlNodes", "type": "Node[]" },
-              { "name": "iframe", "type": "Promise<HTMLIFrameElement>" }
             ],
             "events": []
           }
@@ -4919,6 +4929,55 @@
           }
         },
         {
+          "name": "zn-empty-state",
+          "description": "Empty states explain that there is nothing to show and what users can do next.\n\n---\n\n\n### **Slots:**\n - _default_ - The default slot.",
+          "doc-url": "",
+          "attributes": [
+            { "name": "icon", "value": { "type": "string", "default": "''" } },
+            {
+              "name": "caption",
+              "value": { "type": "string", "default": "''" }
+            },
+            {
+              "name": "description",
+              "value": { "type": "string", "default": "''" }
+            },
+            {
+              "name": "type",
+              "value": {
+                "type": "'error' | 'info' | 'primary' | ''",
+                "default": "''"
+              }
+            },
+            {
+              "name": "padded",
+              "value": { "type": "boolean", "default": "false" }
+            },
+            {
+              "name": "tile",
+              "description": "Draws the icon small inside a tinted, rounded tile rather than as a large glyph.",
+              "value": { "type": "boolean", "default": "false" }
+            }
+          ],
+          "slots": [{ "name": "", "description": "The default slot." }],
+          "events": [],
+          "js": {
+            "properties": [
+              { "name": "icon", "type": "string" },
+              { "name": "caption", "type": "string" },
+              { "name": "description", "type": "string" },
+              { "name": "type", "type": "'error' | 'info' | 'primary' | ''" },
+              { "name": "padded", "type": "boolean" },
+              {
+                "name": "tile",
+                "description": "Draws the icon small inside a tinted, rounded tile rather than as a large glyph.",
+                "type": "boolean"
+              }
+            ],
+            "events": []
+          }
+        },
+        {
           "name": "zn-editor",
           "description": "Editors are Quill-based rich text fields for formatted content, images, attachments and more.\n\n---\n\n\n### **Slots:**\n - **help-text** - Text under the editor. Alternatively, use the `help-text` attribute.",
           "doc-url": "",
@@ -5111,55 +5170,6 @@
               },
               { "name": "validity", "type": "ValidityState" },
               { "name": "validationMessage", "type": "string" }
-            ],
-            "events": []
-          }
-        },
-        {
-          "name": "zn-empty-state",
-          "description": "Empty states explain that there is nothing to show and what users can do next.\n\n---\n\n\n### **Slots:**\n - _default_ - The default slot.",
-          "doc-url": "",
-          "attributes": [
-            { "name": "icon", "value": { "type": "string", "default": "''" } },
-            {
-              "name": "caption",
-              "value": { "type": "string", "default": "''" }
-            },
-            {
-              "name": "description",
-              "value": { "type": "string", "default": "''" }
-            },
-            {
-              "name": "type",
-              "value": {
-                "type": "'error' | 'info' | 'primary' | ''",
-                "default": "''"
-              }
-            },
-            {
-              "name": "padded",
-              "value": { "type": "boolean", "default": "false" }
-            },
-            {
-              "name": "tile",
-              "description": "Draws the icon small inside a tinted, rounded tile rather than as a large glyph.",
-              "value": { "type": "boolean", "default": "false" }
-            }
-          ],
-          "slots": [{ "name": "", "description": "The default slot." }],
-          "events": [],
-          "js": {
-            "properties": [
-              { "name": "icon", "type": "string" },
-              { "name": "caption", "type": "string" },
-              { "name": "description", "type": "string" },
-              { "name": "type", "type": "'error' | 'info' | 'primary' | ''" },
-              { "name": "padded", "type": "boolean" },
-              {
-                "name": "tile",
-                "description": "Draws the icon small inside a tinted, rounded tile rather than as a large glyph.",
-                "type": "boolean"
-              }
             ],
             "events": []
           }
@@ -16083,6 +16093,11 @@
               "name": "stacked",
               "description": "When true, puts the description on its own line below the caption. Steps with sub-steps, and the sub-steps themselves, stack automatically.",
               "value": { "type": "boolean", "default": "false" }
+            },
+            {
+              "name": "size",
+              "description": "`small` for dense sequences such as a log: smaller markers and text, tighter spacing, and the description set apart by space instead of a dash.",
+              "value": { "type": "string", "default": "'medium'" }
             }
           ],
           "slots": [
@@ -16155,6 +16170,11 @@
                 "name": "stacked",
                 "description": "When true, puts the description on its own line below the caption. Steps with sub-steps, and the sub-steps themselves, stack automatically.",
                 "type": "boolean"
+              },
+              {
+                "name": "size",
+                "description": "`small` for dense sequences such as a log: smaller markers and text, tighter spacing, and the description set apart by space instead of a dash.",
+                "type": "string"
               }
             ],
             "events": []
@@ -16176,6 +16196,11 @@
               "name": "break-long",
               "description": "Breaks long unbroken words, so they wrap instead of forcing the well wider.",
               "value": { "type": "boolean" }
+            },
+            {
+              "name": "size",
+              "description": "`small` tightens the padding, for a well nested in dense content such as a step's details.",
+              "value": { "type": "'small' | 'medium'", "default": "'medium'" }
             }
           ],
           "slots": [
@@ -16199,6 +16224,11 @@
                 "name": "breakLong",
                 "description": "Breaks long unbroken words, so they wrap instead of forcing the well wider.",
                 "type": "boolean"
+              },
+              {
+                "name": "size",
+                "description": "`small` tightens the padding, for a well nested in dense content such as a step's details.",
+                "type": "'small' | 'medium'"
               }
             ],
             "events": []

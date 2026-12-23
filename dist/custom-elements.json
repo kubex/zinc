@@ -58,6 +58,48 @@
     },
     {
       "kind": "javascript-module",
+      "path": "components/action-bar/action-bar.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ZnActionBar",
+          "members": [
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            }
+          ],
+          "superclass": {
+            "name": "ZincElement",
+            "module": "/src/internal/zinc-element"
+          },
+          "summary": "Action bars put menus on the left and action buttons on the right.",
+          "tagNameWithoutPrefix": "action-bar",
+          "tagName": "zn-action-bar",
+          "customElement": true,
+          "jsDoc": "/**\n * @summary Action bars put menus on the left and action buttons on the right.\n * @documentation https://zinc.style/components/action-bar\n * @status experimental\n * @since 1.0\n */",
+          "documentation": "https://zinc.style/components/action-bar",
+          "status": "experimental",
+          "since": "1.0"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "ZnActionBar",
+            "module": "components/action-bar/action-bar.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "components/alert/alert.js",
       "declarations": [
         {
@@ -242,48 +284,6 @@
           "declaration": {
             "name": "ZnAlert",
             "module": "components/alert/alert.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "components/action-bar/action-bar.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "",
-          "name": "ZnActionBar",
-          "members": [
-            {
-              "kind": "field",
-              "name": "localize",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new LocalizeController(this)"
-            }
-          ],
-          "superclass": {
-            "name": "ZincElement",
-            "module": "/src/internal/zinc-element"
-          },
-          "summary": "Action bars put menus on the left and action buttons on the right.",
-          "tagNameWithoutPrefix": "action-bar",
-          "tagName": "zn-action-bar",
-          "customElement": true,
-          "jsDoc": "/**\n * @summary Action bars put menus on the left and action buttons on the right.\n * @documentation https://zinc.style/components/action-bar\n * @status experimental\n * @since 1.0\n */",
-          "documentation": "https://zinc.style/components/action-bar",
-          "status": "experimental",
-          "since": "1.0"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "ZnActionBar",
-            "module": "components/action-bar/action-bar.js"
           }
         }
       ]
@@ -7137,6 +7137,171 @@
     },
     {
       "kind": "javascript-module",
+      "path": "components/chat-message-attachment/chat-message-attachment.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ZnChatMessageAttachment",
+          "cssParts": [
+            {
+              "description": "The attachment link.",
+              "name": "base"
+            },
+            {
+              "description": "The leading icon.",
+              "name": "icon"
+            },
+            {
+              "description": "The attachment label.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The attachment label. Falls back to the `name` attribute when empty.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "dependencies",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ 'zn-icon': ZnIcon }"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The URL the attachment links to.",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The attachment label (e.g. the file name). Used when the default slot is empty.",
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "'paperclip@lu'",
+              "description": "The leading icon name.",
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "type": {
+                "text": "string"
+              },
+              "default": "'_blank'",
+              "description": "Where to open the link. Defaults to a new tab. Reflected so the console's\npagelet link interception (`[href]:not([target])`) skips the host and the\nbrowser handles the click natively (download / new tab) instead of\nloading the file URL as a pagelet.",
+              "attribute": "target",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "download",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Prompt a download rather than navigating to the link.",
+              "attribute": "download"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The URL the attachment links to.",
+              "fieldName": "href"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The attachment label (e.g. the file name). Used when the default slot is empty.",
+              "fieldName": "name"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "'paperclip@lu'",
+              "description": "The leading icon name.",
+              "fieldName": "icon"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string"
+              },
+              "default": "'_blank'",
+              "description": "Where to open the link. Defaults to a new tab. Reflected so the console's\npagelet link interception (`[href]:not([target])`) skips the host and the\nbrowser handles the click natively (download / new tab) instead of\nloading the file URL as a pagelet.",
+              "fieldName": "target"
+            },
+            {
+              "name": "download",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Prompt a download rather than navigating to the link.",
+              "fieldName": "download"
+            }
+          ],
+          "superclass": {
+            "name": "ZincElement",
+            "module": "/src/internal/zinc-element"
+          },
+          "summary": "A single file or link attachment for a `zn-chat-message` or `zn-content-block`.\nRenders an icon and a label as a link, styled to match the message's attachments row. It is\nintended to be used only inside a `zn-chat-message` or `zn-content-block` and is automatically\nplaced in that component's `attachments` slot.",
+          "tagNameWithoutPrefix": "chat-message-attachment",
+          "tagName": "zn-chat-message-attachment",
+          "customElement": true,
+          "jsDoc": "/**\n * @summary A single file or link attachment for a `zn-chat-message` or `zn-content-block`.\n * Renders an icon and a label as a link, styled to match the message's attachments row. It is\n * intended to be used only inside a `zn-chat-message` or `zn-content-block` and is automatically\n * placed in that component's `attachments` slot.\n * @documentation https://zinc.style/components/chat-message-attachment\n * @status experimental\n * @since 1.0\n *\n * @dependency zn-icon\n *\n * @slot - The attachment label. Falls back to the `name` attribute when empty.\n *\n * @csspart base - The attachment link.\n * @csspart icon - The leading icon.\n * @csspart label - The attachment label.\n */",
+          "documentation": "https://zinc.style/components/chat-message-attachment",
+          "status": "experimental",
+          "since": "1.0",
+          "dependencies": [
+            "zn-icon"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "ZnChatMessageAttachment",
+            "module": "components/chat-message-attachment/chat-message-attachment.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "components/chat-message/chat-message.js",
       "declarations": [
         {
@@ -7319,6 +7484,17 @@
             },
             {
               "kind": "field",
+              "name": "bubble",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Renders as a conversation bubble: no avatar, the sender and time inside the bubble, and\nagent messages aligned to the end.",
+              "attribute": "bubble",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "hideSender",
               "type": {
                 "text": "boolean"
@@ -7466,6 +7642,15 @@
               "fieldName": "agentInitiated"
             },
             {
+              "name": "bubble",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Renders as a conversation bubble: no avatar, the sender and time inside the bubble, and\nagent messages aligned to the end.",
+              "fieldName": "bubble"
+            },
+            {
               "name": "hide-sender",
               "type": {
                 "text": "boolean"
@@ -7499,171 +7684,6 @@
           "declaration": {
             "name": "ZnChatMessage",
             "module": "components/chat-message/chat-message.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "components/chat-message-attachment/chat-message-attachment.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "",
-          "name": "ZnChatMessageAttachment",
-          "cssParts": [
-            {
-              "description": "The attachment link.",
-              "name": "base"
-            },
-            {
-              "description": "The leading icon.",
-              "name": "icon"
-            },
-            {
-              "description": "The attachment label.",
-              "name": "label"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The attachment label. Falls back to the `name` attribute when empty.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "dependencies",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ 'zn-icon': ZnIcon }"
-            },
-            {
-              "kind": "field",
-              "name": "href",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The URL the attachment links to.",
-              "attribute": "href"
-            },
-            {
-              "kind": "field",
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The attachment label (e.g. the file name). Used when the default slot is empty.",
-              "attribute": "name"
-            },
-            {
-              "kind": "field",
-              "name": "icon",
-              "type": {
-                "text": "string"
-              },
-              "default": "'paperclip@lu'",
-              "description": "The leading icon name.",
-              "attribute": "icon"
-            },
-            {
-              "kind": "field",
-              "name": "target",
-              "type": {
-                "text": "string"
-              },
-              "default": "'_blank'",
-              "description": "Where to open the link. Defaults to a new tab. Reflected so the console's\npagelet link interception (`[href]:not([target])`) skips the host and the\nbrowser handles the click natively (download / new tab) instead of\nloading the file URL as a pagelet.",
-              "attribute": "target",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "download",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Prompt a download rather than navigating to the link.",
-              "attribute": "download"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "href",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The URL the attachment links to.",
-              "fieldName": "href"
-            },
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The attachment label (e.g. the file name). Used when the default slot is empty.",
-              "fieldName": "name"
-            },
-            {
-              "name": "icon",
-              "type": {
-                "text": "string"
-              },
-              "default": "'paperclip@lu'",
-              "description": "The leading icon name.",
-              "fieldName": "icon"
-            },
-            {
-              "name": "target",
-              "type": {
-                "text": "string"
-              },
-              "default": "'_blank'",
-              "description": "Where to open the link. Defaults to a new tab. Reflected so the console's\npagelet link interception (`[href]:not([target])`) skips the host and the\nbrowser handles the click natively (download / new tab) instead of\nloading the file URL as a pagelet.",
-              "fieldName": "target"
-            },
-            {
-              "name": "download",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Prompt a download rather than navigating to the link.",
-              "fieldName": "download"
-            }
-          ],
-          "superclass": {
-            "name": "ZincElement",
-            "module": "/src/internal/zinc-element"
-          },
-          "summary": "A single file or link attachment for a `zn-chat-message` or `zn-content-block`.\nRenders an icon and a label as a link, styled to match the message's attachments row. It is\nintended to be used only inside a `zn-chat-message` or `zn-content-block` and is automatically\nplaced in that component's `attachments` slot.",
-          "tagNameWithoutPrefix": "chat-message-attachment",
-          "tagName": "zn-chat-message-attachment",
-          "customElement": true,
-          "jsDoc": "/**\n * @summary A single file or link attachment for a `zn-chat-message` or `zn-content-block`.\n * Renders an icon and a label as a link, styled to match the message's attachments row. It is\n * intended to be used only inside a `zn-chat-message` or `zn-content-block` and is automatically\n * placed in that component's `attachments` slot.\n * @documentation https://zinc.style/components/chat-message-attachment\n * @status experimental\n * @since 1.0\n *\n * @dependency zn-icon\n *\n * @slot - The attachment label. Falls back to the `name` attribute when empty.\n *\n * @csspart base - The attachment link.\n * @csspart icon - The leading icon.\n * @csspart label - The attachment label.\n */",
-          "documentation": "https://zinc.style/components/chat-message-attachment",
-          "status": "experimental",
-          "since": "1.0",
-          "dependencies": [
-            "zn-icon"
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "ZnChatMessageAttachment",
-            "module": "components/chat-message-attachment/chat-message-attachment.js"
           }
         }
       ]
@@ -10931,6 +10951,359 @@
     },
     {
       "kind": "javascript-module",
+      "path": "components/content-block/content-block.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ZnContentBlock",
+          "cssParts": [
+            {
+              "description": "The attachments row at the bottom of the content.",
+              "name": "attachments"
+            },
+            {
+              "description": "The attachment count indicator in the header.",
+              "name": "header-attachments"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Attachments displayed at the bottom of the content when the block is expanded. Use `zn-chat-message-attachment`, which auto-assigns itself to this slot.",
+              "name": "attachments"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "time",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "time"
+            },
+            {
+              "kind": "field",
+              "name": "sender",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "sender"
+            },
+            {
+              "kind": "field",
+              "name": "avatar",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "avatar"
+            },
+            {
+              "kind": "field",
+              "name": "outbound",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "outbound",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "noCollapse",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "no-collapse"
+            },
+            {
+              "kind": "field",
+              "name": "short",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "short",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "defaultDisplay",
+              "type": {
+                "text": "'text' | 'html'"
+              },
+              "default": "'text'",
+              "attribute": "default-display",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "htmlNodes",
+              "type": {
+                "text": "Node[]"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "iframe",
+              "type": {
+                "text": "Promise<HTMLIFrameElement>"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hasSlotController",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, 'text', 'html')"
+            },
+            {
+              "kind": "field",
+              "name": "attachmentCount",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "_textRows",
+              "type": {
+                "text": "TextRow[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "_footerObserver",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new MutationController(this, { target: null, config: {subtree: true, childList: true, attributes: true, attributeFilter: ['href', 'download', 'caption']}, callback: () => this._debouncedReplace(), })"
+            },
+            {
+              "kind": "field",
+              "name": "_replaceDebounce",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "method",
+              "name": "_handleHeaderKeyDown",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "e",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_handleReplyKeyDown",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "e",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_collapseContent",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "e",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_toggleText",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "_toggleHtml",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "_resizeIframe",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "iframe",
+                  "optional": true,
+                  "type": {
+                    "text": "HTMLIFrameElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "handleAttachmentsSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "syncAttachmentCount",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "truncateText",
+              "privacy": "protected"
+            },
+            {
+              "kind": "method",
+              "name": "_handleSlotChange",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "e",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_debouncedReplace",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "_replaceImagePlaceholders",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "getTextSections",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TextRow[]"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showReply",
+              "parameters": [
+                {
+                  "name": "e",
+                  "type": {
+                    "text": "MouseEvent"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "time",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "time"
+            },
+            {
+              "name": "sender",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "sender"
+            },
+            {
+              "name": "avatar",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "avatar"
+            },
+            {
+              "name": "outbound",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "outbound"
+            },
+            {
+              "name": "no-collapse",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "noCollapse"
+            },
+            {
+              "name": "short",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "short"
+            },
+            {
+              "name": "default-display",
+              "type": {
+                "text": "'text' | 'html'"
+              },
+              "default": "'text'",
+              "fieldName": "defaultDisplay"
+            }
+          ],
+          "superclass": {
+            "name": "ZincElement",
+            "module": "/src/internal/zinc-element"
+          },
+          "summary": "Content blocks show a message from a sender, switchable between its text and HTML versions, with attachments.",
+          "tagNameWithoutPrefix": "content-block",
+          "tagName": "zn-content-block",
+          "customElement": true,
+          "jsDoc": "/**\n * @summary Content blocks show a message from a sender, switchable between its text and HTML versions, with attachments.\n * @documentation https://zinc.style/components/content-block\n * @status experimental\n * @since 1.0\n *\n * @slot attachments - Attachments displayed at the bottom of the content when the block is\n * expanded. Use `zn-chat-message-attachment`, which auto-assigns itself to this slot.\n *\n * @csspart attachments - The attachments row at the bottom of the content.\n * @csspart header-attachments - The attachment count indicator in the header.\n */",
+          "documentation": "https://zinc.style/components/content-block",
+          "status": "experimental",
+          "since": "1.0"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "ZnContentBlock",
+            "module": "components/content-block/content-block.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "components/confirm/confirm.js",
       "declarations": [
         {
@@ -11380,359 +11753,6 @@
           "declaration": {
             "name": "ZnConfirm",
             "module": "components/confirm/confirm.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "components/content-block/content-block.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "",
-          "name": "ZnContentBlock",
-          "cssParts": [
-            {
-              "description": "The attachments row at the bottom of the content.",
-              "name": "attachments"
-            },
-            {
-              "description": "The attachment count indicator in the header.",
-              "name": "header-attachments"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Attachments displayed at the bottom of the content when the block is expanded. Use `zn-chat-message-attachment`, which auto-assigns itself to this slot.",
-              "name": "attachments"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "time",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "attribute": "time"
-            },
-            {
-              "kind": "field",
-              "name": "sender",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "attribute": "sender"
-            },
-            {
-              "kind": "field",
-              "name": "avatar",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "attribute": "avatar"
-            },
-            {
-              "kind": "field",
-              "name": "outbound",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "outbound",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "noCollapse",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "no-collapse"
-            },
-            {
-              "kind": "field",
-              "name": "short",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "short",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "defaultDisplay",
-              "type": {
-                "text": "'text' | 'html'"
-              },
-              "default": "'text'",
-              "attribute": "default-display",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "htmlNodes",
-              "type": {
-                "text": "Node[]"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "iframe",
-              "type": {
-                "text": "Promise<HTMLIFrameElement>"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "hasSlotController",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new HasSlotController(this, 'text', 'html')"
-            },
-            {
-              "kind": "field",
-              "name": "attachmentCount",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
-            },
-            {
-              "kind": "field",
-              "name": "_textRows",
-              "type": {
-                "text": "TextRow[]"
-              },
-              "privacy": "private",
-              "default": "[]"
-            },
-            {
-              "kind": "field",
-              "name": "_footerObserver",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new MutationController(this, { target: null, config: {subtree: true, childList: true, attributes: true, attributeFilter: ['href', 'download', 'caption']}, callback: () => this._debouncedReplace(), })"
-            },
-            {
-              "kind": "field",
-              "name": "_replaceDebounce",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
-            },
-            {
-              "kind": "method",
-              "name": "_handleHeaderKeyDown",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "e",
-                  "type": {
-                    "text": "KeyboardEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "_handleReplyKeyDown",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "e",
-                  "type": {
-                    "text": "KeyboardEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "_collapseContent",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "e",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "_toggleText",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "_toggleHtml",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "_resizeIframe",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "iframe",
-                  "optional": true,
-                  "type": {
-                    "text": "HTMLIFrameElement"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleAttachmentsSlotChange",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "syncAttachmentCount",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "truncateText",
-              "privacy": "protected"
-            },
-            {
-              "kind": "method",
-              "name": "_handleSlotChange",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "e",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "_debouncedReplace",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "_replaceImagePlaceholders",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "getTextSections",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "TextRow[]"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "showReply",
-              "parameters": [
-                {
-                  "name": "e",
-                  "type": {
-                    "text": "MouseEvent"
-                  }
-                }
-              ]
-            }
-          ],
-          "attributes": [
-            {
-              "name": "time",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "fieldName": "time"
-            },
-            {
-              "name": "sender",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "fieldName": "sender"
-            },
-            {
-              "name": "avatar",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "fieldName": "avatar"
-            },
-            {
-              "name": "outbound",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "outbound"
-            },
-            {
-              "name": "no-collapse",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "noCollapse"
-            },
-            {
-              "name": "short",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "short"
-            },
-            {
-              "name": "default-display",
-              "type": {
-                "text": "'text' | 'html'"
-              },
-              "default": "'text'",
-              "fieldName": "defaultDisplay"
-            }
-          ],
-          "superclass": {
-            "name": "ZincElement",
-            "module": "/src/internal/zinc-element"
-          },
-          "summary": "Content blocks show a message from a sender, switchable between its text and HTML versions, with attachments.",
-          "tagNameWithoutPrefix": "content-block",
-          "tagName": "zn-content-block",
-          "customElement": true,
-          "jsDoc": "/**\n * @summary Content blocks show a message from a sender, switchable between its text and HTML versions, with attachments.\n * @documentation https://zinc.style/components/content-block\n * @status experimental\n * @since 1.0\n *\n * @slot attachments - Attachments displayed at the bottom of the content when the block is\n * expanded. Use `zn-chat-message-attachment`, which auto-assigns itself to this slot.\n *\n * @csspart attachments - The attachments row at the bottom of the content.\n * @csspart header-attachments - The attachment count indicator in the header.\n */",
-          "documentation": "https://zinc.style/components/content-block",
-          "status": "experimental",
-          "since": "1.0"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "ZnContentBlock",
-            "module": "components/content-block/content-block.js"
           }
         }
       ]
@@ -19259,6 +19279,161 @@
     },
     {
       "kind": "javascript-module",
+      "path": "components/empty-state/empty-state.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ZnEmptyState",
+          "slots": [
+            {
+              "description": "The default slot.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "caption",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "caption"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "description"
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "'error' | 'info' | 'primary' | ''"
+              },
+              "default": "''",
+              "attribute": "type"
+            },
+            {
+              "kind": "field",
+              "name": "padded",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "padded"
+            },
+            {
+              "kind": "field",
+              "name": "tile",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Draws the icon small inside a tinted, rounded tile rather than as a large glyph.",
+              "attribute": "tile",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hasSlotController",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, '[default]', 'caption', 'description')"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "icon"
+            },
+            {
+              "name": "caption",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "caption"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "description"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "'error' | 'info' | 'primary' | ''"
+              },
+              "default": "''",
+              "fieldName": "type"
+            },
+            {
+              "name": "padded",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "padded"
+            },
+            {
+              "name": "tile",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Draws the icon small inside a tinted, rounded tile rather than as a large glyph.",
+              "fieldName": "tile"
+            }
+          ],
+          "superclass": {
+            "name": "ZincElement",
+            "module": "/src/internal/zinc-element"
+          },
+          "summary": "Empty states explain that there is nothing to show and what users can do next.",
+          "tagNameWithoutPrefix": "empty-state",
+          "tagName": "zn-empty-state",
+          "customElement": true,
+          "jsDoc": "/**\n * @summary Empty states explain that there is nothing to show and what users can do next.\n * @documentation https://zinc.style/components/empty-state\n * @status experimental\n * @since 1.0\n *\n * @slot - The default slot.\n */",
+          "documentation": "https://zinc.style/components/empty-state",
+          "status": "experimental",
+          "since": "1.0"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "ZnEmptyState",
+            "module": "components/empty-state/empty-state.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "components/editor/editor.js",
       "declarations": [
         {
@@ -20088,161 +20263,6 @@
           "declaration": {
             "name": "ZnEditor",
             "module": "components/editor/editor.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "components/empty-state/empty-state.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "",
-          "name": "ZnEmptyState",
-          "slots": [
-            {
-              "description": "The default slot.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "icon",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "attribute": "icon"
-            },
-            {
-              "kind": "field",
-              "name": "caption",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "attribute": "caption"
-            },
-            {
-              "kind": "field",
-              "name": "description",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "attribute": "description"
-            },
-            {
-              "kind": "field",
-              "name": "type",
-              "type": {
-                "text": "'error' | 'info' | 'primary' | ''"
-              },
-              "default": "''",
-              "attribute": "type"
-            },
-            {
-              "kind": "field",
-              "name": "padded",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "padded"
-            },
-            {
-              "kind": "field",
-              "name": "tile",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Draws the icon small inside a tinted, rounded tile rather than as a large glyph.",
-              "attribute": "tile",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "hasSlotController",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new HasSlotController(this, '[default]', 'caption', 'description')"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "icon",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "fieldName": "icon"
-            },
-            {
-              "name": "caption",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "fieldName": "caption"
-            },
-            {
-              "name": "description",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "fieldName": "description"
-            },
-            {
-              "name": "type",
-              "type": {
-                "text": "'error' | 'info' | 'primary' | ''"
-              },
-              "default": "''",
-              "fieldName": "type"
-            },
-            {
-              "name": "padded",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "padded"
-            },
-            {
-              "name": "tile",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Draws the icon small inside a tinted, rounded tile rather than as a large glyph.",
-              "fieldName": "tile"
-            }
-          ],
-          "superclass": {
-            "name": "ZincElement",
-            "module": "/src/internal/zinc-element"
-          },
-          "summary": "Empty states explain that there is nothing to show and what users can do next.",
-          "tagNameWithoutPrefix": "empty-state",
-          "tagName": "zn-empty-state",
-          "customElement": true,
-          "jsDoc": "/**\n * @summary Empty states explain that there is nothing to show and what users can do next.\n * @documentation https://zinc.style/components/empty-state\n * @status experimental\n * @since 1.0\n *\n * @slot - The default slot.\n */",
-          "documentation": "https://zinc.style/components/empty-state",
-          "status": "experimental",
-          "since": "1.0"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "ZnEmptyState",
-            "module": "components/empty-state/empty-state.js"
           }
         }
       ]
@@ -68458,6 +68478,17 @@
             },
             {
               "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "string"
+              },
+              "default": "'medium'",
+              "description": "`small` for dense sequences such as a log: smaller markers and text, tighter spacing, and the description set apart by space instead of a dash.",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "hasSlotController",
               "privacy": "private",
               "readonly": true,
@@ -68551,6 +68582,15 @@
               "default": "false",
               "description": "When true, puts the description on its own line below the caption. Steps with sub-steps, and the sub-steps themselves, stack automatically.",
               "fieldName": "stacked"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "string"
+              },
+              "default": "'medium'",
+              "description": "`small` for dense sequences such as a log: smaller markers and text, tighter spacing, and the description set apart by space instead of a dash.",
+              "fieldName": "size"
             }
           ],
           "superclass": {
@@ -68561,7 +68601,7 @@
           "tagNameWithoutPrefix": "vertical-stepper",
           "tagName": "zn-vertical-stepper",
           "customElement": true,
-          "jsDoc": "/**\n * @summary Vertical steppers display a sequence of steps in a vertical layout with descriptions and optional icons.\n * @documentation https://zinc.style/components/vertical-stepper\n * @status experimental\n * @since 1.0\n *\n * @property {boolean} last - When true, removes the connecting line below this step (use for the final step in a sequence).\n * @property {boolean} first - When true, indicates this is the first step in the sequence (affects visual styling).\n * @property {boolean} active - When true, highlights this step as the current active step in the process.\n * @property {string} description - A descriptive text explaining what happens in this step or its current status.\n * @property {string} caption - The main label/title for this step.\n * @property {string} type - Marker colour: neutral, primary, success, error, warning, info or ai (AI-generated steps only). Overrides `active`.\n * @property {boolean} selected - When true, rings the marker to show the step is picked.\n * @property {boolean} dashed - When true, draws the marker's border dashed, for a step that is not yet final.\n * @property {boolean} highlightLine - When true, colours the line below this step's marker, joining it to the next step.\n * @property {boolean} stacked - When true, puts the description on its own line below the caption. Steps with sub-steps, and the sub-steps themselves, stack automatically.\n *\n * @slot - Content below the caption and description, such as metadata or chips. Sub-steps wrapped in one element here render in a panel.\n * @slot icon - Optional slot for adding an icon or indicator before the step content.\n * @slot suffix - Inline content after the caption and description, such as status chips.\n * @slot actions - Controls aligned to the end of the step.\n *\n * @csspart vs - The main container for the vertical stepper.\n * @csspart vs__left - The left section containing the icon and connecting line.\n * @csspart vs__icon - The icon container.\n * @csspart vs__line - The vertical connecting line between steps.\n * @csspart vs__right - The right section containing caption and description text.\n * @csspart vs__caption - The caption/title text element.\n * @csspart vs__description - The description text element.\n * @csspart vs__content - The container for the default slot.\n * @csspart vs__actions - The container for the actions slot.\n */",
+          "jsDoc": "/**\n * @summary Vertical steppers display a sequence of steps in a vertical layout with descriptions and optional icons.\n * @documentation https://zinc.style/components/vertical-stepper\n * @status experimental\n * @since 1.0\n *\n * @property {boolean} last - When true, removes the connecting line below this step (use for the final step in a sequence).\n * @property {boolean} first - When true, indicates this is the first step in the sequence (affects visual styling).\n * @property {boolean} active - When true, highlights this step as the current active step in the process.\n * @property {string} description - A descriptive text explaining what happens in this step or its current status.\n * @property {string} caption - The main label/title for this step.\n * @property {string} type - Marker colour: neutral, primary, success, error, warning, info or ai (AI-generated steps only). Overrides `active`.\n * @property {boolean} selected - When true, rings the marker to show the step is picked.\n * @property {boolean} dashed - When true, draws the marker's border dashed, for a step that is not yet final.\n * @property {boolean} highlightLine - When true, colours the line below this step's marker, joining it to the next step.\n * @property {boolean} stacked - When true, puts the description on its own line below the caption. Steps with sub-steps, and the sub-steps themselves, stack automatically.\n * @property {string} size - `small` for dense sequences such as a log: smaller markers and text, tighter spacing, and the description set apart by space instead of a dash.\n *\n * @slot - Content below the caption and description, such as metadata or chips. Sub-steps wrapped in one element here render in a panel.\n * @slot icon - Optional slot for adding an icon or indicator before the step content.\n * @slot suffix - Inline content after the caption and description, such as status chips.\n * @slot actions - Controls aligned to the end of the step.\n *\n * @csspart vs - The main container for the vertical stepper.\n * @csspart vs__left - The left section containing the icon and connecting line.\n * @csspart vs__icon - The icon container.\n * @csspart vs__line - The vertical connecting line between steps.\n * @csspart vs__right - The right section containing caption and description text.\n * @csspart vs__caption - The caption/title text element.\n * @csspart vs__description - The description text element.\n * @csspart vs__content - The container for the default slot.\n * @csspart vs__actions - The container for the actions slot.\n */",
           "documentation": "https://zinc.style/components/vertical-stepper",
           "status": "experimental",
           "since": "1.0"
@@ -68637,6 +68677,17 @@
             },
             {
               "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'small' | 'medium'"
+              },
+              "default": "'medium'",
+              "description": "`small` tightens the padding, for a well nested in dense content such as a step's details.",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "hasSlotController",
               "privacy": "private",
               "readonly": true,
@@ -68674,6 +68725,15 @@
               },
               "description": "Breaks long unbroken words, so they wrap instead of forcing the well wider.",
               "fieldName": "breakLong"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'small' | 'medium'"
+              },
+              "default": "'medium'",
+              "description": "`small` tightens the padding, for a well nested in dense content such as a step's details.",
+              "fieldName": "size"
             }
           ],
           "superclass": {
@@ -68705,7 +68765,7 @@
   "package": {
     "name": "@kubex/zinc",
     "description": "A collection of web components for building web applications based off of @shoelace-style/Shoelace",
-    "version": "2.0.77",
+    "version": "2.0.78",
     "author": "",
     "license": "MIT"
   }

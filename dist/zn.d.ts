@@ -1808,6 +1808,11 @@ declare module "components/chat-message/chat-message.component" {
         customerInitiated: boolean;
         /** Marks the message as initiated by an agent (affects styling and grouping). */
         agentInitiated: boolean;
+        /**
+         * Renders as a conversation bubble: no avatar, the sender and time inside the bubble, and
+         * agent messages aligned to the end.
+         */
+        bubble: boolean;
         /** Hides the sender's name in the message header. */
         hideSender: boolean;
         /** Whether any element is assigned to the `attachments` slot — drives the attachments row visibility. */
@@ -1963,6 +1968,8 @@ declare module "components/well/well.component" {
         pre: boolean;
         /** Breaks long unbroken words, so they wrap instead of forcing the well wider. */
         breakLong: boolean;
+        /** `small` tightens the padding, for a well nested in dense content such as a step's details. */
+        size: 'small' | 'medium';
         private readonly hasSlotController;
         render(): import("lit-html").TemplateResult<1>;
     }
@@ -7997,6 +8004,7 @@ declare module "components/vertical-stepper/vertical-stepper.component" {
      * @property {boolean} dashed - When true, draws the marker's border dashed, for a step that is not yet final.
      * @property {boolean} highlightLine - When true, colours the line below this step's marker, joining it to the next step.
      * @property {boolean} stacked - When true, puts the description on its own line below the caption. Steps with sub-steps, and the sub-steps themselves, stack automatically.
+     * @property {string} size - `small` for dense sequences such as a log: smaller markers and text, tighter spacing, and the description set apart by space instead of a dash.
      *
      * @slot - Content below the caption and description, such as metadata or chips. Sub-steps wrapped in one element here render in a panel.
      * @slot icon - Optional slot for adding an icon or indicator before the step content.
@@ -8025,6 +8033,7 @@ declare module "components/vertical-stepper/vertical-stepper.component" {
         dashed: boolean;
         highlightLine: boolean;
         stacked: boolean;
+        size: 'small' | 'medium';
         private readonly hasSlotController;
         render(): import("lit-html").TemplateResult<1>;
     }
@@ -15113,7 +15122,7 @@ declare module "components/schedule-builder/schedule" {
     /** A length of time as hours and minutes, such as `7h 30m` or `4h`. */
     export function formatDuration(minutes: number): string;
     export function formatMinutes(minutes: number): string;
-    /** Minutes past midnight as a clock time: `09:30` in 24 hour, `9:30am` (or `9am` on the hour) in 12. */
+    /** Minutes past midnight as a clock time: `09:30` in 24 hour, `9:30am` (or `9am` on the hour) in 12. End of day reads as `23:59`. */
     export function formatClock(minutes: number, format: '12' | '24'): string;
     /** Sorts, drops zero-length/invalid periods and merges overlapping or touching ones. */
     export function normaliseRanges(ranges: ScheduleRange[]): ScheduleRange[];

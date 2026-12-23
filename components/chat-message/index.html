@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="zn-cloak" lang="en" data-layout="component" data-zinc-version="2.0.77" data-build-id="1797627724610">
+<html class="zn-cloak" lang="en" data-layout="component" data-zinc-version="2.0.78" data-build-id="1798025034966">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -57,7 +57,7 @@
       <a class="topbar__logo" href="/">
         <img src="/assets/images/watermark.svg" alt="zinc" />
       </a>
-      <zn-badge class="sidebar-version">2.0.77</zn-badge>
+      <zn-badge class="sidebar-version">2.0.78</zn-badge>
 
       <button class="search-box" type="button" title="Press / to search" data-plugin="search">
         <zn-icon src="search" library="lucide" size="16"></zn-icon>
@@ -680,6 +680,7 @@
             <li data-level="3"><a href="#custom-bubble-color">Custom Bubble Color</a></li>
             <li data-level="3"><a href="#message-attribute">Message Attribute</a></li>
             <li data-level="3"><a href="#conversation-sides">Conversation Sides</a></li>
+            <li data-level="3"><a href="#bubble-layout">Bubble Layout</a></li>
             <li data-level="3"><a href="#internal-note">Internal Note</a></li>
             <li data-level="3"><a href="#sending-state">Sending State</a></li>
             <li data-level="3"><a href="#system-events">System Events</a></li>
@@ -1196,6 +1197,64 @@
               </button>
             </div>
           </div>
+          <h3 id="bubble-layout" class="anchor-heading">
+            Bubble Layout<a href="#bubble-layout" aria-label='Direct link to "Bubble Layout"'></a>
+          </h3>
+          <p>
+            Add <code>bubble</code> for a compact conversation layout: no avatar, the sender and time inside the bubble,
+            and agent messages aligned to the end.
+          </p>
+          <div class="code-preview">
+            <div class="code-preview__preview">
+              <zn-chat-message
+                bubble=""
+                sender="Customer"
+                time="1718193420"
+                customer-initiated=""
+                message="I cancelled 3 weeks ago and you said I would get a refund."
+              ></zn-chat-message>
+              <zn-chat-message
+                bubble=""
+                sender="J. Rivera"
+                time="1718193540"
+                agent-initiated=""
+                message="Thanks. I can see the refund was approved but not sent. I have sent it now."
+              ></zn-chat-message>
+
+              <div class="code-preview__resizer" aria-hidden="true"></div>
+            </div>
+
+            <div class="code-preview__source-group" id="code-preview-source-group-204">
+              <div class="code-preview__source code-preview__source--html">
+                <pre><code class="language-html" id="code-block-228"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-chat-message</span> <span class="token attr-name">bubble</span> <span class="token attr-name">sender</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Customer<span class="token punctuation">"</span></span> <span class="token attr-name">time</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>1718193420<span class="token punctuation">"</span></span> <span class="token attr-name">customer-initiated</span>
+                 <span class="token attr-name">message</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>I cancelled 3 weeks ago and you said I would get a refund.<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-chat-message</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-chat-message</span> <span class="token attr-name">bubble</span> <span class="token attr-name">sender</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>J. Rivera<span class="token punctuation">"</span></span> <span class="token attr-name">time</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>1718193540<span class="token punctuation">"</span></span> <span class="token attr-name">agent-initiated</span>
+                 <span class="token attr-name">message</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Thanks. I can see the refund was approved but not sent. I have sent it now.<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-chat-message</span><span class="token punctuation">&gt;</span></span>
+</code><zn-copy-button class="copy-code-button" from="code-block-228"></zn-copy-button></pre>
+              </div>
+            </div>
+
+            <div class="code-preview__buttons">
+              <button
+                type="button"
+                class="code-preview__button code-preview__toggle"
+                aria-expanded="false"
+                aria-controls="code-preview-source-group-204"
+              >
+                Source
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
           <h3 id="internal-note" class="anchor-heading">
             Internal Note<a href="#internal-note" aria-label='Direct link to "Internal Note"'></a>
           </h3>
@@ -1213,11 +1272,11 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-204">
+            <div class="code-preview__source-group" id="code-preview-source-group-205">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-228"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-chat-message</span> <span class="token attr-name">sender</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Agent Name<span class="token punctuation">"</span></span> <span class="token attr-name">time</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>1718193420<span class="token punctuation">"</span></span> <span class="token attr-name">agent-initiated</span> <span class="token attr-name">action-type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>internal<span class="token punctuation">"</span></span>
+                <pre><code class="language-html" id="code-block-229"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-chat-message</span> <span class="token attr-name">sender</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Agent Name<span class="token punctuation">"</span></span> <span class="token attr-name">time</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>1718193420<span class="token punctuation">"</span></span> <span class="token attr-name">agent-initiated</span> <span class="token attr-name">action-type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>internal<span class="token punctuation">"</span></span>
                  <span class="token attr-name">message</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Customer has been refunded — keep an eye out for a follow-up email.<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-chat-message</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-228"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-229"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1226,7 +1285,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-204"
+                aria-controls="code-preview-source-group-205"
               >
                 Source
                 <svg
@@ -1261,11 +1320,11 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-205">
+            <div class="code-preview__source-group" id="code-preview-source-group-206">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-229"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-chat-message</span> <span class="token attr-name">sender</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Agent Name<span class="token punctuation">"</span></span> <span class="token attr-name">agent-initiated</span> <span class="token attr-name">action-type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>message-sending<span class="token punctuation">"</span></span>
+                <pre><code class="language-html" id="code-block-230"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-chat-message</span> <span class="token attr-name">sender</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Agent Name<span class="token punctuation">"</span></span> <span class="token attr-name">agent-initiated</span> <span class="token attr-name">action-type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>message-sending<span class="token punctuation">"</span></span>
                  <span class="token attr-name">message</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>This message hasn't been delivered yet.<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-chat-message</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-229"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-230"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1274,7 +1333,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-205"
+                aria-controls="code-preview-source-group-206"
               >
                 Source
                 <svg
@@ -1312,12 +1371,12 @@
               <div class="code-preview__resizer" aria-hidden="true"></div>
             </div>
 
-            <div class="code-preview__source-group" id="code-preview-source-group-206">
+            <div class="code-preview__source-group" id="code-preview-source-group-207">
               <div class="code-preview__source code-preview__source--html">
-                <pre><code class="language-html" id="code-block-230"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-chat-message</span> <span class="token attr-name">action-type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>customer.connected<span class="token punctuation">"</span></span> <span class="token attr-name">time</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>1718193420<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-chat-message</span><span class="token punctuation">&gt;</span></span>
+                <pre><code class="language-html" id="code-block-231"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-chat-message</span> <span class="token attr-name">action-type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>customer.connected<span class="token punctuation">"</span></span> <span class="token attr-name">time</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>1718193420<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-chat-message</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-chat-message</span> <span class="token attr-name">action-type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>transfer<span class="token punctuation">"</span></span> <span class="token attr-name">time</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>1718193460<span class="token punctuation">"</span></span> <span class="token attr-name">message</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Transferred to Billing<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-chat-message</span><span class="token punctuation">&gt;</span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>zn-chat-message</span> <span class="token attr-name">action-type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>ended<span class="token punctuation">"</span></span> <span class="token attr-name">time</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>1718193500<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>zn-chat-message</span><span class="token punctuation">&gt;</span></span>
-</code><zn-copy-button class="copy-code-button" from="code-block-230"></zn-copy-button></pre>
+</code><zn-copy-button class="copy-code-button" from="code-block-231"></zn-copy-button></pre>
               </div>
             </div>
 
@@ -1326,7 +1385,7 @@
                 type="button"
                 class="code-preview__button code-preview__toggle"
                 aria-expanded="false"
-                aria-controls="code-preview-source-group-206"
+                aria-controls="code-preview-source-group-207"
               >
                 Source
                 <svg
@@ -1534,6 +1593,25 @@
                     </zn-tooltip>
                   </td>
                   <td>Marks the message as initiated by an agent (affects styling and grouping).</td>
+                  <td style="text-align: center">
+                    <zn-icon label="yes" src="check" size="18"></zn-icon>
+                  </td>
+                  <td>
+                    <code>boolean</code>
+                  </td>
+                  <td>
+                    <code>false</code>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <code class="nowrap">bubble</code>
+                  </td>
+                  <td>
+                    Renders as a conversation bubble: no avatar, the sender and time inside the bubble, and agent
+                    messages aligned to the end.
+                  </td>
                   <td style="text-align: center">
                     <zn-icon label="yes" src="check" size="18"></zn-icon>
                   </td>

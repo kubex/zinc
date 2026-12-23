@@ -117,6 +117,22 @@ describe('<zn-schedule-builder>', () => {
     expect(totals[1].textContent!.trim()).to.equal('Closed');
   });
 
+  it('should show end of day as 23:59 and keep it as end of day when edited', async () => {
+    const el: ZnScheduleBuilder = await fixture(html`
+      <zn-schedule-builder view="timeline" end-hour="24" value='{"mon":["17:00-24:00"]}'></zn-schedule-builder>`);
+
+    expect(el.shadowRoot?.querySelector('.timeline__bar-label')?.textContent).to.equal('17:00 – 23:59');
+
+    (el as unknown as { _openEditor: (day: string, index: number) => Promise<void> })._openEditor('mon', 0);
+    await el.updateComplete;
+    const end = el.shadowRoot!.querySelectorAll<HTMLInputElement>('.timeline-popup zn-input')[1];
+    expect(end.value).to.equal('23:59');
+
+    (el as unknown as { _handleRangeEdit: (day: string, index: number, edge: string, value: string) => void })
+      ._handleRangeEdit('mon', 0, 'end', '23:59');
+    expect(parseSchedule(el.value).days.mon).to.deep.equal([{start: '17:00', end: '24:00'}]);
+  });
+
   it('should copy a timeline range to the chosen days from its popup', async () => {
     const el: ZnScheduleBuilder = await fixture(html`
       <zn-schedule-builder view="timeline" value='{"mon":["09:00-12:30"],"sat":["10:00-11:00"]}'></zn-schedule-builder>`);

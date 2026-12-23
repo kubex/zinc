@@ -873,8 +873,10 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
   }
 
   private _handleRangeEdit(day: ScheduleDay, index: number, edge: 'start' | 'end', value: string) {
-    const time = parseTime(value);
+    let time = parseTime(value);
     if (time === null) return;
+    // The end input shows end of day as 23:59, so closing then means closing at midnight.
+    if (edge === 'end' && time === MINUTES_IN_DAY - 1) time = MINUTES_IN_DAY;
 
     const shown = this._storedAsShown;
     const normalised = normaliseRanges(shown[day].map((range, position) =>
@@ -1328,7 +1330,7 @@ export default class ZnScheduleBuilder extends ZincElement implements ZincFormCo
         <zn-input type="time"
                   size="small"
                   step=${step}
-                  .value=${range.end}
+                  .value=${range.end === '24:00' ? '23:59' : range.end}
                   aria-label="${DAY_LABELS[day].long} closes"
                   @zn-input=${(event: Event) => event.stopPropagation()}
                   @zn-change=${(event: Event) => event.stopPropagation()}

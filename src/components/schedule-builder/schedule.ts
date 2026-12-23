@@ -95,8 +95,9 @@ export function formatMinutes(minutes: number): string {
   return `${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
 }
 
-/** Minutes past midnight as a clock time: `09:30` in 24 hour, `9:30am` (or `9am` on the hour) in 12. */
+/** Minutes past midnight as a clock time: `09:30` in 24 hour, `9:30am` (or `9am` on the hour) in 12. End of day reads as `23:59`. */
 export function formatClock(minutes: number, format: '12' | '24'): string {
+  minutes = Math.min(minutes, MINUTES_IN_DAY - 1);
   if (format === '24') return formatMinutes(minutes);
 
   const hours = Math.floor(minutes / 60) % 24;

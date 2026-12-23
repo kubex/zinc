@@ -1,0 +1,137 @@
+@use "../../wc";
+
+:host {
+  display: block;
+  --split-input-radius: var(--zn-input-border-radius-medium);
+}
+
+:host([size='small']) {
+  --split-input-radius: var(--zn-input-border-radius-small);
+}
+
+:host([size='large']) {
+  --split-input-radius: var(--zn-input-border-radius-large);
+}
+
+// The field's border, background and focus ring live here; the inner controls draw theirs transparent so the
+// amount and unit read as one field.
+.split-input {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  border-radius: var(--split-input-radius);
+  background-color: var(--zn-input-background-color);
+  box-shadow: var(--zn-input-shadow, none);
+  transition: var(--zn-transition-fast) box-shadow, var(--zn-transition-fast) background-color;
+}
+
+// Drawn above the controls so the unit's tint can't cover it.
+.split-input::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: solid var(--zn-input-border-width) var(--zn-input-border-color);
+  border-radius: inherit;
+  pointer-events: none;
+  transition: var(--zn-transition-fast) border-color;
+}
+
+.split-input:hover::after {
+  border-color: var(--zn-input-border-color-hover);
+}
+
+.split-input:focus-within {
+  box-shadow: 0 0 0 var(--zn-focus-ring-width) var(--zn-input-focus-ring-color);
+}
+
+.split-input:focus-within::after {
+  border-color: var(--zn-input-border-color-focus);
+}
+
+:host([data-user-invalid]) .split-input::after {
+  border-color: var(--zn-input-border-color-invalid);
+}
+
+:host([data-user-invalid]) .split-input:focus-within {
+  box-shadow: 0 0 0 var(--zn-focus-ring-width) var(--zn-input-focus-ring-color-invalid);
+}
+
+:host([disabled]) .split-input {
+  background-color: var(--zn-input-background-color-disabled);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+:host([disabled]) .split-input::after {
+  border-color: var(--zn-input-border-color-disabled);
+}
+
+.split-input__amount {
+  flex: 1;
+  min-width: 0;
+}
+
+.split-input__amount::part(base),
+.split-input__unit::part(combobox) {
+  border-color: transparent;
+  background-color: transparent;
+  box-shadow: none;
+  opacity: 1;
+}
+
+.split-input--has-unit .split-input__amount::part(base) {
+  border-inline-end-color: rgb(var(--zn-border-color));
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.split-input__amount::part(suffix) {
+  color: var(--zn-input-placeholder-color, var(--zn-color-muted-text));
+}
+
+.split-input__units {
+  flex: 0 0 auto;
+  position: relative;
+  width: var(--zn-split-input-unit-width, auto);
+}
+
+// Invisible copies of the unit labels, in the select's font and with its padding and chevron, give the segment
+// the width of the widest label; the select's own input can't size to its text.
+.split-input__sizer {
+  display: flex;
+  flex-direction: column;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  padding-inline: calc(var(--zn-input-border-width) + var(--zn-input-padding-inline, var(--zn-spacing-small)));
+  padding-inline-end: calc(var(--zn-input-border-width) + var(--zn-input-padding-inline, var(--zn-spacing-small)) +
+    var(--zn-select-expand-icon-spacing, var(--zn-spacing-small)) +
+    var(--zn-select-expand-icon-size, var(--zn-font-size-large)));
+  font-family: var(--zn-input-font-family);
+  font-size: var(--zn-input-font-size-medium);
+  font-weight: 500;
+  letter-spacing: var(--zn-input-letter-spacing);
+  white-space: nowrap;
+}
+
+:host([size='small']) .split-input__sizer {
+  font-size: var(--zn-input-font-size-small);
+}
+
+:host([size='large']) .split-input__sizer {
+  font-size: var(--zn-input-font-size-large);
+}
+
+.split-input__unit {
+  position: absolute;
+  inset: 0;
+}
+
+.split-input__unit::part(combobox) {
+  background-color: var(--zn-color-neutral-50);
+  background-clip: padding-box;
+  border-radius: 0 var(--split-input-radius) var(--split-input-radius) 0;
+  font-weight: 500;
+}
